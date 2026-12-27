@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Motion Along a Line</title>
+<meta name="description" content="An interactive lesson on displacement, velocity, acceleration and falling. Six short stops with experiments, problems and instant feedback. Goes with OpenStax College Physics 2e, chapter 2.">
+<meta property="og:title" content="Unit 2: Motion Along a Line">
+<meta property="og:description" content="Six short stops with experiments, problems and instant feedback.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/lesson.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><p class="noscript">This lesson needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></noscript>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/book.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/stage.js"></script>
+<script src="../assets/js/props.js"></script>
+<script src="../assets/js/lesson.js"></script>
+<script src="../assets/js/report.js"></script>
+<script src="../assets/js/unit-2/unit.js"></script>
+<script src="../assets/js/unit-2/01-distance.js"></script>
+<script src="../assets/js/unit-2/02-velocity.js"></script>
+<script src="../assets/js/unit-2/03-acceleration.js"></script>
+<script src="../assets/js/unit-2/04-stopping.js"></script>
+<script src="../assets/js/unit-2/05-falling.js"></script>
+<script src="../assets/js/unit-2/06-graphs.js"></script>
+<script src="../assets/js/unit-2/07-finale.js"></script>
+<script>
+/* Start only when every file has arrived. Otherwise say so, instead of showing an empty page or a unit with a stop missing. */
+(function () {
+  var u = window.L && L.begin && L.report && L.Lab && L.book && L.course && L.notebook && L.units && L.units['unit-2'], want = 0;
+  if (u && u.groups) u.groups.forEach(function (g) { want += g.ids.length; });
+  if (want && u.stops.length === want) { L.begin('unit-2'); return; }
+  document.getElementById('app').innerHTML = '<main class="noscript"><h1>The lesson did not load completely</h1><p>Check your internet connection, then <a href="">load the page again</a>. If that does not help, try another browser. Your saved work is still there.</p></main>';
+})();
+</script>
+</body>
+</html>

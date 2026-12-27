@@ -6,11 +6,13 @@
 
   L.owner = 'WadiRunLab is owned and run by Prof.\u00a0Mahmoud\u00a0Hammouri.';
   /* Constants as the book rounds them. */
-  L.k = { h: 6.63e-34, hev: 4.14e-15, c: 3.00e8, hc: 1240, e: 1.60e-19, me: 9.11e-31, mp: 1.67e-27, aB: 0.0529, E0: 13.6, R: 1.097e7, g: 9.80 };
+  L.k = { h: 6.63e-34, hev: 4.14e-15, c: 3.00e8, hc: 1240, e: 1.60e-19, me: 9.11e-31, mp: 1.67e-27, aB: 0.0529, E0: 13.6, R: 1.097e7, g: 9.80,
+    ke: 8.99e9, G: 6.67e-11, gas: 8.31, kB: 1.38e-23, NA: 6.02e23, atm: 1.01e5, sigma: 5.67e-8, mu0: 4e-7 * Math.PI };
 
   /* ---------- text ----------
-     Lesson text is written with *x* for a variable, ^{2} raised and _{1} lowered. */
-  L.mk = s => String(s == null ? '' : s)
+     Lesson text is written with *x* for a variable, ^{2} raised and _{1} lowered. A number stays on one line with its unit. */
+  const UNIT = /(\d) (?=(?:[kMGmc\u00b5n]?(?:m|g|s|N|J|W|V|A|C|T|Pa|Hz|eV|L|mol|\u03a9)|kWh|h|min|dB|K|\u00b0C|\u00b0F|mi|ft|lb|in\.|%|cal|kcal|atm)(?![a-zA-Z\u2019]))/g;
+  L.mk = s => String(s == null ? '' : s).replace(UNIT, '$1\u00a0').replace(/(\d) \u00d7 (?=10(?:\^|<sup>))/g, '$1\u00a0\u00d7\u00a0')
     .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\*([^*\n]+)\*/g, '<i class="v">$1</i>');
   L.plain = s => L.mk(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   L.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,10 +20,13 @@
 
   /* ---------- numbers ---------- */
   const minus = s => s.replace(/-/g, '\u2212');
-  const commas = s => s.replace(/^(\D?)(\d{5,})/, (m, a, b) => a + b.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  const commas = s => s.replace(/^(\D?)(\d{4,})/, (m, a, b) => a + b.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
   L.fix = (x, dec) => x == null || !isFinite(x) ? '\u2013' : minus(commas((+x.toFixed(dec) === 0 ? 0 : x).toFixed(dec)));
   /* 6.63 x 10^-34, as page text */
   L.sci = (x, n) => { const p = x.toExponential((n || 3) - 1).split('e'); return minus(p[0]) + '\u00a0\u00d7\u00a010<sup>' + minus(String(+p[1])) + '</sup>'; };
+  /* the same for a picture, where nothing can be raised: 6.63 x 10 with raised digits as characters of their own */
+  L.up = n => String(n).replace(/[-\u2212]/g, '\u207b').replace(/\d/g, d => '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'[d]);
+  L.sciPic = (x, n) => { const p = x.toExponential((n || 3) - 1).split('e'); return minus(p[0]) + '\u00a0\u00d7\u00a010' + L.up(+p[1]); };
   /* n significant figures: an ordinary number where that is readable, a power of ten where it is not */
   L.num = (x, n) => {
     n = n || 3;
@@ -123,12 +128,15 @@
 
   /* ---------- units and their stops ---------- */
   L.units = {};
-  L.unit = u => { u.stops = []; L.units[u.id] = u; L.now = u; return u; };
+  /* Every unit has its own experiments, so two units can use the same name. */
+  L.unit = u => { u.stops = []; u.sims = L.sims = {}; L.units[u.id] = u; L.now = u; return u; };
   L.stop = s => {
     const seen = {};
     s.blocks.forEach(b => { seen[b.t] = (seen[b.t] || 0) + 1; b.key = b.t + seen[b.t]; });
     L.now.stops.push(s); return s;
   };
+  /* One problem from each of these stops, in this order and with new numbers: make: L.mixed(['a', 'b', 'c']) */
+  L.mixed = ids => { const u = L.now; return (r, k) => { const s = u.stops.find(q => q.id === ids[k % ids.length]); return r.pick(s.blocks.filter(b => b.t === 'practice')).make(r, r.step(0, 11, 1)); }; };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -10,7 +10,7 @@
     return {
       controls: [{ k: 'show', type: 'check', name: 'Show the water molecules', def: false }],
       tasks: [
-        { id: 'watch', ask: 'Watch the grain for a few seconds. Nobody touches it. What could make it jump around?', when: () => !lab.v.show && t > 5, hold: 0, say: 'In 1827 the botanist Robert Brown saw this under his microscope, and he had no explanation.' },
+        { id: 'watch', ask: 'Watch the grain for a few seconds. Nobody touches it. What could make it jump around?', when: () => t > 5, hold: 0, say: 'In 1827 the botanist Robert Brown saw this under his microscope, and he had no explanation.' },
         { id: 'show', ask: 'Now make the water molecules visible.', when: () => lab.v.show, hold: 2.5, say: 'Molecules hit the grain from all sides, but never quite evenly. In 1905 Einstein worked out how far a grain should wander. The measurements agreed, and after that hardly anyone doubted that atoms are real.' }
       ],
       height: w => w * (w < 600 ? .62 : .5), describe: () => 'A grain in water jumps around on a zigzag path. ' + (lab.v.show ? 'Hundreds of small molecules hit it from all sides.' : 'Nothing else can be seen.'),
@@ -21,7 +21,7 @@
       },
       draw(g, w, h) {
         if (!mol) setup(); const k = w / W, oy = (h - H * k) / 2, X = x => x * k, Y = y => oy + y * k; g.fillStyle = '#06141b'; g.fillRect(0, 0, w, h); if (lab.v.show) mol.forEach(p => D.dot(g, X(p.x), Y(p.y), Math.max(1.8, 2.7 * k), 'rgba(120,205,235,.75)')); if (path.length > 1) D.path(g, path.map(p => [X(p[0]), Y(p[1])]), 'rgba(255,200,87,.75)', 1.5);
-        const x = X(gr.x), y = Y(gr.y), r = R * k, q = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r); q.addColorStop(0, '#ffe7ad'); q.addColorStop(1, '#9b6a17'); D.dot(g, x, y, r, q); D.text(g, 'a grain in water, 500 times bigger than it is', 12, h - 15, { s: 13, max: w - 24, halo: '#06141b' });
+        const x = X(gr.x), y = Y(gr.y), r = R * k, q = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r); q.addColorStop(0, '#ffe7ad'); q.addColorStop(1, '#9b6a17'); D.dot(g, x, y, r, q); D.text(g, !lab.v.show ? 'a grain in water under the microscope' : w < 600 ? 'Real molecules are thousands of times smaller.' : 'Drawn far too big: real molecules are thousands of times smaller than the grain.', 12, h - 15, { s: 13, max: w - 24, halo: '#06141b' });
       }
     };
   };
@@ -49,8 +49,8 @@
         { k: 'atom', type: 'pick', name: 'Kind of atom', def: 'real', options: [['real', 'The real one'], ['soft', 'The \u201csoft cake\u201d of 1904']] },
         { k: 'one', type: 'button', name: 'Fire one', main: true, press: fire }, { k: 'all', type: 'button', name: 'Fire 8,000 at a gold foil', press: pour }],
       tasks: [
-        { id: 'bend', ask: 'Something is hidden in there. Fire at different heights until three of your shots have clearly bent away.', count: () => bent() + ' of 3', say: 'Something in there pushes them away, so it must be positive like the alpha particles. And it is tiny, because most shots go past it almost straight.' },
-        { id: 'back', ask: 'Now find it. Hit it so well that the alpha particle comes back.', say: 'Head-on. Whatever turned that particle around has to be very heavy as well as tiny. This is the nucleus.' },
+        { id: 'bend', ask: 'Something is hidden in there. Fire at different heights until three of your shots have clearly bent away.', count: () => bent() + ' of 3', hint: 'Shoot at many different heights. Where a path bends, shoot again close by.', say: 'Something in there pushes them away, so it must be positive like the alpha particles. And it is tiny, because most shots go past it almost straight.' },
+        { id: 'back', ask: 'Now find it. Hit it so well that the alpha particle comes back.', hint: 'Shots above the hidden thing bend up, and shots below it bend down. Aim between them.', say: 'Head-on. Whatever turned that particle around has to be very heavy as well as tiny. This is the nucleus.' },
         { id: 'foil', ask: 'Rutherford\u2019s team could not aim. They shot at a thin gold foil and counted. Fire 8,000.', say: 'Nearly all of them go straight on. About one in 8,000 comes back.' },
         { id: 'soft', ask: 'Before 1911 people thought of the atom as a soft cake: the positive charge spread out, with the electrons in it like raisins. Fire 8,000 at that one.', say: 'Not a single one comes back. Spread out like that, the charge is far too thin to turn an alpha particle around. So the cake model was wrong.' }
       ],
@@ -66,7 +66,7 @@
         const sm = w < 600;
         if (rain) {
           const cx = w * (sm ? .5 : .4), cy = h * (sm ? .4 : .5), R = Math.min(h * (sm ? .33 : .42), w * .36), A = a => [cx + Math.cos(a * Math.PI / 180) * R, cy - Math.sin(a * Math.PI / 180) * R]; g.globalCompositeOperation = 'lighter'; D.line(g, 0, cy, cx, cy, 'rgba(255,200,87,.35)', 7); D.line(g, 0, cy, cx, cy, 'rgba(255,225,160,.8)', 2); rain.f.forEach(f => { const [x, y] = A(f[0]), a = f[2] ? 1 : Math.max(0, 1 - (t - f[1]) / .5); D.line(g, cx, cy, x, y, f[2] ? 'rgba(255,122,128,.95)' : 'rgba(255,200,87,' + .28 * a + ')', f[2] ? 2.4 : 1.2); D.glow(g, x, y, f[2] ? 20 : 11, f[2] ? [255, 122, 128] : [255, 214, 130], a); }); g.globalCompositeOperation = 'source-over';
-          D.ring(g, cx, cy, R, 'rgba(170,180,215,.45)', 5); D.box(g, cx - 3, cy - R * .42, 6, R * .84, 1, D.fade(g, cx - 3, 0, cx + 3, 0, ['#b98316', '#ffe49a', '#b98316'])); D.text(g, 'gold foil', cx + 9, cy - R * .42 - 9, { s: 13 }); D.text(g, 'alpha particles', 8, cy + 18, { s: 13 });
+          D.ring(g, cx, cy, R, 'rgba(170,180,215,.45)', 5); D.box(g, cx - 3, cy - R * .42, 6, R * .84, 1, D.fade(g, cx - 3, 0, cx + 3, 0, ['#b98316', '#ffe49a', '#b98316'])); D.text(g, 'gold foil', cx + 9, cy - R * .42 - 9, { s: 13 }); D.text(g, 'alpha particles', 8, cy + 18, { s: 13, halo: '#000' });
           const rows = [['Straight on (less than 10\u00b0)', rain.c[0], '#fff'], ['Bent (10\u00b0 to 90\u00b0)', rain.c[1], '#fff'], ['Back again (more than 90\u00b0)', rain.c[2], rain.c[2] ? D.c.rose : '#fff']], x = sm ? 16 : w * .69, y0 = sm ? h * .8 : h * .32; rows.forEach((r, i) => { const y = y0 + i * (sm ? 21 : 62); if (sm) { D.text(g, r[0], x, y, { s: 13.5 }); D.text(g, L.fix(r[1], 0).replace(/^(\d)(\d{3})$/, '$1,$2'), w - 16, y, { s: 15, b: 700, c: r[2], a: 'right' }); } else { D.text(g, r[0], x, y, { s: 13.5, max: w - x - 10 }); D.text(g, String(r[1]).replace(/^(\d)(\d{3})$/, '$1,$2'), x, y + 23, { s: 25, b: 700, f: D.HEAD, c: r[2] }); } }); return;
         }
         const k = h / (2 * HALF), X = x => w * .5 + x * k, Y = y => h / 2 - y * k, found = lab.memo.t.back && !soft(); if (soft()) { g.fillStyle = 'rgba(255,170,120,.13)'; g.fillRect(0, 0, w, h); D.text(g, 'positive charge, spread out evenly', w / 2, 20, { a: 'center', s: 13.5 }); }
@@ -74,7 +74,7 @@
         if (shot) { line(shot.p, '#ffe2a0', 2); const x = X(shot.x), y = Y(shot.y); D.glow(g, x, y, 22, [255, 200, 87], .9); D.dot(g, x, y, 5, '#fff3d4'); }
         const gy = Y(lab.v.y); if (!soft()) { D.box(g, -4, gy - 11, 30, 22, 4, D.fade(g, 0, gy - 11, 0, gy + 11, ['#5a5f77', '#c4c9da', '#3f4358'])); D.box(g, 24, gy - 5, 9, 10, 2, '#c4c9da'); D.line(g, 38, gy, X(0) - 30, gy, 'rgba(255,255,255,.2)', 1, [2, 7]); }
         if (found) { D.glow(g, X(0), Y(place()), 26, [255, 110, 110], .9); D.dot(g, X(0), Y(place()), 3.2, '#fff'); D.text(g, 'nucleus', X(0) + 13, Y(place()) - 15, { s: 13.5, b: 600, c: '#fff', halo: '#000' }); }
-        D.text(g, sm ? 'The middle of a gold atom' : 'The very middle of a gold atom. The whole atom is 140 times wider than this picture.', w - 10, h - 13, { s: 12.5, a: 'right', max: w - 50 });
+        D.text(g, sm ? 'The middle of a gold atom' : 'The very middle of a gold atom. The whole atom is about 140 times as high as this picture.', w - 10, h - 13, { s: 12.5, a: 'right', max: w - 50 });
       }
     };
   };
@@ -111,7 +111,7 @@
         { t: 'Most went straight through, but a few came back.', say: 'Yes. About one in 8,000 came back, and nobody had expected that.' },
         { t: 'Most of them bounced back.', say: 'Only about one in 8,000 did. Nearly all of them went straight through.' }] },
 
-      { t: 'lab', sim: 'aim', title: 'Hunt for something hidden', intro: 'You look at the very middle of a gold atom. Somewhere in this picture there is something you can\u2019t see. Shoot alpha particles at it and use what you see to find it.', nav: 'Hunt for the nucleus' },
+      { t: 'lab', sim: 'aim', title: 'Hunt for something hidden', intro: 'You look at the very middle of a gold atom. Somewhere in this picture there is something you can\u2019t see. Shoot alpha particles at it and use what you see to find it. Heights are in femtometers (fm). 1 fm is 10^{\u221215} m.', nav: 'Hunt for the nucleus' },
 
       { t: 'text', title: 'The atom is almost empty', verdict: true, body: [
         '<p>An alpha particle is 7,000 times heavier than an electron, so electrons can\u2019t stop it. To turn it around, you need a lot of positive charge and a lot of mass in one tiny place. Rutherford called this place the <b>nucleus</b>.</p>',
@@ -126,14 +126,14 @@
         ['Nearly all the mass of an atom sits in a tiny nucleus.', 3, 'Right. A few alpha particles came back from the gold foil.']] },
 
       { t: 'practice', make: (r, k) => {
-        if (k % 2 === 0) { const N = r.step(2, 9, 1), E = r.pick([5e4, 6e4, 8e4, 1e5, 1.2e5, 1.5e5, 2e5]), m = +(N * K.e * E / K.g).toPrecision(3), q = m * K.g / E; return { ask: 'An oil drop with a mass of ' + L.sci(m) + ' kg floats in an electric field of ' + L.sci(E) + ' V/m. How many extra electrons does it carry?', ans: N, tol: .03, unit: 'electrons', traps: [[m / E / K.e, 'You left out *g*. The weight is *mg*.'], [q, 'That is the charge in coulombs. Divide it by the charge of one electron.']], hint: 'It floats, so *qE* = *mg*. Find *q*, then divide by 1.60 \u00d7 10^{\u221219} C.', steps: ['*q* = *mg*/*E* = ' + L.sci(m) + ' \u00d7 9.80 \u00f7 ' + L.sci(E) + ' = ' + L.sci(q) + ' C', '*N* = ' + L.sci(q) + ' \u00f7 1.60 \u00d7 10^{\u221219} = ' + N] }; }
+        if (k % 2 === 0) { const N = r.step(2, 9, 1), E = r.pick([5e4, 6e4, 8e4, 1e5, 1.2e5, 1.5e5, 2e5]), m = +(N * K.e * E / K.g).toPrecision(3), q = m * K.g / E; return { ask: 'An oil drop with a mass of ' + L.sci(m) + ' kg floats in an electric field of ' + L.sci(E) + ' V/m. How many extra electrons does it carry?', ans: N, tol: .03, unit: 'electrons', traps: [[m / E / K.e, 'You left out *g*. The weight is *mg*.'], [q, 'That is the charge in coulombs. Divide it by the charge of one electron.']], hint: 'It floats, so *qE* = *mg*. Find *q*, then divide by 1.60 \u00d7 10^{\u221219} C.', steps: ['*q* = *mg*/*E* = ' + L.sci(m) + ' \u00d7 9.80 \u00f7 (' + L.sci(E) + ') = ' + L.sci(q) + ' C', '*N* = ' + L.sci(q) + ' \u00f7 (1.60 \u00d7 10^{\u221219}) = ' + (+q.toPrecision(3) / K.e).toFixed(2) + ', so ' + N] }; }
         const [name, d, s] = r.pick([['a marble', .015, '1.5 cm'], ['a golf ball', .043, '4.3 cm'], ['a baseball', .074, '7.4 cm'], ['a basketball', .24, '24 cm'], ['a pea', .008, '0.8 cm']]), D0 = d * 1e5 / 1000; return { ask: 'Imagine a nucleus as big as ' + name + ' (' + s + ' wide). An atom is 100,000 times wider than its nucleus. How wide would the whole atom be, in kilometers?', ans: D0, unit: 'km', traps: [[D0 * 1000, 'That is in meters. The question asks for kilometers.']], hint: 'Multiply the width by 100,000 and change the unit.', steps: [s + ' = ' + d + ' m', d + ' m \u00d7 100,000 = ' + L.fix(d * 1e5, 0) + ' m = ' + L.num(D0, 2) + ' km'], say: 'Right. And all of that space is empty, apart from a few electrons.' };
       } },
 
       { t: 'check', qs: [
-        { ask: 'Nearly all alpha particles go straight through the gold foil. What does this tell you?', a: 0, options: [['Most of an atom is empty space.', 'Right. They hardly ever come near anything heavy.'], ['Alpha particles are too fast to be stopped.', 'The same fast particles do bounce back when they hit a nucleus.'], ['Gold is a soft metal.', 'How soft the metal is does not matter to a single particle that flies between the atoms.']] },
-        { ask: 'A few alpha particles come straight back. What does this tell you?', a: 2, options: [['They hit an electron.', 'An alpha particle is 7,000 times heavier than an electron. It would brush it aside.'], ['The foil is thicker in some places.', 'A thicker foil would slow them down a little more, but not turn them around.'], ['There is something small, heavy and positive in each atom.', 'Right. Only a strong push from something very heavy turns them around.']] },
-        { ask: 'How wide is a nucleus compared with its atom?', a: 1, options: [['About half as wide', 'Then most alpha particles would bounce back.'], ['About 100,000 times narrower', 'Right. 10^{\u221215} m compared with 10^{\u221210} m.'], ['About 100 times narrower', 'It is much smaller than that. Compare 10^{\u221215} m with 10^{\u221210} m.']] }] },
+        { ask: 'Alpha particles are shot at a very thin gold foil. Nearly all of them go straight through. What does this tell you?', a: 0, options: [['Most of an atom is empty space.', 'Right. They hardly ever come near anything heavy.'], ['Alpha particles are too fast to be stopped.', 'The same fast particles do bounce back when they hit a nucleus.'], ['Gold is a soft metal.', 'How soft the metal is does not matter to a single particle that flies between the atoms.']] },
+        { ask: 'Alpha particles are shot at a very thin gold foil. A few of them come straight back. What does this tell you?', a: 2, options: [['They hit an electron.', 'An alpha particle is 7,000 times heavier than an electron. It would brush it aside.'], ['The foil is thicker in some places.', 'A thicker foil would slow them down a little more, but not turn them around.'], ['There is something small, heavy and positive in each atom.', 'Right. Only a strong push from something very heavy turns them around.']] },
+        { ask: 'How wide is a nucleus compared with its atom?', a: 1, options: [['About half as wide', 'Then its charge would be spread out almost as thinly as in the soft cake, and not one alpha particle would come back.'], ['About 100,000 times narrower', 'Right. 10^{\u221215} m compared with 10^{\u221210} m.'], ['About 100 times narrower', 'It is much smaller than that. Compare 10^{\u221215} m with 10^{\u221210} m.']] }] },
 
       { t: 'book', secs: ['30.1', '30.2'], look: ['The path of a grain in water, drawn point by point.', 'The drawing of alpha particles going past nuclei in the gold foil.'], q: { ask: 'In Rutherford\u2019s experiment, about one alpha particle in how many came straight back?', ans: 8000, abs: 100, unit: '', hint: 'Look in section 30.2, in the part about the nucleus.', say: 'Right. You fired just enough to see one.' } },
 

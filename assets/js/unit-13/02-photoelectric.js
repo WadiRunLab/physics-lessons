@@ -21,7 +21,7 @@
   };
 
   L.sims.photo = lab => {
-    const Kmax = () => K.hc / lab.v.nm - METAL[lab.v.m][1], amps = () => { const k = Kmax(), V = lab.v.V; return k <= 0 || V >= k ? 0 : 40 * lab.v.br / 100 * (1 - Math.pow(V / k, 1.5)); };
+    const Kmax = () => K.hc / lab.v.nm - METAL[lab.v.m][1], amps = () => { const k = Kmax(), V = lab.v.V; return k <= 0 || V >= k ? 0 : 40 * lab.v.br / 100 * (1 - Math.pow(V / k, 1.5)); }, nA = () => { const a = amps(); return a > 1e-6 && a < .1 ? 'under 0.1' : a.toFixed(1); };
     let ph = [], es = [], acc = 0, t = 0, got = 0, view, tab, box;
     const pts = () => lab.memo.pts = lab.memo.pts || [], of = m => pts().filter(p => p.m === m).length;
     const graph = (g, w, h) => L.planckGraph(g, w, h, pts());
@@ -40,8 +40,8 @@
       if (of('K') >= 4) lab.hit('stop4'); if (['Ca', 'Ag'].some(m => of(m) >= 2)) lab.hit('metal');
     };
     const edge = () => {
-      const { nm, m } = lab.v, on = Kmax() > 0; if (m !== 'K') return lab.note('First do this for potassium.', 'no'); if (lab.v.br < 1) return lab.note('The lamp is off.', 'no');
-      if (nm >= 546 && nm <= 557) { lab.memo.edge = nm; lab.note('The edge for potassium is at 554\u00a0nm.', 'ok'); lab.hit('edge'); } else lab.note(on ? 'Electrons do come out here, but they still do at a longer wavelength. Go further toward red.' : 'Nothing comes out here. Go to a shorter wavelength until it starts.', 'no');
+      const { nm, m } = lab.v, on = Kmax() > 0; if (m !== 'K') return lab.note('This task is about potassium. Choose potassium for it.', 'no'); if (lab.v.br < 1) return lab.note('The lamp is off.', 'no');
+      if (nm >= 551 && nm <= 555) { lab.memo.edge = nm; lab.note('The edge for potassium is at 554\u00a0nm.', 'ok'); lab.hit('edge'); } else lab.note(on ? 'Electrons do come out here, but they still do at a longer wavelength. Go further toward red.' : 'Nothing comes out here. Go to a shorter wavelength until it starts.', 'no');
     };
     return {
       start() { table(); }, change(k) { if (k === 'm' || k === 'nm') got = 0; if (k === 'm') { es = []; } },
@@ -51,16 +51,16 @@
         { k: 'br', name: 'Brightness', min: 0, max: 100, step: 1, jump: 5, def: 30, unit: '%' },
         { k: 'V', name: 'Stopping voltage', min: 0, max: 5, step: .01, def: 0, unit: 'V', dec: 2, typed: true },
         { k: 'e', type: 'button', name: 'Mark the edge', press: edge }, { k: 'r', type: 'button', name: 'Record the stopping voltage', main: true, press: record }],
-      meters: [{ name: 'Light', val: () => L.colorName(lab.v.nm) }, { name: 'Frequency', val: () => freq(lab.v.nm).toFixed(2) + ' \u00d7 10^{14} Hz' }, { name: 'Current', val: () => amps().toFixed(1) + '\u00a0nA' }],
+      meters: [{ name: 'Light', val: () => L.colorName(lab.v.nm) }, { name: 'Frequency', val: () => freq(lab.v.nm).toFixed(2) + ' \u00d7 10^{14} Hz' }, { name: 'Current', val: () => nA() + '\u00a0nA' }],
       tasks: [
-        { id: 'red', ask: 'Shine the brightest red light you can on the potassium. Do any electrons come out?', when: () => lab.v.m === 'K' && lab.v.nm >= 620 && lab.v.br >= 95, hold: 1.2, say: 'Not one. More red light does not help.' },
-        { id: 'out', ask: 'Now make the lamp dim (40% or less) and change the color until electrons come out.', when: () => lab.v.m === 'K' && Kmax() > 0 && lab.v.br >= 5 && lab.v.br <= 40 && got >= 3, hold: 0, say: 'Even a faint beam does it, and it does it at once. What counts is the wavelength.' },
-        { id: 'edge', ask: 'Find the longest wavelength that still works for potassium. Then press \u201cMark the edge\u201d.', say: 'About 554 nm. Beyond it nothing comes out, no matter how bright the lamp is.' },
-        { id: 'stop4', ask: 'Measure how energetic the fastest electrons are. Raise the stopping voltage until the current just reads zero, and record it. Do this at four wavelengths.', count: () => Math.min(4, of('K')) + ' of 4', say: () => { const r = L.planck(pts()).find(q => q.m === 'K'); return 'Your points lie on a straight line with a slope of ' + (r && r.h ? L.sci(r.h) : L.sci(K.hev)) + ' V\u00b7s. Remember that number.'; } },
-        { id: 'metal', ask: 'Change the metal and record two points for it. What stays the same?', count: () => Math.min(2, Math.max(of('Ca'), of('Ag'))) + ' of 2', say: 'The new line starts at a different frequency, but it is just as steep. The slope does not depend on the metal at all.' }
+        { id: 'red', ask: 'Shine the brightest red light you can on the potassium. Do any electrons come out?', when: () => lab.v.m === 'K' && lab.v.nm >= 625 && lab.v.br >= 95, hold: 1.2, say: 'Not one. More red light does not help.' },
+        { id: 'out', ask: 'Now make the lamp dim (40% or less) and change the color until electrons come out.', when: () => lab.v.m === 'K' && Kmax() > 0 && lab.v.br >= 5 && lab.v.br <= 40 && got >= 3, hold: 0, hint: 'Go from red toward violet.', say: 'Even a faint beam does it, and it does it at once. What counts is the wavelength.' },
+        { id: 'edge', ask: 'Find the longest wavelength that still works for potassium. Then press \u201cMark the edge\u201d.', hint: 'Start at 500 nm, where electrons come out. Then go toward red in small steps.', say: 'About 554 nm. Beyond it nothing comes out, no matter how bright the lamp is.' },
+        { id: 'stop4', ask: 'Measure how energetic the fastest electrons are. Raise the stopping voltage until the current just reads zero, and record it. Do this at four wavelengths.', count: () => Math.min(4, of('K')) + ' of 4', hint: 'Go up in big steps first, then in steps of 0.01 V. Choose wavelengths far apart, such as 500, 400, 300 and 250 nm.', say: () => { const r = L.planck(pts()).find(q => q.m === 'K'); return 'Your points lie on a straight line with a slope of ' + (r && r.h ? L.sci(r.h) : L.sci(K.hev)) + ' V\u00b7s. Remember that number.'; } },
+        { id: 'metal', ask: 'Change the metal and record two points for it. What stays the same?', count: () => Math.min(2, Math.max(of('Ca'), of('Ag'))) + ' of 2', hint: 'Calcium needs light below 458 nm, and silver needs ultraviolet light below 262 nm.', say: 'The new line starts at a different frequency, but it is just as steep. The slope does not depend on the metal at all.' }
       ],
       height: w => w < 600 ? 330 : 390,
-      describe: () => { const k = Kmax(); return 'A lamp shines ' + L.colorName(lab.v.nm) + ' light on a ' + METAL[lab.v.m][0].toLowerCase() + ' plate in a glass tube. ' + (lab.v.br < 1 ? 'The lamp is off.' : k <= 0 ? 'No electrons come out.' : 'Electrons fly out of the plate. ' + (lab.v.V >= k ? 'All of them turn back before they reach the other plate.' : amps().toFixed(1) + ' nanoamperes reach the other plate.')); },
+      describe: () => { const k = Kmax(); return 'A lamp shines ' + L.colorName(lab.v.nm) + ' light on a ' + METAL[lab.v.m][0].toLowerCase() + ' plate in a glass tube. ' + (lab.v.br < 1 ? 'The lamp is off.' : k <= 0 ? 'No electrons come out.' : 'Electrons fly out of the plate. ' + (lab.v.V >= k ? 'All of them turn back before they reach the other plate.' : nA() + ' nanoamperes reach the other plate.')); },
       extra(side) { const gbox = el('div', {}); tab = el('div', {}); box = el('div', { class: 'data' }, gbox, tab); side.append(box); view = L.canvas(gbox, () => 236, graph, 'Graph of stopping voltage against frequency'); },
       tick(dt) {
         const v = lab.v, k = Kmax(), C = .62; t += dt; acc += dt * v.br * .17; while (acc > 1) { acc--; ph.push({ u: 0, o: lab.rnd() * 2 - 1 }); }
@@ -72,7 +72,7 @@
         /* wires, meter and battery */
         g.lineJoin = 'round'; g.beginPath(); g.moveTo(px, my + ph2); g.lineTo(px, base); g.lineTo(cx, base); g.lineTo(cx, my + ph2); g.strokeStyle = '#6c7088'; g.lineWidth = 2.2; g.stroke();
         const ax = px + (cx - px) * .3, bx = px + (cx - px) * .72, R = sm ? 21 : 26; D.dot(g, ax, base, R, '#0d0e17'); D.ring(g, ax, base, R, '#9fa4bd', 2); const ang = Math.PI * (1.2 + .6 * Math.min(1, I / 40)); for (let i = 0; i <= 4; i++) { const q = Math.PI * (1.2 + .15 * i); D.line(g, ax + Math.cos(q) * (R - 7), base + 7 + Math.sin(q) * (R - 7), ax + Math.cos(q) * (R - 3.5), base + 7 + Math.sin(q) * (R - 3.5), '#9fa4bd', 1.4); } D.line(g, ax, base + 7, ax + Math.cos(ang) * (R - 6), base + 7 + Math.sin(ang) * (R - 6), D.c.beam, 2.2); D.text(g, 'nA', ax, base + 14, { a: 'center', s: 11 });
-        g.fillStyle = '#000'; g.fillRect(bx - 11, base - 4, 22, 8); D.line(g, bx - 8, base - 9, bx - 8, base + 9, '#dfe2ee', 5); D.line(g, bx + 8, base - 17, bx + 8, base + 17, '#dfe2ee', 2.4); D.text(g, '\u2212', bx + 22, base - 13, { s: 15, a: 'center', b: 700 }); D.text(g, '+', bx - 22, base - 13, { s: 15, a: 'center', b: 700 }); D.text(g, v.V.toFixed(2) + ' V', bx, base + 29, { a: 'center', s: 13, c: '#fff', b: 600 }); D.text(g, 'current ' + I.toFixed(1) + ' nA', ax, base + (sm ? 33 : 38), { a: 'center', s: 13, c: '#fff', b: 600 });
+        g.fillStyle = '#000'; g.fillRect(bx - 11, base - 4, 22, 8); D.line(g, bx - 8, base - 17, bx - 8, base + 17, '#dfe2ee', 2.4); D.line(g, bx + 8, base - 9, bx + 8, base + 9, '#dfe2ee', 5); D.text(g, '\u2212', bx + 22, base - 13, { s: 15, a: 'center', b: 700 }); D.text(g, '+', bx - 22, base - 13, { s: 15, a: 'center', b: 700 }); D.text(g, v.V.toFixed(2) + ' V', bx, base + 29, { a: 'center', s: 13, c: '#fff', b: 600 }); D.text(g, 'current ' + nA() + ' nA', ax, base + (sm ? 33 : 38), { a: 'center', s: 13, c: '#fff', b: 600 });
         /* glass tube */
         D.box(g, x0, ty, x1 - x0, th, th / 2.4, 'rgba(150,180,255,.05)', 'rgba(190,210,255,.5)', 1.6); D.line(g, x0 + th * .4, ty + 7, x1 - th * .4, ty + 7, 'rgba(255,255,255,.16)', 3);
         /* lamp and beam */
@@ -164,7 +164,7 @@
         { ask: 'The binding energy of a metal is 2.3 eV. Two photons of 1.5 eV each hit the metal, one after the other. What happens?', a: 2, options: [
           ['One electron comes out with 0.7 eV.', 'That would need one electron to collect both photons. In ordinary light an electron takes only one.'], ['Two electrons come out.', 'Each electron would need 2.3 eV, and each photon brings only 1.5 eV.'], ['Nothing comes out.', 'Right. One photon goes to one electron, and 1.5 eV is not enough.']] }] },
 
-      { t: 'book', secs: ['29.2'], look: ['The list of facts about the photoelectric effect. You saw most of them in the tube.', 'The example with violet light on calcium. Do it on paper before you read the solution.'], q: { ask: 'What is the longest wavelength that can knock electrons out of calcium?', ans: 459, abs: 4, unit: 'nm', hint: 'Look for calcium in the section. You can also work it out from its binding energy, 2.71 eV.', say: 'Right. Green, yellow and red light do nothing to calcium.' } },
+      { t: 'book', secs: ['29.2'], look: ['The list of facts about the photoelectric effect. You saw most of them in the tube.', 'The example with violet light on calcium. Do it on paper before you read the solution.'], q: { ask: 'What is the longest wavelength that can knock electrons out of calcium?', ans: 459, abs: 4, unit: 'nm', hint: 'Look for calcium in the section. You can also work it out from its binding energy, 2.71 eV.', steps: ['At the longest wavelength, a photon brings just the binding energy: 1240/*\u03bb* = 2.71', '*\u03bb* = 1240 \u00f7 2.71 = 458 nm', 'The book gets 459 nm, because it rounds a little differently.'], say: 'Right. Green, yellow and red light do nothing to calcium.' } },
 
       { t: 'tell', ask: 'Why can a dim violet lamp knock electrons out of potassium when a bright red lamp can\u2019t?', model: 'Light comes in photons, and an electron takes one photon at a time. A violet photon has more energy than the electron needs to get out of the metal. A red photon has less. A brighter red lamp only sends more photons that are each too weak.', points: ['One electron takes one photon.', 'A photon\u2019s energy depends on the frequency (or the color), not on the brightness.', 'The photon must bring at least the binding energy.'] }
     ]

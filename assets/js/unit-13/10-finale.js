@@ -4,7 +4,7 @@
   const L = window.L, D = L.draw, K = L.k;
 
   /* ---------- a spectrometer pointed at a hydrogen lamp ---------- */
-  const E = n => -K.E0 / (n * n), wave = e => K.hc / e, near = (a, b) => Math.abs(a - b) <= Math.max(2, b * .008);
+  const E = n => -K.E0 / (n * n), wave = e => K.hc / e, near = (a, b) => isFinite(b) && Math.abs(a - b) <= Math.max(2, b * .008);
   /* the usual slips, and what they give */
   const SLIPS = [
     [n => wave(K.E0 / 2 - K.E0 / n), () => 'It looks as if you divided 13.6 by *n*. It has to be *n* squared.'],
@@ -23,9 +23,9 @@
     };
     const say = (n, s) => { const b = L.balmer.find(q => q[0] === n); return b[1] + ' nm. ' + s; };
     return {
-      controls: [{ k: 'nm', name: 'Set the spectrometer to', min: 80, max: 1500, step: 1, jump: 1, def: 550, unit: 'nm', dec: 0, typed: true }, { k: 'go', type: 'button', name: 'Look', main: true, press: look }],
+      controls: [{ k: 'nm', name: 'Set the spectrometer to', min: 80, max: 1500, step: 1, jump: 1, def: 700, unit: 'nm', dec: 0, typed: true }, { k: 'go', type: 'button', name: 'Look', main: true, press: look }],
       tasks: [
-        { id: 'n3', ask: 'An electron drops from level 3 to level 2. Work out the wavelength of its light. Set the spectrometer to it and look.', say: say(3, 'Red, the brightest of the four.') },
+        { id: 'n3', ask: 'An electron drops from level 3 to level 2. Work out the wavelength of its light. Set the spectrometer to it and look.', hint: '*E*_{3} is \u22121.51 eV and *E*_{2} is \u22123.40 eV. Divide 1240 by the difference.', say: say(3, 'Red, the brightest of the four.') },
         { id: 'n4', ask: 'From level 4 to level 2.', say: say(4, 'Blue-green.') },
         { id: 'n5', ask: 'From level 5 to level 2.', say: say(5, 'Violet-blue.') },
         { id: 'n6', ask: 'From level 6 to level 2.', say: say(6, 'Violet, close to the edge of what you can see. That was the last one. You have worked out the light of hydrogen.') }
@@ -64,7 +64,7 @@
     const real = () => LIGHT[lab.v.l][1], mine = () => Object.keys(LINES).filter(e => lab.v.e[e]), sum = list => [].concat(...list.map(e => LINES[e]));
     const test = () => {
       const a = real(), b = mine(), extra = b.find(e => !a.includes(e)), miss = a.find(e => !b.includes(e)); if (!b.length) { lab.note('Choose an element first. Its lines show up below the light, so you can compare.'); return; }
-      if (extra) { const l = LINES[extra].slice().sort((x, y) => y[1] - x[1]).find(q => !sum(a).some(z => Math.abs(z[0] - q[0]) < 1.2)); lab.note('Not quite. ' + (l ? NAME[extra][0].toUpperCase() + NAME[extra].slice(1) + ' has a line at ' + Math.round(l[0]) + '\u00a0nm, and this light has none there.' : 'Look at the lines that don\u2019t match.')); return; }
+      if (extra) { const off = d => LINES[extra].slice().sort((x, y) => y[1] - x[1]).find(q => !sum(a).some(z => Math.abs(z[0] - q[0]) < d)), far = off(6), close = off(1.2), N = NAME[extra][0].toUpperCase() + NAME[extra].slice(1); lab.note('Not quite. ' + (far ? N + ' has a line at ' + Math.round(far[0]) + '\u00a0nm, and this light has none there.' : close ? N + ' has its yellow line at ' + Math.round(close[0]) + '\u00a0nm. The yellow line in this light is 1 or 2\u00a0nm to the left, too little to see here. Try another element.' : 'Look at the lines that don\u2019t match.')); return; }
       if (miss) { const l = LINES[miss].slice().sort((x, y) => y[1] - x[1]).find(q => !sum(b).some(z => Math.abs(z[0] - q[0]) < 1.2)); lab.note('Right so far, but something is missing. What makes the line at ' + Math.round(l[0]) + '\u00a0nm?'); return; }
       lab.note('All the lines match.', 'ok'); lab.hit(lab.v.l);
     };
@@ -74,7 +74,7 @@
       tasks: [
         { id: 'sign', ask: 'A shop sign glows bright red. Which gas is in the tube?', say: 'Neon. Its many red and orange lines add up to the color of a neon sign.' },
         { id: 'street', ask: 'An old street lamp gives a strong yellow light. What is in it?', say: 'Sodium. Nearly all of its light has one color, so everything under such a lamp looks yellow or gray.' },
-        { id: 'sun', ask: 'This light comes from the edge of the Sun. More than one element is in it.', say: 'Hydrogen and helium. In 1868 people saw the yellow line at 588 nm in the light of the Sun, and it fit nothing on Earth. They named the new element after *helios*, the Greek word for the Sun. It was found on Earth 27 years later.' }
+        { id: 'sun', ask: 'This light comes from the edge of the Sun. More than one element is in it.', say: 'Hydrogen and helium. In 1868 people saw the yellow line at 588 nm in the light of the Sun, and it fit nothing on Earth. They named the new element after <i>helios</i>, the Greek word for the Sun. It was found on Earth 27 years later.' }
       ],
       height: w => w < 600 ? 280 : 300,
       describe: () => 'The light has lines at ' + sum(real()).map(q => Math.round(q[0])).sort((a, b) => a - b).join(', ') + ' nanometers. ' + (mine().length ? 'You compare it with ' + mine().map(e => NAME[e]).join(' and ') + ', which has lines at ' + sum(mine()).map(q => Math.round(q[0])).sort((a, b) => a - b).join(', ') + '.' : 'You have not chosen an element yet.'),
@@ -94,7 +94,7 @@
     id: 'finale', last: true, nm: 656, title: 'The four colors', why: 'You now know enough to work out the light of hydrogen, and to read other lights too.', min: 35,
     gist: 'Energy comes in steps, light comes in photons, and matter is a wave. Put these three together, and you can explain every color of hydrogen.',
     blocks: [
-      { t: 'lab', sim: 'four', title: 'Work out the light of hydrogen', nav: 'The four colors', intro: 'Anders \u00c5ngstr\u00f6m measured the colors of hydrogen in the 1860s. Nobody could explain them until 1913. Now it is your turn. Work out each wavelength on paper, then look whether there is light.' },
+      { t: 'lab', sim: 'four', title: 'Work out the light of hydrogen', nav: 'The four colors', intro: 'Anders \u00c5ngstr\u00f6m measured the colors of hydrogen in the 1860s. Nobody could explain them until 1913. Now it is your turn. A spectrometer shows one wavelength at a time. Work out each wavelength on paper, then look whether there is light.' },
 
       { t: 'order', title: 'Put the story together', ask: 'Why does hydrogen have just these colors? Tap the sentences in the right order. Each one follows from the one before.', miss: 'Something else has to come first. What does this sentence follow from?', say: 'That is the whole unit in five sentences.', items: [
         ['An electron is also a wave.', 'stop 4'],
@@ -107,7 +107,7 @@
 
       { t: 'practice', title: 'Nine questions from nine stops', need: 9, make: mixed },
 
-      { t: 'tell', ask: 'Nobody has ever been to the Sun. How do we know what it is made of?', model: 'Every element gives off its own set of colors, because its electrons can only be on certain levels. When you spread out the light of the Sun, the colors of hydrogen and helium show up. So these elements must be in the Sun.', points: ['Every element has its own set of colors.', 'The colors come from electrons that drop between certain levels.', 'The colors of hydrogen and helium are in the light of the Sun.'] },
+      { t: 'tell', ask: 'Nobody has ever been to the Sun. How do we know what it is made of?', model: 'Every element gives off its own set of colors, because its electrons can only be on certain levels. When you spread out the light from the edge of the Sun, the colors of hydrogen and helium show up. So these elements must be in the Sun.', points: ['Every element has its own set of colors.', 'The colors come from electrons that drop between certain levels.', 'The colors of hydrogen and helium are in the light from the edge of the Sun.'] },
 
       { t: 'reflect', title: 'Looking back', items: ['Which experiment helped you the most, and what did it show you?', 'What is still unclear? Your instructor reads this, so be honest.'], button: 'Save my answers', say: 'Saved. Both answers go into your report.' }
     ]

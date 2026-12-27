@@ -4,6 +4,9 @@
   const L = window.L, el = L.el, mk = L.mk, R = {};
   let W, unit, app, tick;
 
+  /* A unit has a number. The review of the whole course has a short name instead, and its stops are called units. */
+  const tag = () => unit.short || 'Unit ' + unit.n, here = () => unit.short ? 'the review' : 'unit ' + unit.n, word = () => unit.word || 'Stop', nameOfStop = s => (s.n == null ? '' : word() + ' ' + s.n + ': ') + s.title;
+
   /* ---------- the student's work ---------- */
   const key = () => unit.id;
   const fresh = () => ({ v: 1, unit: unit.id, seed: 1 + Math.floor(Math.random() * 1e6), name: '', course: '', stops: {}, first: null, last: null });
@@ -14,7 +17,7 @@
   L.work = () => W;
   /* What a stop adds up to: parts finished, questions, experiment tasks. */
   L.tally = stop => {
-    const s = stateOf(stop.id), t = { parts: stop.blocks.length, done: 0, q: 0, first: 0, right: 0, tasks: 0, tasksDone: 0, time: s.time, begun: s.at > 0 || Object.keys(s.done).length > 0 };
+    const s = stateOf(stop.id), t = { parts: stop.blocks.length, done: 0, q: 0, first: 0, right: 0, tasks: 0, tasksDone: 0, time: s.time, begun: s.at > 0 || Object.keys(s.done).length > 0 || Object.values(s.b).some(m => m.at > 0 || (m.runs || []).length > 0 || (m.log || []).some(q => q && q.end)) };
     const add = m => { t.q++; if (m && m.ok) { t.right++; if (m.n === 1) t.first++; } };
     stop.blocks.forEach(b => {
       if (s.done[b.key]) t.done++; const m = s.b[b.key] || {};
@@ -22,16 +25,24 @@
       else if (b.t === 'practice') { const n = Math.max(b.need || 2, (m.log || []).length); for (let i = 0; i < n; i++) add((m.log || [])[i]); }
       else if (b.t === 'sort') b.items.forEach((_, i) => add(m['s' + i]));
       else if (b.t === 'lab') { const n = L.taskCount[b.sim]; t.tasks += n; t.tasksDone += Math.min(n, Object.keys((m.lab || {}).t || {}).length); }
+      else if (L.counts[b.t]) L.counts[b.t](b, m, add);
     });
-    t.finished = t.done === t.parts; return t;
+    t.finished = t.done === t.parts || !!(stop.free && stop.free(W)); return t;
   };
   L.taskCount = {};
+  /* other kinds of parts can say how many questions they have: L.counts.scan = (block, saved, add) => add({ ok, n }) for each */
+  L.counts = {};
 
   /* ---------- small parts used everywhere ---------- */
   const btn = (text, go, cls) => el('button', { type: 'button', class: 'btn' + (cls ? ' ' + cls : ''), onclick: go }, text);
   const feedback = () => el('div', { class: 'fb', 'aria-live': 'polite' });
   const tell = (box, kind, html) => { box.className = 'fb ' + kind; box.innerHTML = ''; if (!html) return; box.append(el('span', { class: 'fb-i', html: kind === 'ok' ? L.icon.tick : kind === 'no' ? L.icon.no : '' }), el('div', { html: mk(html) })); };
   const showSteps = (host, steps) => host.append(el('ol', { class: 'worked' }, steps.map(s => el('li', { html: mk(s) }))));
+  /* The number pad of an iPhone has no minus sign. So on a touch screen every number field gets a key that changes the sign, whether the question needs it or not. */
+  const sign = a => {
+    const b = el('button', { type: 'button', class: 'sign', 'aria-label': 'Change the sign', onclick: () => { if (a.readOnly) return; const s = a.value.trim(); a.value = /^[-\u2212]/.test(s) ? s.slice(1).trim() : '\u2212' + s.replace(/^\+\s*/, ''); a.focus(); a.dispatchEvent(new Event('input', { bubbles: true })); } }, '+/\u2212');
+    b.addEventListener('mousedown', e => e.preventDefault()); return b;
+  };
 
   /* ---------- a question with answers to choose from ----------
      q: { ask, options: [[text, what to say when it is picked], ...], a: number of the right one, fixed } */
@@ -51,11 +62,11 @@
      q: { ask, ans, unit, tol or abs, sci (asks for a power of ten), traps, hint, steps, say } */
   const number = (host, q, m, done, o) => {
     o = o || {}; const fb = feedback(), a = el('input', { type: 'text', inputmode: q.sci ? 'text' : 'decimal', autocomplete: 'off', 'aria-label': (o.label ? L.plain(o.label) + ', ' : '') + 'your answer' + (q.unit ? ' in ' + L.plain(q.unit) : '') }), b = q.sci ? el('input', { type: 'text', autocomplete: 'off', class: 'exp', 'aria-label': 'power of ten' }) : null;
-    const line = el('div', { class: 'num' }, a, b ? [el('span', { class: 'times', html: '\u00d7\u00a010' }), b] : null, q.unit ? el('span', { class: 'unit', html: mk(q.unit) }) : null), go = btn('Check', () => check()), how = btn('Show me how', () => { m.shown = 1; paint(); save(); done(); }, 'quiet'), sol = el('div', {});
+    const line = el('div', { class: 'num' }, a, b ? [el('span', { class: 'times', html: '\u00d7\u00a010' }), b] : sign(a), q.unit ? el('span', { class: 'unit', html: mk(q.unit) }) : null), go = btn('Check', () => check()), how = btn('Show me how', () => { m.shown = 1; paint(); save(); done(); }, 'quiet'), sol = el('div', {});
     const paint = say => {
       if (m.v) { a.value = m.v[0]; if (b) b.value = m.v[1] || ''; }
       const end = m.ok || m.shown; [a, b].forEach(i => { if (i) i.readOnly = !!end; }); go.hidden = !!end; how.hidden = !!end || (m.n || 0) < 2 || !q.steps; line.className = 'num' + (m.ok ? ' ok' : m.n && !m.shown ? ' no' : '');
-      sol.innerHTML = ''; if (m.shown && !m.ok) { tell(fb, 'info', 'The answer is <b>' + (q.sci ? L.sci(q.ans) : L.num(q.ans)) + (q.unit ? ' ' + q.unit : '') + '</b>. Here is the way there:'); showSteps(sol, q.steps); } else if (m.ok) tell(fb, 'ok', q.say || 'Right.'); else if (say) tell(fb, 'no', say);
+      sol.innerHTML = ''; if (m.shown && !m.ok) { tell(fb, 'info', 'The answer is <b>' + (q.sci ? L.sci(q.ans) : L.num(q.ans)) + (q.unit ? ' ' + q.unit : '') + '</b>. This is how you get it:'); showSteps(sol, q.steps); } else if (m.ok) tell(fb, 'ok', q.say || 'Right.'); else if (say) tell(fb, 'no', say);
     };
     const check = () => {
       if (m.ok || m.shown) return; let v = L.read(a.value); if (v != null && b && b.value.trim()) { const e = L.read(b.value); v = e == null || Math.abs(e) > 300 ? null : v * Math.pow(10, e); }
@@ -67,7 +78,7 @@
     host.append(el('div', { class: 'q' + (o.cls ? ' ' + o.cls : '') }, q.ask ? el('p', { class: 'ask', html: mk(q.ask) }) : null, q.pic ? q.pic() : null, el('div', { class: 'answer' }, line, go, how), fb, sol)); paint(); if (m.ok || m.shown) done(true);
   };
   const question = (host, q, m, done, id, o) => (q.options ? choice(host, q, m, done, id) : number(host, q, m, done, o));
-  L.question = question;
+  L.question = question; L.ui = { btn, feedback, tell, showSteps, sign };
 
   /* ---------- the parts of a stop ---------- c = { m: what is saved, save, done(), stop, i } */
   const head = (host, title) => host.append(el('h2', { text: title }));
@@ -90,7 +101,7 @@
 
   R.lab = (host, b, c) => {
     const d = el('div', { class: 'wide' }); host.append(d); d.append(el('h2', { text: b.title }), el('p', { class: 'intro', html: mk(b.intro) }));
-    c.m.lab = c.m.lab || {}; const lab = new L.Lab(d, L.sims[b.sim], { memo: c.m.lab, save: c.save, task: (n, of) => { c.foot(); if (n >= of) c.done(); } });
+    c.m.lab = c.m.lab || {}; const lab = new L.Lab(d, unit.sims[b.sim], { memo: c.m.lab, save: c.save, task: (n, of) => { c.foot(); if (n >= of) c.done(); } });
     if (lab.tasks.length && lab.tasks.every(t => lab.memo.t[t.id])) c.done(true);
   };
 
@@ -171,29 +182,30 @@
   /* ---------- the frame ---------- */
   const go = hash => { if (location.hash === hash || (!hash && !location.hash)) route(); else location.hash = hash; };
   const bar = (title, n) => {
-    const menu = el('details', { class: 'menu' }, el('summary', { 'aria-label': 'More' }, el('span', { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg>' })), el('div', {}, btn('My report', () => go('#report'), 'item'), btn('Save a copy of my work', L.saveCopy, 'item'), btn('Open a saved copy', L.openCopy, 'item'), btn('Start the unit over', L.startOver, 'item')));
-    return el('header', { class: 'bar' }, el('a', { class: 'home', href: '#', html: L.icon.back + '<span>Unit ' + unit.n + '</span>' }), el('p', { class: 'bar-title' }, n ? el('b', { text: n }) : null, el('span', { text: title })), el('span', { class: 'saved', role: 'status' }), btn('Formulas', L.formulas, 'quiet'), menu);
+    const menu = el('details', { class: 'menu' }, el('summary', { 'aria-label': 'More' }, el('span', { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg>' })), el('div', {}, btn('My report', () => go('#report'), 'item'), btn('Save a copy of my work', L.saveCopy, 'item'), btn('Open a saved copy', L.openCopy, 'item'), btn(unit.short ? 'Start the review over' : 'Start the unit over', L.startOver, 'item')));
+    return el('header', { class: 'bar' }, el('a', { class: 'home', href: '#', html: L.icon.back + '<span>' + tag() + '</span>' }), el('p', { class: 'bar-title' }, n ? el('b', { text: n, 'data-word': word() }) : null, el('span', { text: title })), el('span', { class: 'saved', role: 'status' }), btn('Formulas', L.formulas, 'quiet'), menu);
   };
   document.addEventListener('click', e => { document.querySelectorAll('.menu[open]').forEach(m => { if (!m.contains(e.target) || e.target.closest('.item')) m.open = false; }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.menu[open]').forEach(m => { m.open = false; m.querySelector('summary').focus(); }); });
 
   L.formulas = () => {
     const d = el('dialog', { class: 'sheet', 'aria-label': 'Formulas' }); const shut = btn('Close', () => d.close());
-    d.append(el('div', { class: 'sheet-head' }, el('h2', { text: 'Formulas for unit ' + unit.n }), shut), ...unit.formulas.map(g => el('section', {}, el('h3', { text: g.title }), el('dl', {}, g.rows.map(r => el('div', {}, el('dt', { html: mk(r[0]) }), el('dd', { html: mk(r[1]) })))))));
+    d.append(el('div', { class: 'sheet-head' }, el('h2', { text: unit.short ? 'All formulas' : 'Formulas for unit ' + unit.n }), shut), unit.formulas.some(g => g.unit) ? el('p', { class: 'jumps' }, 'Unit ', unit.formulas.filter(g => g.unit).map(g => btn(String(g.unit), () => { const n = d.querySelector('#f' + g.unit); d.scrollTop += n.getBoundingClientRect().top - d.getBoundingClientRect().top - 66; }, 'quiet'))) : '',
+      ...unit.formulas.map(g => el('section', { id: g.unit ? 'f' + g.unit : null }, el('h3', { html: mk(g.title) }), el('dl', {}, g.rows.map(r => el('div', {}, el('dt', { html: mk(r[0]) }), el('dd', { html: mk(r[1]) })))))));
     d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal();
   };
 
   const scrollTo = (node, smooth) => { const y = node.getBoundingClientRect().top + scrollY - 66; window.scrollTo({ top: Math.max(0, y), behavior: smooth && !L.calm() && L.speed === 1 ? 'smooth' : 'auto' }); };
 
   const openStop = stop => {
-    const st = stateOf(stop.id), n = stop.blocks.length, nodes = [], feet = [], idx = unit.stops.indexOf(stop); document.title = stop.title + ' | Unit ' + unit.n;
+    const st = stateOf(stop.id), n = stop.blocks.length, nodes = [], feet = [], idx = unit.stops.indexOf(stop); document.title = stop.title + ' | ' + tag();
     const strip = el('nav', { class: 'strip', 'aria-label': 'Parts of this stop' }), flow = el('div', { class: 'flow' });
-    app.append(bar(stop.title, stop.last ? '' : String(stop.n)), strip, el('main', { style: '--c:' + L.tint(stop.nm) }, el('section', { class: 'title' }, el('div', { class: 'col' }, stop.last ? null : el('p', { class: 'no', text: String(stop.n) }), el('h1', { text: stop.title }), el('p', { class: 'why', text: stop.why }), el('p', { class: 'meta', text: (stop.secs ? 'OpenStax ' + stop.secs.join(' and ') + ', ' : '') + 'about ' + stop.min + ' minutes' }))), flow));
+    app.append(bar(stop.title, stop.n == null ? '' : String(stop.n)), strip, el('main', { style: '--c:' + L.tint(stop.nm) }, el('section', { class: 'title' }, el('div', { class: 'col' }, stop.n == null ? null : el('p', { class: 'no', text: String(stop.n) }), el('h1', { text: stop.title }), el('p', { class: 'why', text: stop.why }), el('p', { class: 'meta', text: (stop.secs ? 'OpenStax ' + stop.secs.join(' and ') + ', ' : '') + 'about ' + stop.min + ' minutes' }))), flow));
     const paintStrip = () => { strip.textContent = ''; stop.blocks.forEach((b, i) => { const open = i <= st.at, ok = st.done[b.key]; strip.append(el('button', { type: 'button', class: ok ? 'lit' : open ? 'open' : '', disabled: !open, 'aria-label': 'Part ' + (i + 1) + ': ' + nameOf(b) + (ok ? ', done' : ''), title: nameOf(b), style: '--c:' + L.tint(stop.nm), onclick: () => { scrollTo(nodes[i], true); nodes[i].focus({ preventScroll: true }); } })); }); };
     const foot = i => {
       const f = feet[i]; if (!f) return; f.textContent = ''; nodes[i].classList.toggle('now', i === st.at && i < n - 1); if (i !== st.at || i === n - 1) return; const b = stop.blocks[i], ok = st.done[b.key] || b.t === 'text';
       const on = () => { if (b.t === 'text') st.done[b.key] = 1; st.at = i + 1; save(); foot(i); add(i + 1); paintStrip(); ending(); scrollTo(nodes[i + 1], true); nodes[i + 1].focus({ preventScroll: true }); };
-      f.append(el('div', { class: b.t === 'lab' ? 'wide' : 'col' }, ok ? btn(b.go || (stop.blocks[i + 1].t === 'lab' ? 'Open the experiment' : 'Continue'), on, 'solid next') : btn('Skip for now', on, 'quiet next')));
+      f.append(el('div', { class: b.t === 'lab' ? 'wide' : 'col' }, ok ? btn(b.go || (stop.blocks[i + 1].t === 'lab' ? 'Open the experiment' : 'Continue'), on, 'solid next') : btn(b.skip || 'Skip for now', on, 'quiet next')));
     };
     const add = i => {
       const b = stop.blocks[i], sec = el('section', { class: 'blk b-' + b.t + (b.t === 'lab' ? ' lab' : ''), tabindex: '-1', id: 'part' + (i + 1) }), body = el('div', {}), f = el('div', { class: 'foot' }); sec.append(body, f); flow.append(sec); nodes[i] = sec; feet[i] = f;
@@ -204,10 +216,10 @@
     const end = el('section', { class: 'end' });
     const ending = () => {
       end.textContent = ''; if (st.at < n - 1) return; const last = stop.blocks[n - 1]; if (last.t === 'text') st.done[last.key] = 1; const t = L.tally(stop), open = stop.blocks.map((b, i) => [b, i]).filter(([b]) => !st.done[b.key]); if (open.length === 1 && open[0][1] === n - 1) return;
-      const nx = unit.stops[idx + 1]; if (t.finished && !st.fin) { st.fin = Date.now(); save(); }
-      end.append(el('div', { class: 'col' }, t.finished ? el('h2', { text: stop.last ? 'You made it' : 'Stop ' + stop.n + ' is done' }) : el('h2', { text: 'Almost done' }), t.finished ? el('p', { class: 'gist', html: mk(stop.gist) }) : el('p', {}, 'Still open: ', open.map(([b, i], k) => [k ? ', ' : '', el('button', { type: 'button', class: 'link', onclick: () => { scrollTo(nodes[i], true); nodes[i].focus({ preventScroll: true }); } }, nameOf(b))]), '.'),
+      const nx = unit.next ? unit.next(stop, W) : unit.stops[idx + 1]; if (t.finished && !st.fin) { st.fin = Date.now(); save(); }
+      end.append(el('div', { class: 'col' }, t.finished ? el('h2', { text: stop.last ? 'You made it' : stop.n == null ? 'That is done' : t.done < t.parts ? 'You may leave this unit out' : word() + ' ' + stop.n + ' is done' }) : el('h2', { text: 'Almost done' }), t.finished ? el('p', { class: 'gist', html: mk(stop.gist) }) : el('p', {}, 'Still open: ', open.map(([b, i], k) => [k ? ', ' : '', el('button', { type: 'button', class: 'link', onclick: () => { scrollTo(nodes[i], true); nodes[i].focus({ preventScroll: true }); } }, nameOf(b))]), '.'),
         t.q ? el('p', { class: 'score', text: 'Questions right on the first try: ' + t.first + ' of ' + t.q + '. Right in the end: ' + t.right + '.' }) : null,
-        el('div', { class: 'answer' }, stop.last ? btn('Open my report', () => go('#report'), t.finished ? 'solid' : '') : nx ? btn((nx.last ? '' : 'Stop ' + nx.n + ': ') + nx.title, () => go('#' + nx.id), t.finished ? 'solid' : '') : null, btn('All stops', () => go(''), 'quiet'))));
+        el('div', { class: 'answer' }, stop.last ? btn('Open my report', () => go('#report'), t.finished ? 'solid' : '') : nx ? btn(nameOfStop(nx), () => go('#' + nx.id), t.finished ? 'solid' : '') : null, btn(unit.short ? 'Overview' : 'All stops', () => go(''), 'quiet'), stop.last && t.finished && after() ? el('a', { class: 'btn quiet', href: '../' + after().id + '/index.html', text: 'Next: ' + L.unitName(after()) }) : null)));
     };
     st.at = Math.min(st.at, n - 1); for (let i = 0; i <= st.at; i++) add(i); app.lastChild.append(end); paintStrip(); ending(); if (st.at > 0 && !st.fin) requestAnimationFrame(() => scrollTo(nodes[st.at])); else window.scrollTo(0, 0);
     /* time spent: only while the page is in view and the student has done something in the last two minutes */
@@ -218,33 +230,41 @@
   /* Safari, and every browser on an iPhone or iPad, may delete what a page has saved after seven days without a visit. */
   const forgets = () => { const a = navigator.userAgent; return /iPhone|iPad|iPod/.test(a) || (/AppleWebKit/.test(a) && !/Chrome|Chromium|Android/.test(a)); };
 
+  const HOW = 'Every stop has the same rhythm. You make a guess, run the experiment, solve a few problems that tell you at once what went wrong, find one thing in the book, and explain the idea in your own words.',
+    KEPT = 'Stop whenever you like. Your work stays in this browser, so come back on the same device and in the same browser. When all stops are done, save your report as a PDF and hand it in on Blackboard.';
   const openHome = () => {
-    document.title = 'Unit ' + unit.n + ': ' + unit.title; const all = unit.stops, ts = all.map(L.tally), next = all.find((s, i) => !ts[i].finished) || all[all.length - 1], begun = ts.some(t => t.begun);
+    document.title = (unit.short ? '' : 'Unit ' + unit.n + ': ') + unit.title; const all = unit.stops, ts = all.map(L.tally), next = (unit.next ? unit.next(null, W) : all.find((s, i) => !ts[i].finished)) || all[all.length - 1], begun = ts.some(t => t.begun);
     const pic = el('div', { class: 'hero-pic' }), done = ts.filter(t => t.finished).length;
-    const row = s => { const t = ts[all.indexOf(s)], left = t.parts - t.done; return el('li', { class: t.finished ? 'lit' : t.begun ? 'open' : '', style: '--c:' + L.tint(s.nm) }, el('a', { href: '#' + s.id }, el('span', { class: 'lamp', 'aria-hidden': 'true' }), el('span', { class: 'num-big', text: s.last ? '' : String(s.n) }), el('span', { class: 'what' }, el('b', { text: s.title }), el('span', { text: s.why })), el('span', { class: 'state' }, el('span', { text: s.secs ? 'OpenStax ' + s.secs.join(', ') : 'Everything together' }), el('span', { class: 'how', text: t.finished ? 'Done' : t.begun ? left + ' of ' + t.parts + ' parts left' : 'About ' + s.min + ' min' })))); };
-    app.append(el('main', { class: 'front' }, el('section', { class: 'hero' }, el('div', { class: 'hero-in' }, el('div', { class: 'hero-text' }, el('h1', {}, el('span', { text: 'Unit ' + unit.n }), ' ' + unit.title), el('p', { text: unit.lead }), el('div', { class: 'answer' }, btn(done === all.length ? 'Open my report' : begun ? 'Continue: ' + (next.last ? next.title : 'stop ' + next.n) : 'Start with stop 1', () => go(done === all.length ? '#report' : '#' + next.id), 'solid'), done && done < all.length ? el('span', { class: 'done-line', text: done + ' of ' + all.length + ' done' }) : null)), pic)),
-      el('section', { class: 'map' }, el('div', { class: 'map-in' }, el('div', { class: 'how-box' }, el('h2', { text: 'How it works' }), el('p', { text: unit.how }), el('p', { text: unit.saveNote }), forgets() && done < all.length ? el('p', {}, 'This browser can delete saved work when you stay away for more than a week. Before a longer break, ', el('button', { type: 'button', class: 'link', onclick: L.saveCopy }, 'save a copy'), '.') : null, el('p', {}, btn('My report', () => go('#report')), ' ', btn('Formulas', L.formulas, 'quiet'))), el('div', {}, unit.groups.map(g => el('section', {}, el('h2', { text: g.title }), el('ol', { class: 'stops' }, g.ids.map(id => all.find(s => s.id === id)).filter(Boolean).map(row)))))))),
-      el('footer', { class: 'foot-page' }, el('div', { class: 'map-in' }, el('p', { html: 'Read along in <a href="https://openstax.org/details/books/college-physics-2e" target="_blank" rel="noopener">OpenStax College Physics 2e</a>, which is free online.' }), el('p', {}, 'Your work is saved in this browser and is not sent anywhere. ', el('button', { type: 'button', class: 'link', onclick: L.saveCopy }, 'Save a copy'), ' or ', el('button', { type: 'button', class: 'link', onclick: L.openCopy }, 'open a saved copy'), ' to move to another computer.'), el('p', { class: 'owner', text: L.owner }))));
-    unit.hero(pic); window.scrollTo(0, 0);
+    const row = s => { const t = ts[all.indexOf(s)], left = t.parts - t.done; return el('li', { class: t.finished ? 'lit' : t.begun ? 'open' : '', style: '--c:' + L.tint(s.nm) }, el('a', { href: '#' + s.id }, el('span', { class: 'lamp', 'aria-hidden': 'true' }), el('span', { class: 'num-big', text: s.n == null ? '' : String(s.n) }), el('span', { class: 'what' }, el('b', { text: s.title }), el('span', { text: s.why })), el('span', { class: 'state' }, el('span', { text: s.secs ? 'OpenStax ' + s.secs.join(', ') : s.about || 'Everything together' }), el('span', { class: 'how', text: (unit.mark && unit.mark(s, t, W)) || (t.finished ? 'Done' : t.begun ? left + ' of ' + t.parts + ' parts left' : 'About ' + s.min + ' min') })))); };
+    app.append(el('main', { class: 'front' }, el('section', { class: 'hero' }, el('div', { class: 'hero-in' }, el('div', { class: 'hero-text' }, el('a', { class: 'up', href: '../index.html', html: L.icon.back + '<span>All units</span>' }), el('h1', {}, el('span', { text: unit.over || 'Unit ' + unit.n }), ' ' + unit.title), el('p', { text: unit.lead }), el('div', { class: 'answer' }, btn(done === all.length ? 'Open my report' : begun ? 'Continue: ' + (next.n == null ? next.title : word().toLowerCase() + ' ' + next.n) : unit.start || 'Start with stop 1', () => go(done === all.length ? '#report' : '#' + next.id), 'solid'), done && done < all.length ? el('span', { class: 'done-line', text: done + ' of ' + all.length + ' done' }) : null)), pic)),
+      el('section', { class: 'map' }, el('div', { class: 'map-in' }, el('div', { class: 'how-box' }, el('h2', { text: 'How it works' }), el('p', { text: unit.how || HOW }), el('p', { text: unit.saveNote || KEPT }), forgets() && done < all.length ? el('p', {}, 'This browser can delete saved work when you stay away for more than a week. Before a longer break, ', el('button', { type: 'button', class: 'link', onclick: L.saveCopy }, 'save a copy'), '.') : null, el('p', {}, btn('My report', () => go('#report')), ' ', btn('Formulas', L.formulas, 'quiet'))), el('div', {}, unit.groups.map(g => el('section', {}, el('h2', { text: g.title }), el('ol', { class: 'stops' }, g.ids.map(id => all.find(s => s.id === id)).filter(Boolean).map(row)))))))),
+      el('footer', { class: 'foot-page' }, el('div', { class: 'map-in' }, after() ? el('p', { class: 'after-unit' }, 'After this unit: ', el('a', { href: '../' + after().id + '/index.html', text: L.unitName(after()) })) : null, el('p', { html: 'Read along in <a href="https://openstax.org/details/books/college-physics-2e" target="_blank" rel="noopener">OpenStax College Physics 2e</a>, which is free online.' }), el('p', {}, 'Your work is saved in this browser and is not sent anywhere. ', el('button', { type: 'button', class: 'link', onclick: L.saveCopy }, 'Save a copy'), ' or ', el('button', { type: 'button', class: 'link', onclick: L.openCopy }, 'open a saved copy'), ' to move to another computer.'), el('p', { class: 'owner', text: L.owner }))));
+    unit.hero(pic); L.pauseButton(pic); window.scrollTo(0, 0);
   };
+  /* A picture that keeps moving can be stopped. pic.run comes from L.scene. */
+  L.pauseButton = pic => { if (!pic.run || L.calm()) return; const b = el('button', { type: 'button', class: 'pause', 'aria-label': 'Stop the moving picture', html: L.icon.pause, onclick: () => { const on = !!pic.still; pic.run(on); b.innerHTML = on ? L.icon.pause : L.icon.play; b.setAttribute('aria-label', on ? 'Stop the moving picture' : 'Let the picture move'); } }); pic.append(b); };
+  /* the unit that comes after this one */
+  const after = () => { const c = L.course || [], q = c[c.findIndex(x => x.id === unit.id) + 1]; return q && !q.soon ? q : null; };
 
   /* ---------- copies of the work ---------- */
   L.ask = (title, text, yes, no) => new Promise(ok => { const d = el('dialog', { class: 'ask-box' }, el('h2', { text: title }), el('p', { text }), el('div', { class: 'answer' }, btn(yes, () => d.close('yes'), 'solid'), no ? btn(no, () => d.close('no')) : null)); d.addEventListener('close', () => { ok(d.returnValue === 'yes'); d.remove(); }); document.body.append(d); d.showModal(); });
-  L.saveCopy = () => { write(); const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ kind: 'physics-lesson-work', work: W })], { type: 'application/json' })), download: 'Unit ' + unit.n + ' lesson' + (W.name ? ' - ' + W.name.replace(/[\\/:*?"<>|]/g, '') : '') + '.json' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-  L.openCopy = () => { const f = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { let w = null; try { w = JSON.parse(await f.files[0].text()); } catch (e) { /* handled below */ } f.remove(); if (!w || w.kind !== 'physics-lesson-work' || !w.work || w.work.unit !== unit.id) { L.ask('That file could not be opened', 'Choose a file that was saved here with \u201cSave a copy of my work\u201d.', 'OK'); return; } if (W.first && !(await L.ask('Replace the work on this computer?', 'Opening the copy replaces what is saved in this browser for unit ' + unit.n + '.', 'Open the copy', 'Cancel'))) return; W = Object.assign(fresh(), w.work); write(); route(); } }); document.body.append(f); f.click(); };
-  L.startOver = async () => { if (await L.ask('Start the whole unit over?', 'This clears your answers and experiments in unit ' + unit.n + '. It cannot be undone.', 'Clear everything', 'Keep my work')) { const keep = { name: W.name, course: W.course }; W = Object.assign(fresh(), keep); L.store.remove(key()); go(''); } };
+  L.saveCopy = () => { write(); const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ kind: 'physics-lesson-work', work: W })], { type: 'application/json' })), download: tag() + (unit.short ? '' : ' lesson') + (W.name ? ' - ' + W.name.replace(/[\\/:*?"<>|]/g, '') : '') + '.json' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  L.openCopy = () => { const f = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { let w = null; try { w = JSON.parse(await f.files[0].text()); } catch (e) { /* handled below */ } f.remove(); if (!w || w.kind !== 'physics-lesson-work' || !w.work || w.work.unit !== unit.id) { L.ask('That file could not be opened', 'Choose a file that was saved here with \u201cSave a copy of my work\u201d.', 'OK'); return; } if (W.first && !(await L.ask('Replace the work on this computer?', 'Opening the copy replaces what is saved in this browser for ' + here() + '.', 'Open the copy', 'Cancel'))) return; W = Object.assign(fresh(), w.work); write(); route(); } }); document.body.append(f); f.click(); };
+  L.startOver = async () => { if (await L.ask(unit.short ? 'Start the review over?' : 'Start the whole unit over?', 'This clears your answers ' + (unit.short ? '' : 'and experiments ') + 'in ' + here() + '. It cannot be undone.', 'Clear everything', 'Keep my work')) { const keep = { name: W.name, course: W.course }; W = Object.assign(fresh(), keep); L.store.remove(key()); go(''); } };
   L.save = () => save();
 
   /* ---------- which page ---------- */
   const route = () => {
     clearInterval(tick); (L.labs || []).forEach(q => q.close()); L.labs = []; document.querySelectorAll('dialog').forEach(d => d.close()); app.textContent = ''; const id = location.hash.slice(1), stop = unit.stops.find(s => s.id === id);
-    if (stop) openStop(stop); else if (id === 'report') { document.title = 'My report | Unit ' + unit.n; app.append(bar('My report', '')); L.report(app, unit, W); window.scrollTo(0, 0); } else openHome();
+    if (stop) openStop(stop); else if (id === 'report') { document.title = 'My report | ' + tag(); app.append(bar('My report', '')); L.report(app, unit, W); window.scrollTo(0, 0); } else openHome();
   };
   L.route = () => route();
   L.begin = id => {
     unit = L.units[id]; app = document.getElementById('app'); const old = L.store.get(key()); W = Object.assign(fresh(), old && old.v === 1 ? old : {});
     /* how many tasks each experiment has, counted once without drawing it */
-    unit.stops.forEach(s => s.blocks.forEach(b => { if (b.t === 'lab') L.taskCount[b.sim] = (L.sims[b.sim]({ v: {}, memo: { t: {} }, hit() {}, set() {}, note() {}, say() {}, save() {}, wake() {}, rnd: Math.random }).tasks || []).length; }));
+    unit.stops.forEach(s => s.blocks.forEach(b => { if (b.t === 'lab') L.taskCount[b.sim] = (unit.sims[b.sim]({ v: {}, memo: { t: {} }, hit() {}, set() {}, note() {}, say() {}, save() {}, wake() {}, enable() {}, drawTasks() {}, rnd: Math.random }).tasks || []).length; }));
+    /* the colors of the strip run from red to violet, unless a stop brings its own */
+    const SPECTRUM = [660, 622, 592, 572, 530, 500, 482, 455, 420]; unit.stops.forEach((s, i, a) => { if (s.nm == null) s.nm = SPECTRUM[Math.round(i * (SPECTRUM.length - 1) / Math.max(1, a.length - 1))]; });
     window.addEventListener('hashchange', route); window.addEventListener('pagehide', () => { if (timer) write(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && timer) write(); }); route();
   };
 })();
