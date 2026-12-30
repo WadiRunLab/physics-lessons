@@ -15,7 +15,7 @@
   })();
   /* What is saved is only where a question comes from. This makes the question again, with the same numbers. */
   V.make = (ref, key) => { const s = (L.units[ref.u] || { stops: [] }).stops.find(x => x.id === ref.s), b = s && s.blocks.find(x => x.key === ref.b); if (!b) return null; return b.t === 'practice' ? b.make(L.dice(key), ref.k) : b.qs[ref.i] || null; };
-  /* Every student goes through the ideas and the problems of a unit in an order of their own, so the check, the training and the exams do not ask the same thing. */
+  /* Every student goes through the ideas and the problems of a unit in an order of their own, so the check, the training and the tests do not ask the same thing. */
   V.idea = (seed, id, n) => { const l = L.dice(seed + '|ideas|' + id).mix(V.pool(id).ideas); return { ...l[n % l.length] }; };
   V.sum = (seed, id, n, k) => { const l = L.dice(seed + '|sums|' + id).mix(V.pool(id).sums); return { ...l[n % l.length], k }; };
   /* one idea and one problem of a unit, not both from the same stop */
@@ -44,16 +44,16 @@
   const LEVEL = ['Train this first', 'Look at it again', 'You know this'];
   V.levelName = n => n == null ? 'Not checked yet' : LEVEL[n];
   L.now2 = L.unit({
-    id: 'review', short: 'Review', over: 'Units 1 to ' + IDS.length, word: 'Unit', title: 'Final Exam Review', start: 'Start with the quick check',
-    lead: 'What do you still know, and where are the gaps? A quick check finds them. Then you train the units that need it, and at the end you test yourself in a practice exam.',
-    how: 'Begin with the quick check: two questions from each unit, one try each. It tells you which units to train first. Units that you still know well are marked, and you may skip them. Then follow one drop of rain through all thirteen units. The practice exam comes last. You can take it as often as you like, with new questions each time.',
+    id: 'review', short: 'Review', over: 'Units 1 to ' + IDS.length, word: 'Unit', title: 'Review', start: 'Start with the quick check',
+    lead: 'What do you still know, and where are the gaps? A quick check finds them. Then you train the units that need it, and at the end you check yourself with a practice test.',
+    how: 'Begin with the quick check: two questions from each unit, one try each. It tells you which units to train first. Units that you still know well are marked, and you may skip them. Then follow one drop of rain through all thirteen units. The practice test comes last. You can take it as often as you like, with new questions each time.',
     saveNote: 'Do not do all of this in one evening. About four sessions of an hour on different days help you remember more. Your work stays in this browser, so come back on the same device. When you are done, save your report as a PDF and hand it in on Blackboard.',
     groups: [{ title: 'Find the gaps', ids: ['scan'] }, { title: 'Train', ids: IDS.map(id => 'u' + of(id).n) }, { title: 'Put it all together', ids: ['chain', 'exam'] }],
     get formulas() { return IDS.flatMap(id => L.units[id].formulas.map((g, i) => ({ title: (i ? '' : V.name(id) + '. ') + g.title, rows: g.rows, unit: i ? null : of(id).n }))); },
     /* what stands at the right of each line on the front page */
     mark(s, t, W) {
       if (t.done === t.parts) return null;
-      if (!s.unit) { const k = (memo(W, 'scan', 'scan1').log || []).filter(q => q && q.end).length, at = memo(W, 'chain', 'chain1').at || 0; return s.id === 'scan' ? k ? k + ' of ' + 2 * IDS.length + ' answered' : null : s.id === 'chain' ? at && !t.done ? at + ' of ' + V.links.length + ' places' : null : V.runs(W).some(r => !r.end) ? 'Exam begun' : null; }
+      if (!s.unit) { const k = (memo(W, 'scan', 'scan1').log || []).filter(q => q && q.end).length, at = memo(W, 'chain', 'chain1').at || 0; return s.id === 'scan' ? k ? k + ' of ' + 2 * IDS.length + ' answered' : null : s.id === 'chain' ? at && !t.done ? at + ' of ' + V.links.length + ' places' : null : V.runs(W).some(r => !r.end) ? 'Test begun' : null; }
       const n = V.level(W, s.unit); return n == null ? null : t.begun && n < 2 ? 'Begun' : LEVEL[n];
     },
     /* what comes after a stop, or without a stop: where to go on from the front page */
@@ -67,10 +67,10 @@
     },
     report(host, W) {
       const runs = V.runs(W).filter(r => r.end), last = runs[runs.length - 1], pct = r => Math.round(100 * r.right / r.of) + '%';
-      host.append(el('h3', { text: 'Unit by unit' }), L.table('Results for each unit', ['Unit', 'Quick check', 'Training', 'Right on first try', 'Last exam'], IDS.map(id => { const n = V.level(W, id), m = memo(W, 'u' + of(id).n, 'drill1'), log = (m.log || []).filter(q => q.q && (q.q.ok || q.q.shown)), e = last && last.by[id]; return [V.name(id), n == null ? '\u2013' : n + ' of 2', m.pts >= 10 ? '100%' : n === 2 ? 'not needed' : m.pts ? m.pts * 10 + '%' : '\u2013', log.length ? log.filter(q => q.q.ok && q.q.n === 1).length + ' of ' + log.length : '\u2013', e ? e[0] + ' of ' + e[1] : '\u2013']; })));
+      host.append(el('h3', { text: 'Unit by unit' }), L.table('Results for each unit', ['Unit', 'Quick check', 'Training', 'Right on first try', 'Last test'], IDS.map(id => { const n = V.level(W, id), m = memo(W, 'u' + of(id).n, 'drill1'), log = (m.log || []).filter(q => q.q && (q.q.ok || q.q.shown)), e = last && last.by[id]; return [V.name(id), n == null ? '\u2013' : n + ' of 2', m.pts >= 10 ? '100%' : n === 2 ? 'not needed' : m.pts ? m.pts * 10 + '%' : '\u2013', log.length ? log.filter(q => q.q.ok && q.q.n === 1).length + ' of ' + log.length : '\u2013', e ? e[0] + ' of ' + e[1] : '\u2013']; })));
       const at = memo(W, 'chain', 'chain1').at || 0, z = memo(W, 'chain', 'sort1'), all = L.now2.stops.find(s => s.id === 'chain').blocks.find(b => b.t === 'sort').items;
       host.append(el('h3', { text: 'One drop, thirteen units' }), el('p', { text: at + ' of ' + V.links.length + ' places reached, ' + all.filter((_, i) => (z['s' + i] || {}).ok).length + ' of ' + all.length + ' cases sorted.' }));
-      if (runs.length) host.append(el('h3', { text: 'Practice exams' }), L.table('Practice exams', ['Exam', 'Date', 'Right', 'Score', 'Time'], runs.map((r, i) => [String(i + 1), new Date(r.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }), r.right + ' of ' + r.of, pct(r), Math.max(1, Math.round(r.secs / 60)) + ' min'])));
+      if (runs.length) host.append(el('h3', { text: 'Practice tests' }), L.table('Practice tests', ['Test', 'Date', 'Right', 'Score', 'Time'], runs.map((r, i) => [String(i + 1), new Date(r.end).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }), r.right + ' of ' + r.of, pct(r), Math.max(1, Math.round(r.secs / 60)) + ' min'])));
     }
   });
 })();

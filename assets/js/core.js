@@ -5,13 +5,15 @@
   const L = root.L = root.L || {};
 
   L.owner = 'WadiRunLab is owned and run by Prof.\u00a0Mahmoud\u00a0Hammouri.';
+  /* the logo and the line at the end of every page. up: the way from the page to the main folder. index.html and 404.html have it too. */
+  L.ownerLine = up => '<img src="' + up + 'assets/logo.svg" alt="" width="52" height="52"><span>' + L.owner + '</span>';
   /* Constants as the book rounds them. */
   L.k = { h: 6.63e-34, hev: 4.14e-15, c: 3.00e8, hc: 1240, e: 1.60e-19, me: 9.11e-31, mp: 1.67e-27, aB: 0.0529, E0: 13.6, R: 1.097e7, g: 9.80,
     ke: 8.99e9, G: 6.67e-11, gas: 8.31, kB: 1.38e-23, NA: 6.02e23, atm: 1.01e5, sigma: 5.67e-8, mu0: 4e-7 * Math.PI };
 
   /* ---------- text ----------
      Lesson text is written with *x* for a variable, ^{2} raised and _{1} lowered. A number stays on one line with its unit. */
-  const UNIT = /(\d) (?=(?:[kMGmc\u00b5n]?(?:m|g|s|N|J|W|V|A|C|T|Pa|Hz|eV|L|mol|\u03a9)|kWh|h|min|dB|K|\u00b0C|\u00b0F|mi|ft|lb|in\.|%|cal|kcal|atm)(?![a-zA-Z\u2019]))/g;
+  const UNIT = /(\d) (?=(?:[kMGTmc\u00b5npfh]?(?:m|g|s|N|J|W|V|A|C|T|Pa|Hz|eV|L|mol|\u03a9|F|H|Gy|Sv|Bq)|kWh|h|min|dB|K|D|u|\u00b0C|\u00b0F|mi|ft|lb|in\.|%|cal|kcal|atm|mmHg|rad|rpm|ly|turns?|\*c\*)(?![a-zA-Z\u2019]))/g;
   L.mk = s => String(s == null ? '' : s).replace(UNIT, '$1\u00a0').replace(/(\d) \u00d7 (?=10(?:\^|<sup>))/g, '$1\u00a0\u00d7\u00a0')
     .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\*([^*\n]+)\*/g, '<i class="v">$1</i>');
   L.plain = s => L.mk(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();

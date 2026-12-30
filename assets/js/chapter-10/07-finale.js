@@ -1,0 +1,129 @@
+/* The finale. A satellite tumbles: first the engines take its angular momentum away, then a wheel inside turns its telescope to a star. */
+(function () {
+  'use strict';
+  const L = window.L, D = L.draw, C = L.c10, TAU = D.TAU, DEG = Math.PI / 180, MINT = '#7df0b2';
+  const FE = 5, RE = 1.5, TE = 2 * FE * RE, IW = .5, OPEN = 1.5; /* two engines of 5.00 N, 1.50 m from the axis: 15.0 N m. The wheel inside: 0.500 kg m^2. Unfolded panels make I 1.5 times as big. */
+
+  /* Every student has a satellite of their own: I (panels folded), w (how fast it tumbles), t (how long the engines must fire), s (how fast it should turn to the star) */
+  C.sat = W => { const r = L.dice((W || {}).seed + '|satellite'), all = []; for (let I = 800; I <= 1600; I += 100) [.3, .36, .42, .45, .48, .54, .6].forEach(w => { const t = I * w / TE; if (t >= 20 && t <= 56 && Math.abs(t * 10 - Math.round(t * 10)) < 1e-6) all.push([I, w, t]); }); const [I, w, t] = r.pick(all), s = r.pick([.015, .02, .025, .03]); return { I, w, t: +t.toFixed(1), L: I * w, s, I2: I * OPEN, spin: I * OPEN * s / IW, time: TAU / 4 / s }; };
+  const mine = () => C.sat(L.work ? L.work() : null);
+
+  /* ---------- drawings ---------- the sky with the edge of the Earth */
+  const sky = (g, w, h, key) => { g.fillStyle = D.fade(g, 0, 0, 0, h, ['#03040b', '#070b1b']); g.fillRect(0, 0, w, h); D.stars(g, w, h, Math.round(w * h / 1900), key); const R = w * 1.5, x = w * .4, y = h + R - h * .085; const f = g.createRadialGradient(x, y, R * .97, x, y, R * 1.035); f.addColorStop(0, '#0d2f63'); f.addColorStop(.44, '#3f8fe0'); f.addColorStop(.48, 'rgba(140,205,255,.75)'); f.addColorStop(.6, 'rgba(80,150,255,.22)'); f.addColorStop(1, 'rgba(80,150,255,0)'); g.fillStyle = f; g.fillRect(0, h * .72, w, h * .28); };
+  /* The satellite from above. s = pixels for one meter, a = turned counterclockwise, open = panels 0..1, fire = -1 (against the clock), 0, 1; q = angle of the wheel inside, null without it */
+  const craft = (g, x, y, s, a, o) => {
+    g.save(); g.translate(x, y); g.rotate(-a); const box = (u, v, w, h, r, c, e) => D.box(g, u * s, v * s, w * s, h * s, r, c, e, 1);
+    /* two panels, folded into three layers or unfolded */
+    [-1, 1].forEach(k => { const l = .95 + 1.35 * o.open, y0 = .78; g.save(); g.scale(1, k); D.line(g, 0, .6 * s, 0, (y0 + .1) * s, '#aeb6d0', Math.max(2, .09 * s)); box(-.62, y0, 1.24, l, 2, D.fade(g, 0, y0 * s, 0, (y0 + l) * s, ['#2b56b8', '#16306f']), '#b9c6ee'); for (let i = 1; i < 3; i++) D.line(g, -.62 * s, (y0 + l * i / 3) * s, .62 * s, (y0 + l * i / 3) * s, 'rgba(200,216,255,.6)', 1); [-.2, .22].forEach(u => D.line(g, u * s, y0 * s, u * s, (y0 + l) * s, 'rgba(200,216,255,.35)', 1)); g.restore(); });
+    /* engines on two short arms, 1.50 m from the axis. Their push is at a right angle to the arm. */
+    [.75 * Math.PI, -.25 * Math.PI].forEach(q => { const p = C.at(q, RE * s), t = [-Math.sin(q), Math.cos(q)]; D.line(g, p[0] * .35, p[1] * .35, p[0], p[1], '#aeb6d0', Math.max(2.4, .1 * s)); if (o.fire) { const k = -o.fire, m = [t[0] * k, t[1] * k], n = [p[0] + m[0] * .2 * s, p[1] + m[1] * .2 * s], e = [n[0] + m[0] * 1.15 * s, n[1] + m[1] * 1.15 * s]; g.globalCompositeOperation = 'lighter'; g.beginPath(); g.moveTo(n[0] - m[1] * .08 * s, n[1] + m[0] * .08 * s); g.lineTo(e[0] - m[1] * .3 * s, e[1] + m[0] * .3 * s); g.lineTo(e[0] + m[1] * .3 * s, e[1] - m[0] * .3 * s); g.lineTo(n[0] + m[1] * .08 * s, n[1] - m[0] * .08 * s); g.closePath(); g.fillStyle = D.fade(g, n[0], n[1], e[0], e[1], ['rgba(190,225,255,.95)', 'rgba(110,170,255,.35)', 'rgba(90,140,255,0)']); g.fill(); D.glow(g, n[0], n[1], .5 * s, [150, 200, 255], .8); g.globalCompositeOperation = 'source-over'; } D.dot(g, p[0], p[1], Math.max(3, .15 * s), '#dfe3f1'); D.dot(g, p[0], p[1], Math.max(1.6, .07 * s), '#59617e'); });
+    /* body in gold foil and the telescope */
+    box(-.72, -.6, 1.3, 1.2, 4, D.fade(g, -.7 * s, -.6 * s, .6 * s, .6 * s, ['#f6dc92', '#d2a546', '#7d5a17']), '#ffe9b4'); D.path(g, [[-.6 * s, -.2 * s], [-.2 * s, -.34 * s], [.1 * s, -.1 * s], [.5 * s, -.3 * s]], 'rgba(90,60,10,.4)', 1.1); D.path(g, [[-.55 * s, .36 * s], [-.1 * s, .2 * s], [.4 * s, .4 * s]], 'rgba(90,60,10,.4)', 1.1);
+    box(.3, -.36, 1.55, .72, 3, D.fade(g, 0, -.36 * s, 0, .36 * s, ['#f4f6fc', '#aab2cb', '#59617e']), '#eef0f8'); box(1.78, -.41, .13, .82, 2, '#2a2f44', '#aeb6d0');
+    if (o.q != null) { D.dot(g, -.12 * s, 0, .43 * s, '#0b0d18'); D.ring(g, -.12 * s, 0, .4 * s, '#c3cbe4', Math.max(2, .1 * s)); for (let i = 0; i < 3; i++) { const p = C.at(-o.q + a + i * TAU / 3, .37 * s); D.line(g, -.12 * s, 0, -.12 * s + p[0], p[1], '#c3cbe4', Math.max(1.6, .06 * s)); } const p = C.at(-o.q + a, .4 * s); D.dot(g, -.12 * s + p[0], p[1], Math.max(2, .07 * s), '#ff7a3c'); } g.restore();
+  };
+  const near = (a, b, t) => Math.abs(a - b) <= t * Math.abs(b);
+
+  /* ---------- 1. the engines ---------- */
+  L.sims.thrusters = lab => {
+    const S = mine(); let a = .3, t = 0, run = false, over = false, open = 0; const wide = () => lab.v.open, I = () => S.I * (wide() ? OPEN : 1), w0 = () => S.L / I(), w = q => w0() - TE * q / I(), T = () => lab.v.time, LL = q => S.L - TE * q, fast = () => Math.max(1, Math.min(T() / 4.2, 7 / w0()));
+    const home = () => { run = over = false; t = 0; };
+    const slip = () => { const v = T(); return near(v, 2 * S.t, .02) ? 'There are two engines, and each of them gives 7.50 N\u00b7m.' : near(v, S.L / (2 * FE), .02) ? 'You left out the distance of the engines from the axis. The torque is force times distance.' : near(v, S.L / FE, .02) ? 'You divided by the force of one engine. You need the torque of both: 2 \u00d7 5.00 N \u00d7 1.50 m.' : near(v, .5 * S.L * w0() / TE, .02) || near(v, .5 * S.t, .02) ? 'There is no \u00bd in angular momentum. It is *I* times *\u03c9*.' : near(v, w0() * TE, .02) || near(v, TE / w0(), .02) ? 'You left out the rotational inertia of the satellite.' : ''; };
+    const done = () => {
+      run = false; over = true; const e = w(T()), M = lab.memo.t, zero = Math.abs(T() - S.t) < .06, mirror = Math.abs(T() - 2 * S.t) < .11, close = near(T(), S.t, .03) || (!wide() && M.stop && near(T(), 2 * S.t, .03)), why = close ? 'You are very close. Do not round your time: type it with one digit after the point.' : slip();
+      if (zero) { if (!wide()) lab.hit('stop'); else lab.hit('panels'); lab.note('The satellite stands still.', 'ok'); return; } if (mirror && !wide() && M.stop) { lab.hit('back'); lab.note('It turns the other way now, just as fast as before.', 'ok'); return; }
+      lab.note((e > 0 ? 'Not long enough. It still turns at ' + L.fix(e, 3) + ' rad/s. ' : 'Too long. It now turns the other way, at ' + L.fix(-e, 3) + ' rad/s. ') + (M.stop && !M.back && !wide() && !close ? '' : why) + ' Press \u201cStart over\u201d for the next try.', 'no');
+    };
+    return {
+      controls: [
+        { k: 'time', name: 'Firing time', min: 0, max: 240, step: .1, jump: 1, def: 0, unit: 's', dec: 1, typed: true }, { k: 'open', type: 'check', name: 'Solar panels unfolded', def: false },
+        { k: 'go', type: 'button', name: 'Fire the engines', main: true, press() { if (!(T() > 0)) { lab.note('Work out the time first and type it in.', 'no'); return; } home(); run = true; lab.note(''); } }, { k: 'again', type: 'button', name: 'Start over', press() { home(); lab.note(''); } }],
+      change(k) { if (k === 'time' ? over : true) { home(); lab.note(''); } },
+      meters: [{ name: 'Angular velocity', val: () => L.fix(w(Math.min(t, T())), 3) + '\u00a0rad/s' }, { name: 'Angular momentum', val: () => L.fix(LL(Math.min(t, T())), 0) + '\u00a0kg\u00b7m\u00b2/s' }, { name: 'Fired for', val: () => L.fix(t, 1) + '\u00a0s' }],
+      tasks: [
+        { id: 'stop', get ask() { return 'The satellite has a rotational inertia of ' + L.fix(S.I, 0) + ' kg\u00b7m^{2} and turns at ' + L.fix(S.w, 3) + ' rad/s. Two engines push against the turning, each with 5.00 N, 1.50 m from the axis. For how long must they fire until it stands still? Work it out, type it in, and fire.'; }, hint: () => 'First the angular momentum, *I\u03c9*. Then the torque of both engines, 2 \u00d7 5.00 N \u00d7 1.50 m. How many seconds does this torque need to take all of *L* away?', say: () => 'After ' + L.num(S.t) + ' s it stands still. The engines took away ' + L.fix(S.L, 0) + ' kg\u00b7m^{2}/s, 15.0 in every second.' },
+        { id: 'back', ask: 'Start over. For how long must they fire so that the satellite turns just as fast as at first, but the other way?', hint: 'First all of the angular momentum has to go. Then the same amount has to come back, in the other direction.', say: () => 'This takes ' + L.num(2 * S.t) + ' s, twice as long. The angular momentum goes from +' + L.fix(S.L, 0) + ' to \u2212' + L.fix(S.L, 0) + ' kg\u00b7m^{2}/s.' },
+        { id: 'panels', ask: 'Start over and unfold the solar panels first. The satellite turns more slowly now. For how long must the engines fire to stop it?', hint: 'What has changed when the panels unfold: *I*, *\u03c9* or *L*? And what do the engines have to take away?', say: () => 'It takes ' + L.num(S.t) + ' s, as long as before. *I* is multiplied by 1.5 and *\u03c9* is divided by 1.5, so *L* is the same. And *L* is what the engines have to take away.' }],
+      height: w => w < 600 ? 340 : 380,
+      describe: () => 'A satellite with a telescope and ' + (wide() ? 'unfolded' : 'folded') + ' solar panels, seen from above the Earth. It turns at ' + L.fix(w(Math.min(t, T())), 3) + ' radians per second. ' + (run ? 'Two engines fire against the turning.' : over ? 'The engines have fired for ' + L.fix(T(), 1) + ' seconds.' : 'The engines are off.'),
+      tick(dt) { const g = (wide() ? 1 : 0) - open; open += C.lim(g, -1.4 * dt, 1.4 * dt); if (run) { const k = fast(), d = Math.min(dt * k, T() - t); a += (w(t) - TE * d / 2 / I()) * d; t += d; if (t >= T() - 1e-9) { t = T(); done(); } return true; } a += w(over ? T() : 0) * dt; return Math.abs(g) > .001 || !L.calm() && Math.abs(w(over ? T() : 0)) > 1e-4; },
+      draw(g, W, h) {
+        const sm = W < 600, R = 3.15, s = Math.min((h - (sm ? 62 : 30)) / 2 / R, (sm ? W * .62 : W * .5) / 2 / R), x = sm ? W * .36 : W * .32, y = sm ? 10 + R * s : h * .5 - 4, e = w(Math.min(t, T())); sky(g, W, h, 'tumble');
+        /* how it turns: a bent arrow, longer when it turns faster */
+        if (Math.abs(e) > .004) { const k = Math.sign(e), l = C.lim(Math.abs(e) / S.w, .12, 1.1) * 1.5, r = 2.55 * s, q0 = a + .5, n = 24, p = Array.from({ length: n + 1 }, (_, i) => { const q = -(q0 + k * l * i / n); return [x + Math.cos(q) * r, y + Math.sin(q) * r]; }); D.path(g, p, D.c.vel, 3.4); const m = p[n], b = p[n - 2], z = Math.hypot(m[0] - b[0], m[1] - b[1]) || 1; D.arrow(g, m[0], m[1], m[0] + (m[0] - b[0]) / z * 20, m[1] + (m[1] - b[1]) / z * 20, D.c.vel, 3.4); }
+        craft(g, x, y, s, a, { open, fire: run ? 1 : 0, q: null });
+        /* the angular momentum that is left */
+        const bx = sm ? 14 : W * .64, bw = W - bx - (sm ? 14 : 24), by = sm ? h - 22 : h * .5, zero = bx + bw / 2, v = LL(Math.min(t, T())), k = bw / 2 / (1.15 * S.L), len = C.lim(v * k, -bw / 2, bw / 2); D.box(g, bx, by - 8, bw, 16, 3, 'rgba(20,26,48,.9)', 'rgba(150,165,210,.4)'); if (Math.abs(len) > .6) D.box(g, len > 0 ? zero : zero + len, by - 7, Math.abs(len), 14, 2, MINT); D.line(g, zero, by - 12, zero, by + 12, '#fff', 1.6); D.text(g, 'angular momentum' + (sm ? '' : ' of the satellite'), bx, by - 21, { s: 13, b: 650, c: '#fff', max: bw, halo: '#04050d' }); if (!sm) { D.text(g, L.fix(v, 0) + ' kg\u00b7m\u00b2/s', bx, by - 42, { s: 19, b: 700, c: MINT }); D.text(g, 'other way', bx, by + 23, { s: 12.5 }); D.text(g, '0', zero, by + 23, { a: 'center', s: 12.5 }); D.text(g, 'counterclockwise', bx + bw, by + 23, { a: 'right', s: 12.5, max: bw / 2 - 8 }); D.text(g, 'two engines: 5.00 N each,', bx, by + 56, { s: 13, max: bw }); D.text(g, '1.50 m from the axis', bx, by + 73, { s: 13, max: bw }); }
+        if (run && fast() > 1.05) D.text(g, 'time runs ' + L.fix(fast(), 1) + ' times as fast', W - 10, 14, { a: 'right', s: 12.5, c: D.c.gold, halo: '#04050d' });
+      }
+    };
+  };
+
+  /* ---------- 2. the wheel inside ---------- nothing turns at first, so the total is zero and stays zero: I2 w_satellite = 0.500 w_wheel, in opposite directions */
+  const galaxy = (g, x, y, R, sharp, shift) => { /* what the telescope sees. sharp 0..1, shift: how far the picture has moved */
+    g.save(); g.beginPath(); g.arc(x, y, R, 0, TAU); g.clip(); g.fillStyle = '#04060f'; g.fillRect(x - R, y - R, 2 * R, 2 * R); const r = L.rng(23), smear = (1 - sharp) * R * .7; for (let i = 0; i < 44; i++) { const u = ((r() * 2.6 + shift) % 2.6 + 2.6) % 2.6 - 1.3, v = r() * 2 - 1, q = r(), px = x + u * R, py = y + v * R; if (smear > 2) D.line(g, px - smear / 2, py, px + smear / 2, py, 'rgba(225,232,255,' + (.18 + .3 * q) + ')', 1.4); else D.dot(g, px, py, .7 + q, 'rgba(225,232,255,' + (.4 + .6 * q) + ')'); }
+    if (sharp > .98 && Math.abs(shift) < .06) { g.translate(x, y); g.rotate(-.5); g.scale(1, .52); g.globalCompositeOperation = 'lighter'; D.glow(g, 0, 0, R * .8, [150, 130, 255], .5); for (let k = 0; k < 2; k++) for (let i = 0; i < 230; i++) { const u = i / 230, d = R * (.08 + .74 * u), a = k * Math.PI + u * 5.6 + (r() - .5) * .55, j = (r() - .5) * R * .1, c = r(); D.dot(g, Math.cos(a) * (d + j), Math.sin(a) * (d + j), .7 + 1.3 * r(), c < .25 ? 'rgba(255,150,190,.75)' : c < .6 ? 'rgba(160,200,255,.7)' : 'rgba(235,230,255,.55)'); } D.glow(g, 0, 0, R * .3, [255, 232, 180], 1); g.globalCompositeOperation = 'source-over'; } g.restore(); D.ring(g, x, y, R, '#8b92aa', 4); D.ring(g, x, y, R + 3, '#2c3044', 2);
+  };
+  L.sims.wheel = lab => {
+    const S = mine(), back = () => lab.memo.t.point && !lab.memo.t.home; let at = back() ? 90 : 0, th = at, t = 0, run = false, q = 0, over = false; const ws = () => lab.v.dir ? (lab.v.dir === 'cw' ? 1 : -1) * IW * lab.v.spin / S.I2 : 0, T = () => lab.v.time, fast = () => Math.max(1, T() / 5), aimed = () => !run && Math.abs(th - 90) < 1.5;
+    const slip = () => { const v = lab.v.spin, z = lab.v.time; return near(v, S.I2 * S.s, .02) ? 'You found the angular momentum of the satellite. Divide it by the rotational inertia of the wheel.' : near(v, S.I * S.s / IW, .02) ? 'The panels are unfolded now. Take ' + L.fix(S.I2, 0) + ' kg\u00b7m^{2} for the satellite.' : near(v, S.I2 * S.s * IW, .02) ? 'You multiplied by the rotational inertia of the wheel. Divide by it.' : near(v, S.spin, .02) && near(z, 90 / S.s, .02) ? 'Change 90\u00b0 to radians first: a quarter of 6.283 rad.' : near(v, S.spin, .02) && near(z, S.s / (TAU / 4), .02) ? 'That is upside down. Divide the angle by the angular velocity.' : ''; };
+    const done = () => {
+      run = false; over = true; const M = lab.memo.t, d = th - at, good = at ? 0 : 90, right = near(at ? -ws() : ws(), S.s, .025), ok = Math.abs(th - good) < 1.5; if (right) lab.hit('spin'); if (ok && !at) { lab.hit('point'); at = 90; lab.note('Everything is at rest, and the picture is sharp. The \u201cstar\u201d turns out to be a whole galaxy.', 'ok'); return; } if (ok && at) { lab.hit('home'); at = 0; lab.note('The telescope is back at 0\u00b0.', 'ok'); return; }
+      const why = slip(); lab.note('It turned by ' + L.fix(Math.abs(d), 1) + '\u00b0 ' + (d < 0 ? 'clockwise' : 'counterclockwise') + '. ' + (d * (good - at) < 0 ? 'That is the wrong way. The satellite always turns against its wheel.' : why || (right ? 'The angular velocity is right. Now the time: 90\u00b0 is 1.571 rad.' : 'It turned at ' + L.fix(Math.abs(ws()), 4) + ' rad/s.')), right && !M.point ? '' : 'no');
+    };
+    return {
+      controls: [
+        { k: 'dir', type: 'pick', name: 'The wheel turns', def: '', options: [['cw', 'clockwise'], ['ccw', 'counterclockwise']] },
+        { k: 'spin', name: 'Angular velocity of the wheel', min: 0, max: 200, step: .5, jump: 1, def: 0, unit: 'rad/s', dec: 1, typed: true }, { k: 'time', name: 'Time until the wheel stops', min: 0, max: 200, step: .1, jump: 1, def: 0, unit: 's', dec: 1, typed: true },
+        { k: 'go', type: 'button', name: 'Start the wheel', main: true, press() { if (!lab.v.dir) { lab.note('First choose which way the wheel should turn.', 'no'); return; } if (!(lab.v.spin > 0 && T() > 0)) { lab.note('Work out the spin of the wheel and the time, and type them in.', 'no'); return; } th = at; t = 0; over = false; run = true; lab.note(''); } }, { k: 'again', type: 'button', name: 'Start over', press() { at = th = back() ? 90 : 0; t = 0; run = over = false; lab.note(back() ? 'The telescope points at the star again. Now bring it back to 0\u00b0 with the wheel.' : ''); } }],
+      change() { if (run || over) { run = over = false; th = at; t = 0; lab.note(''); } },
+      meters: [{ name: 'Telescope points to', val: () => L.fix(th, 1) + '\u00b0' }, { name: 'Satellite turns at', val: () => run ? L.fix(ws(), 4) + '\u00a0rad/s' : 'at rest' }, { name: 'Wheel has run for', val: () => L.fix(t, 1) + '\u00a0s' }],
+      tasks: [
+        { id: 'spin', get ask() { return 'With its panels unfolded, the satellite has a rotational inertia of ' + L.fix(S.I2, 0) + ' kg\u00b7m^{2}. The wheel inside has only 0.500 kg\u00b7m^{2}. The satellite should turn counterclockwise at ' + L.fix(S.s, 3) + ' rad/s. Which way must the wheel turn, and how fast?'; }, hint: 'Nothing turns at first, so the total is zero and stays zero. The satellite gets *I\u03c9*, and the wheel must have just as much in the other direction. For a first try, let it run for 50 s.', say: () => 'The wheel must turn clockwise at ' + L.num(S.spin) + ' rad/s. It has ' + L.num(S.I2 * S.s) + ' kg\u00b7m^{2}/s one way, the satellite just as much the other way.' },
+        { id: 'point', ask: 'The star is at 90\u00b0. For how long must the wheel turn, until the telescope points at it?', hint: () => '90\u00b0 is a quarter of a turn, 1.571 rad. The satellite turns at ' + L.fix(S.s, 3) + ' rad/s.', say: () => 'It points at the star. At ' + L.fix(S.s, 3) + ' rad/s this takes ' + L.num(S.time) + ' s. When the wheel stops, the satellite stops, too. No fuel was used.' },
+        { id: 'home', ask: 'Now turn the telescope back to 0\u00b0, only with the wheel.', hint: 'The same as before, but the wheel has to turn the other way.', say: 'The telescope is back at 0\u00b0. The same spin the other way, for the same time, undoes the turn.' }],
+      height: w => w < 600 ? 340 : 380,
+      describe: () => 'The satellite with a wheel inside, seen from above. Its telescope points to ' + L.fix(th, 1) + ' degrees. The star is at 90 degrees. ' + (run ? 'The wheel turns ' + (lab.v.dir === 'cw' ? 'clockwise' : 'counterclockwise') + ', and the satellite turns slowly the other way.' : aimed() ? 'The telescope shows a sharp picture of a spiral galaxy.' : 'The wheel is at rest.'),
+      tick(dt) { if (!run) return false; const k = fast(), d = Math.min(dt * k, T() - t); th += ws() * d / DEG; q += (lab.v.dir === 'cw' ? -1 : 1) * 5.2 * dt; t += d; if (t >= T() - 1e-9) { t = T(); done(); } return run; },
+      draw(g, W, h) {
+        const sm = W < 600, R = 3.1, s = Math.min((h - (sm ? 60 : 62)) / 2 / R, (sm ? W * .58 : W * .46) / 2 / R), x = sm ? W * .33 : W * .3, y = h - (sm ? 26 : 26) - R * s, A = th * DEG; sky(g, W, h, 'aim');
+        /* from 0 to the star at 90 degrees */
+        const r = R * s + (sm ? 3 : 6), end = [x + Math.cos(A) * r * 1.02, y - Math.sin(A) * r * 1.02]; g.beginPath(); g.arc(x, y, r, -TAU / 4, 0); g.strokeStyle = 'rgba(200,214,250,.4)'; g.lineWidth = 1.3; g.setLineDash([4, 5]); g.stroke(); g.setLineDash([]); if (Math.abs(th) > .3) { g.beginPath(); g.arc(x, y, r, -Math.max(0, A), -Math.min(0, A)); g.strokeStyle = D.c.gold; g.lineWidth = 3; g.stroke(); }
+        const sx = x, sy = y - r - (sm ? 9 : 13); D.glow(g, sx, sy, 20, [255, 240, 200], .9); g.save(); g.translate(sx, sy); for (let i = 0; i < 2; i++) { g.rotate(TAU / 4 * i); g.beginPath(); g.moveTo(-9, 0); g.lineTo(0, -1.7); g.lineTo(9, 0); g.lineTo(0, 1.7); g.closePath(); g.fillStyle = '#fff'; g.fill(); } g.restore(); D.text(g, '90\u00b0', sx + 14, sy, { s: 13, b: 650, c: '#fff', halo: '#04050d' }); D.text(g, '0\u00b0', x + r + 11, y, { s: 13, b: 650, c: '#fff', halo: '#04050d' });
+        g.save(); g.globalCompositeOperation = 'lighter'; g.beginPath(); const c = Math.cos(A), n = Math.sin(A), u = (p, v) => [x + (p * c - v * n) * s, y - (p * n + v * c) * s]; g.moveTo(...u(1.9, .3)); g.lineTo(...u(3.6, .42)); g.lineTo(...u(3.6, -.42)); g.lineTo(...u(1.9, -.3)); g.closePath(); g.fillStyle = D.fade(g, ...u(1.9, 0), ...u(3.6, 0), ['rgba(255,240,190,.3)', 'rgba(255,240,190,0)']); g.fill(); g.restore();
+        craft(g, x, y, s, A, { open: 1, fire: 0, q }); D.dot(g, end[0], end[1], 4, D.c.gold);
+        if (run) { const k = lab.v.dir === 'cw' ? 1 : -1, m = u(-.12, 0), z = .62 * s; g.beginPath(); g.arc(m[0], m[1], z, k > 0 ? -2.6 : -.6, k > 0 ? -.6 : -2.6, k < 0); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.stroke(); const e = k > 0 ? -.6 : -2.6, p = [m[0] + Math.cos(e) * z, m[1] + Math.sin(e) * z]; D.arrow(g, p[0] - k * -Math.sin(e) * 3, p[1] - k * Math.cos(e) * 3, p[0] + k * -Math.sin(e) * 7, p[1] + k * Math.cos(e) * 7, '#fff', 2.4); }
+        /* what the telescope sees */
+        const rr = sm ? Math.min(58, W * .155) : Math.min(98, h * .28, W * .15), gx = sm ? W - rr - 12 : W * .79, gy = sm ? rr + 34 : h * .5 - 6; galaxy(g, gx, gy, rr, run ? 0 : 1, (th - 90) / 26); D.text(g, 'in the telescope', gx, gy - rr - 13, { a: 'center', s: 12.5 }); const text = run ? 'blurred' : aimed() ? 'sharp' : 'at rest, but no target'; (sm && !run && !aimed() ? ['at rest,', 'no target'] : [text]).forEach((v, i) => D.text(g, v, gx, gy + rr + 16 + 15 * i, { a: 'center', s: 13, b: 650, c: aimed() ? '#8ff5c8' : '#dfe3f1', halo: '#04050d' }));
+        if (run && fast() > 1.05) D.text(g, sm ? L.fix(fast(), 0) + ' times as fast' : 'time runs ' + L.fix(fast(), 0) + ' times as fast', W - 10, h - 12, { a: 'right', s: 12.5, c: D.c.gold, halo: '#04050d' });
+      }
+    };
+  };
+
+  L.stop({
+    id: 'finale', title: 'Stop the spinning satellite', why: 'After its launch, a satellite tumbles through space. Stop it, and then point its telescope at a star.', min: 30, last: true,
+    gist: 'You can now treat turning like moving: with an inertia of its own, with torque in place of force, and with angular momentum, which only a torque from outside can change.',
+    blocks: [
+      { t: 'lab', sim: 'thrusters', title: 'It tumbles', nav: 'Fire the engines', intro: 'A satellite has just left its rocket, and it turns. You can fire two small engines against the turning. In space there is no friction that would stop it for you. Calculate first, then fire.' },
+
+      { t: 'text', title: 'What the engines take away', body: [
+        '<p>The two engines have a torque of 15.0 N\u00b7m. In every second they take away 15.0 kg\u00b7m^{2}/s of angular momentum. So you only have to ask how many times that fits into *L*:</p><div class="eq">\u0394*t* = ' + L.frac('*I\u03c9*', '*\u03c4*') + ' <small>Time to stop something that turns, with a steady torque *\u03c4*.</small></div>',
+        '<p>Unfolding the panels made the satellite slower, but the engines had just as much to do. Nothing from outside had touched it, so *L* was the same.</p><p>Fuel is precious in space. For turning a telescope from one star to the next, there is a better way, and it only needs electricity: a wheel with a motor. Real telescopes in space do it like this. The Hubble Space Telescope needs about 15 minutes for 90 degrees.</p>'] },
+
+      { t: 'lab', sim: 'wheel', title: 'Point the telescope', nav: 'The wheel inside', intro: 'The satellite is at rest now. When its wheel turns one way, the satellite turns the other way. We leave out the short moments in which the motor starts and stops the wheel.' },
+
+      { t: 'order', title: 'Put the story together', ask: 'Why does a satellite turn when a wheel inside it starts to spin? Tap the sentences in the right order. Each one follows from the one before.', miss: 'Not yet. Something else has to be known before this one.', say: 'That is the story of this chapter in five sentences.', items: [
+        ['Everything that turns has a rotational inertia and an angular velocity.', 'stops 1 and 2'],
+        ['Multiply these two, and you get its angular momentum.', 'stop 4'],
+        ['Only a torque from outside can change this angular momentum.', 'stop 4'],
+        ['In space there is no such torque, so the total of the satellite and its wheel stays zero.', 'stop 6'],
+        ['So when the wheel starts to turn one way, the rest of the satellite has to turn the other way.', 'finale']] },
+
+      { t: 'practice', title: 'Six questions from six stops', need: 6, make: L.mixed(['speedup', 'inertia', 'race', 'skater', 'bat', 'gyro']) },
+
+      { t: 'tell', ask: 'A friend asks: \u201cIn space there is nothing to push against. How can a telescope turn to another star without using fuel?\u201d Explain it.', model: 'Inside the telescope there is a wheel with a motor. At first nothing turns, so the total angular momentum is zero. No torque acts from outside, so it has to stay zero. When the motor spins the wheel one way, the telescope has to turn the other way. It has a much bigger rotational inertia than the wheel, so it turns very slowly. When the wheel stops, the telescope stops, too.', points: ['Without a torque from outside, the total angular momentum stays zero.', 'The wheel turns one way, so the telescope turns the other way.', 'The telescope has much more rotational inertia, so it turns slowly.'] },
+
+      { t: 'reflect', title: 'Looking back', items: ['Which experiment helped you the most, and what did it show you?', 'What is still unclear? Your instructor reads this, so be honest.'], button: 'Save my answers', say: 'Saved. Both answers go into your report.' }
+    ]
+  });
+})();

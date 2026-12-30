@@ -10,15 +10,16 @@
     const all = unit.stops, ts = all.map(L.tally), sum = k => ts.reduce((a, t) => a + t[k], 0), fin = ts.filter(t => t.finished).length, saved = (s, b) => ((W.stops[s.id] || {}).b || {})[b.key] || {};
     const name = el('b', {}), course = el('b', {}), put = () => { name.textContent = W.name || 'not filled in'; course.textContent = W.course || 'not filled in'; };
     const field = (k, label, auto) => { const i = el('input', { type: 'text', autocomplete: auto, oninput: () => { W[k] = i.value.trim(); put(); L.save(); } }); i.value = W[k] || ''; return el('label', {}, el('span', { text: label }), i); };
-    const print = () => { const t = document.title; document.title = (unit.short || 'Unit ' + unit.n) + ' report' + (W.name ? ' - ' + W.name : ''); window.print(); setTimeout(() => { document.title = t; }, 500); };
+    const print = () => { const t = document.title; document.title = L.frame.tag() + ' report' + (W.name ? ' - ' + W.name : ''); window.print(); setTimeout(() => { document.title = t; }, 500); };
     const paper = el('article', { class: 'paper' }), open = all.length - fin;
     const intro = el('div', { class: 'no-print' }, el('p', { text: open ? 'You have finished ' + fin + ' of ' + all.length + ' stops. You can look at your report now and save it when all of them are done.' : 'All stops are done. Fill in your name, save the report as a PDF, and hand the file in on Blackboard.' }),
       el('div', { class: 'fields' }, field('name', 'Your name', 'name'), field('course', 'Class or section', 'off')), el('div', { class: 'answer' }, el('button', { type: 'button', class: 'btn solid', onclick: print }, 'Save as PDF')),
       el('p', { class: 'after', text: 'Your print window opens. On a computer or an Android phone, choose \u201cSave as PDF\u201d as the printer. On an iPhone or iPad, tap the share button in the print window and choose \u201cSave to Files\u201d.' }));
     app.append(el('main', { class: 'report' }, el('h1', { text: 'My report' }), intro, paper)); put();
 
-    paper.append(el('h2', { text: (unit.short ? '' : 'Unit ' + unit.n + ': ') + unit.title }), el('div', { class: 'who' }, el('span', {}, 'Name: ', name), el('span', {}, 'Class: ', course), el('span', {}, 'Date: ', el('b', { text: day(W.last || Date.now()) })), el('span', {}, 'Work number: ', el('b', { text: String(W.seed).padStart(6, '0') }))),
+    paper.append(el('h2', { text: (unit.short ? '' : L.frame.tag() + ': ') + unit.title }), el('div', { class: 'who' }, el('span', {}, 'Name: ', name), el('span', {}, 'Class: ', course), el('span', {}, 'Date: ', el('b', { text: day(W.last || Date.now()) })), el('span', {}, 'Work number: ', el('b', { text: String(W.seed).padStart(6, '0') }))),
       el('p', { class: 'sum', text: fin + ' of ' + all.length + ' stops finished. ' + (sum('tasks') ? sum('tasksDone') + ' of ' + sum('tasks') + ' experiment tasks. ' : '') + sum('first') + ' of ' + sum('q') + ' questions right on the first try, ' + sum('right') + ' right in the end. Time: ' + time(sum('time')) + '.' }));
+    { const b = L.boardReport && L.boardReport(unit, W); if (b) paper.append(el('p', { class: 'board-line', text: b })); }
     if (!unit.short) paper.append(el('h3', { text: 'Stop by stop' }), L.table('Results for each stop', ['Stop', 'Parts done', 'Experiments', 'Right on first try', 'Right in the end', 'Time'], all.map((s, i) => { const t = ts[i]; return [(s.n == null ? '' : s.n + '. ') + s.title, t.done + ' of ' + t.parts, t.tasks ? t.tasksDone + ' of ' + t.tasks : '\u2013', t.first + ' of ' + t.q, t.right + ' of ' + t.q, time(t.time)]; })));
     if (unit.report) unit.report(paper, W);
 

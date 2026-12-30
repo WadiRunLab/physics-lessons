@@ -1,4 +1,4 @@
-/* The kinds of parts that only the review has: a question with a single try, the quick check, what do you remember, the training, the exam. */
+/* The kinds of parts that only the review has: a question with a single try, the quick check, what do you remember, the training, the test. */
 (function () {
   'use strict';
   const L = window.L, el = L.el, mk = L.mk, R = L.parts, V = L.review, { btn, feedback, tell, showSteps, sign } = L.ui;
@@ -23,7 +23,7 @@
       paint = () => { bs.forEach(([b, i]) => { const e = end(), good = e && i === q.a, bad = e && i === m.p && i !== q.a; b.className = 'opt' + (good ? ' ok' : bad ? ' no' : !e && m.p === i ? ' picked' : ''); b.querySelector('.mark').innerHTML = good ? L.icon.tick : bad ? L.icon.no : !e && m.p === i ? '<i></i>' : ''; b.disabled = e; if (o.exam) b.setAttribute('aria-pressed', String(m.p === i)); }); if (end()) { tell(fb, m.ok ? 'ok' : 'no', (m.p != null ? q.options[m.p][1] : '') || (m.ok ? 'Right.' : 'No answer.')); if (!m.ok && !sol.firstChild) sol.append(el('p', { class: 'after', html: right(q) + ' ' + why(q.options[q.a][1]) })); } if (know) know.hidden = end(); };
       box.append(list, fb, sol, know ? el('div', { class: 'answer' }, know) : '');
     } else {
-      /* in the exam nobody says whether an answer is right, but the student has to know when it cannot be read */
+      /* in the test nobody says whether an answer is right, but the student has to know when it cannot be read */
       let odd = false; const warn = () => { const v = m.v || [], bad = !!(o.exam && v[0] && !v.some(s => /^[-\u2212+.]$/.test(s)) && typed(q, v) == null); if (bad !== odd) tell(fb, bad ? 'no' : '', bad ? 'That does not look like a number. Type digits only.' : ''); odd = bad; };
       const put = () => { m.v = [a.value.trim(), b ? b.value.trim() : '']; o.change && o.change(); warn(); }, a = el('input', { type: 'text', inputmode: q.sci ? 'text' : 'decimal', autocomplete: 'off', 'aria-label': 'your answer' + (q.unit ? ' in ' + L.plain(q.unit) : ''), oninput: put }), b = q.sci ? el('input', { type: 'text', autocomplete: 'off', class: 'exp', 'aria-label': 'power of ten', oninput: put }) : null, line = el('div', { class: 'num' }, a, b ? [el('span', { class: 'times', html: '\u00d7\u00a010' }), b] : sign(a), q.unit ? el('span', { class: 'unit', html: mk(q.unit) }) : null);
       const try1 = () => { if (typed(q, m.v) == null) { tell(fb, 'no', a.value.trim() ? 'That does not look like a number. Type digits only.' : 'Type your answer first, or choose \u201cI do not know\u201d.'); a.focus(); return; } close(); }, go = o.exam ? null : btn('Check', try1);
@@ -50,7 +50,7 @@
     };
     const finish = quiet => {
       const W = L.work(); list.textContent = ''; const rows = ids.map(id => [id, V.level(W, id)]).sort((a, z) => a[1] - z[1] || V.of(a[0]).n - V.of(z[0]).n), weak = rows.filter(r => r[1] < 2).length;
-      list.append(el('div', { class: 'verdict' }, el('p', { html: weak ? 'Train <b>' + weak + ' of ' + ids.length + ' units</b>, from the top of this list. ' + (weak < ids.length ? 'The others are still in your head.' : 'Do not worry. Most of it comes back quickly.') : 'You answered everything right. Go on with the raindrop and the practice exam, or train the units you feel least sure about.' })), el('ul', { class: 'links plan' }, rows.map(([id, n]) => el('li', {}, el('a', { href: V.link(id) }, el('span', { text: V.name(id) }), el('span', { class: 'lv lv' + n, text: V.levelName(n) }))))));
+      list.append(el('div', { class: 'verdict' }, el('p', { html: weak ? 'Train <b>' + weak + ' of ' + ids.length + ' units</b>, from the top of this list. ' + (weak < ids.length ? 'The others are still in your head.' : 'Do not worry. Most of it comes back quickly.') : 'You answered everything right. Go on with the raindrop and the practice test, or train the units you feel least sure about.' })), el('ul', { class: 'links plan' }, rows.map(([id, n]) => el('li', {}, el('a', { href: V.link(id) }, el('span', { text: V.name(id) }), el('span', { class: 'lv lv' + n, text: V.levelName(n) }))))));
       if (!c.st.done[c.stop.blocks[c.i].key]) c.done(quiet);
     };
     show(); if (done() >= all) finish(true);
@@ -73,7 +73,7 @@
   /* ---------- training: right at once fills two steps, with help one. What went wrong comes back with new numbers. ---------- */
   const FULL = 10;
   R.drill = (host, b, c) => {
-    const d = col(host, 'Train'), m = c.m, seed = L.work().seed, pool = V.pool(b.unit), line = el('p', { class: 'from' }), bar = el('div', {}), box = el('div', {}), next = el('div', { class: 'answer' }); d.append(line, bar, box, next); m.log = m.log || []; m.pts = m.pts || 0;
+    const d = col(host, 'Train'), m = c.m, seed = L.work().seed, pool = V.pool(b.unit), line = el('p', { class: 'from' }), bar = el('div', {}), box = el('div', {}), next = el('div', { class: 'answer' }); d.append(el('p', { class: 'to-board' }, el('span', { html: L.icon.play }), 'Forgot how it goes? ', el('a', { href: '../' + b.unit + '/index.html#board', text: 'Watch Prof. Hammouri solve problems from this unit' }), ' on the whiteboard, with voice.'), line, bar, box, next); m.log = m.log || []; m.pts = m.pts || 0;
     const plan = () => {
       /* it comes back after two others at the earliest, and never two of them in a row, so there is always something new in between */
       const n = m.log.length, k = m.log.filter(q => !q.again).length, due = n && m.log[n - 1].again ? -1 : m.log.findIndex((q, i) => q.miss && !q.back && i <= n - 3); if (due >= 0) { const q = m.log[due]; q.back = 1; return { u: q.u, s: q.s, b: q.b, k: q.k, i: q.i, again: 1 }; }
@@ -90,15 +90,15 @@
   };
   L.counts.drill = (b, m, add) => { (m.log || []).filter(q => q.end).forEach(q => add(q.q)); };
 
-  /* ---------- the practice exam ---------- */
+  /* ---------- the practice test ---------- */
   R.exam = (host, b, c) => {
     const d = col(host, b.title), m = c.m, seed = L.work().seed, box = el('div', {}); d.append(box); m.runs = m.runs || []; let clock = 0; const mins = s => Math.max(1, Math.round(s / 60)) + ' min', open = () => m.runs.find(r => !r.end);
     const qOf = (r, i) => V.make(r.l[i], seed + '|exam|' + r.no + '|' + i), keyOf = (r, i) => seed + '|exam|' + r.no + '|' + i, top = () => { const y = d.getBoundingClientRect().top + scrollY - 80; if (scrollY > y) window.scrollTo(0, y); };
-    /* one idea and one problem from each unit, or in the short exam one of the two; mixed, because in the real exam nobody tells you which unit a question belongs to */
+    /* one idea and one problem from each unit, or in the short test one of the two; mixed, because in the real test nobody tells you which unit a question belongs to */
     const begin = short => { const no = m.runs.length + 1, r = L.dice(seed + '|exam|' + no), l = []; V.ids.forEach((id, j) => { const [idea, sum] = V.pair(seed, id, 6 + no, 3 + no, r.step(0, 2, 1)); if (short) l.push((j + no) % 2 ? idea : sum); else l.push(idea, sum); }); m.runs.push({ no, l: r.mix(l), at: 0, secs: 0 }); c.save(); run(m.runs[no - 1]); top(); };
     const start = () => {
-      box.textContent = ''; const old = m.runs.filter(r => r.end); if (old.length) box.append(L.table('Your exams', ['Exam', 'Right', 'Score', 'Time'], old.map(r => [String(r.no), r.right + ' of ' + r.of, Math.round(100 * r.right / r.of) + '%', mins(r.secs)])), el('div', { class: 'answer' }, old.slice(-3).map(r => btn('Look at exam ' + r.no, () => { result(r); top(); }, 'quiet'))));
-      const n = V.ids.length; box.append(el('p', { class: 'ask', text: old.length ? 'Another one? The questions and the numbers will be different.' : 'Take a sheet of paper and a calculator, and do not look anything up. Open \u201cFormulas\u201d only if you may use a formula sheet in the real exam. You can go back to earlier questions until you hand it in.' }), el('div', { class: 'answer' }, btn('Full exam: ' + 2 * n + ' questions, about 50 minutes', () => begin(false), 'solid'), btn('Short exam: ' + n + ' questions, about 25 minutes', () => begin(true))));
+      box.textContent = ''; const old = m.runs.filter(r => r.end); if (old.length) box.append(L.table('Your tests', ['Test', 'Right', 'Score', 'Time'], old.map(r => [String(r.no), r.right + ' of ' + r.of, Math.round(100 * r.right / r.of) + '%', mins(r.secs)])), el('div', { class: 'answer' }, old.slice(-3).map(r => btn('Look at test ' + r.no, () => { result(r); top(); }, 'quiet'))));
+      const n = V.ids.length; box.append(el('p', { class: 'ask', text: old.length ? 'Another one? The questions and the numbers will be different.' : 'Take a sheet of paper and a calculator, and do not look anything up. Open \u201cFormulas\u201d only if you may use a formula sheet in the real test. You can go back to earlier questions until you hand it in.' }), el('div', { class: 'answer' }, btn('Full exam: ' + 2 * n + ' questions, about 50 minutes', () => begin(false), 'solid'), btn('Short exam: ' + n + ' questions, about 25 minutes', () => begin(true))));
     };
     const run = r => {
       clearInterval(clock); box.textContent = ''; const head = el('p', { class: 'from' }), grid = el('div', { class: 'grid', role: 'group', 'aria-label': 'Questions' }), q = el('div', {}), nav = el('div', { class: 'answer' }), foot = el('div', { class: 'answer hand' }); box.append(head, grid, q, nav, foot); const n = r.l.length, has = i => V.given(qOf(r, i), r.l[i]);
@@ -111,7 +111,7 @@
     const hand = r => { clearInterval(clock); r.by = {}; r.right = 0; r.of = r.l.length; r.l.forEach((x, i) => { const q = qOf(r, i); if (!V.given(q, x)) x.pass = 1; V.markIt(q, x); x.end = 1; const e = r.by[x.u] = r.by[x.u] || [0, 0]; e[1]++; if (x.ok) { e[0]++; r.right++; } }); r.end = Date.now(); c.save(); result(r); top(); c.done(); };
     const result = r => {
       box.textContent = ''; const bad = V.ids.filter(id => r.by[id] && r.by[id][0] < r.by[id][1]).sort((a, z) => r.by[a][0] / r.by[a][1] - r.by[z][0] / r.by[z][1]);
-      box.append(el('p', { class: 'mark-big', html: '<b>' + r.right + ' of ' + r.of + '</b> right, ' + Math.round(100 * r.right / r.of) + '%' }), el('p', { class: 'from', text: 'Exam ' + r.no + ', ' + mins(r.secs) + '.' }), r.right / r.of < .6 ? el('p', { text: 'This is what a practice exam is for. Each unit below takes about 15 minutes to train.' }) : '', bad.length ? el('div', {}, el('p', { class: 'look', text: 'Go back to these units:' }), el('ul', { class: 'links plan' }, bad.map(id => el('li', {}, el('a', { href: V.link(id) }, el('span', { text: V.name(id) }), el('span', { class: 'lv lv' + (r.by[id][0] ? 1 : 0), text: r.by[id][0] + ' of ' + r.by[id][1] + ' right' })))))) : el('p', { text: 'Everything right. You are ready.' }), el('div', { class: 'answer' }, btn('Take another exam', () => { start(); top(); }, 'solid')), el('h3', { class: 'part', text: 'All questions, with their solutions' }));
+      box.append(el('p', { class: 'mark-big', html: '<b>' + r.right + ' of ' + r.of + '</b> right, ' + Math.round(100 * r.right / r.of) + '%' }), el('p', { class: 'from', text: 'Test ' + r.no + ', ' + mins(r.secs) + '.' }), r.right / r.of < .6 ? el('p', { text: 'This is what a practice test is for. Each unit below takes about 15 minutes to train.' }) : '', bad.length ? el('div', {}, el('p', { class: 'look', text: 'Go back to these units:' }), el('ul', { class: 'links plan' }, bad.map(id => el('li', {}, el('a', { href: V.link(id) }, el('span', { text: V.name(id) }), el('span', { class: 'lv lv' + (r.by[id][0] ? 1 : 0), text: r.by[id][0] + ' of ' + r.by[id][1] + ' right' })))))) : el('p', { text: 'Everything right. You are ready.' }), el('div', { class: 'answer' }, btn('Take another test', () => { start(); top(); }, 'solid')), el('h3', { class: 'part', text: 'All questions, with their solutions' }));
       const list = el('ol', { class: 'solved' }); r.l.forEach((x, i) => { const li = el('li', {}, el('p', { class: 'from', text: 'Question ' + (i + 1) + ', ' + V.name(x.u) })); list.append(li); }); box.append(list); [...list.children].forEach((li, i) => V.ask(li, qOf(r, i), r.l[i], { key: keyOf(r, i) }));
     };
     const cur = open(), ended = m.runs.filter(r => r.end); if (cur && !cur.l.some(x => !V.make(x, 'x'))) run(cur); else { if (cur) m.runs.splice(m.runs.indexOf(cur), 1); start(); } if (ended.length) c.done(true);
