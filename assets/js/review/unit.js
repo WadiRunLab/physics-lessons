@@ -63,7 +63,7 @@
     },
     hero: wall, cover(g, w, h) {
       g.fillStyle = '#06070e'; g.fillRect(0, 0, w, h); const n = 13, cx = w / 2, cy = h * .53, r = Math.min(w * .4, h * .4); D.glow(g, cx, cy, r * 1.2, [111, 227, 255], .22);
-      for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * D.TAU / n, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * .86, c = L.rgb(430 + i * 18); D.line(g, cx, cy, x, y, 'rgba(' + c.join(',') + ',.4)', Math.max(1, w / 220)); D.glow(g, x, y, r * .34, c, .8); D.dot(g, x, y, r * .075, 'rgb(' + c.map(v => Math.round(v + (255 - v) * .45)).join(',') + ')'); } D.glow(g, cx, cy, r * .5, [255, 255, 255], .7); D.dot(g, cx, cy, r * .12, '#fff');
+      for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * D.TAU / n, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r, c = L.rgb(430 + i * 18); D.line(g, cx, cy, x, y, 'rgba(' + c.join(',') + ',.4)', Math.max(1, w / 220)); D.glow(g, x, y, r * .34, c, .8); D.dot(g, x, y, r * .075, 'rgb(' + c.map(v => Math.round(v + (255 - v) * .45)).join(',') + ')'); } D.glow(g, cx, cy, r * .5, [255, 255, 255], .7); D.dot(g, cx, cy, r * .12, '#fff');
     },
     report(host, W) {
       const runs = V.runs(W).filter(r => r.end), last = runs[runs.length - 1], pct = r => Math.round(100 * r.right / r.of) + '%';
