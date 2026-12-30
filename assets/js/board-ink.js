@@ -140,7 +140,7 @@
         else if (q.t === 'sp') s += ' ';
         else if (q.t === 'sup') { const u = unit; s += '^{' + go(q.a, true) + '}'; unit = u; } else if (q.t === 'sub') { const u = unit; s += '_{' + go(q.a, true) + '}'; unit = u; }
         else if (q.t === 'frac') { const a = (unit = false, go(q.a)), b = (unit = false, go(q.b)); s += q.small ? '\u00bd' : L.frac(a, b); unit = false; }
-        else if (q.t === 'root') { unit = false; s += '\u221a(' + go(q.a) + ')'; unit = false; } else if (q.t === 'par') { const u = unit; unit = false; s += '(' + go(q.a) + ')'; unit = unit || u; }
+        else if (q.t === 'root') { unit = false; s += '\u221a(' + go(q.a) + ')'; unit = false; } else if (q.t === 'par') { const u = unit, p = n[i - 1]; unit = u && !!p && p.t === 'ch' && p.c === '/'; s += '(' + go(q.a) + ')'; unit = unit || u; }
         else s += go(q.a, sub);
       }
       return s;
