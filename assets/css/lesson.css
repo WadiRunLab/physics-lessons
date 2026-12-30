@@ -344,7 +344,7 @@ input[type=range]:focus-visible::-moz-range-thumb { outline: 3px solid var(--act
 .foot-page p + p { margin-top: 9px; }
 .after-unit { font-size: 17px; font-weight: 600; color: var(--ink); }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; }
-.owner { display: flex; align-items: center; gap: 14px; color: var(--ink); font-weight: 600; } .foot-page p + .owner { margin-top: 20px; } .owner img { flex: none; width: 52px; height: 52px; border-radius: 11px; }
+.owner { display: flex; align-items: center; gap: 14px; color: var(--ink); font-weight: 600; } .foot-page p + .owner { margin-top: 20px; } .owner img { display: block; flex: none; width: 52px; height: 52px; border-radius: 11px; } .owner .front-link { flex: none; border-radius: 11px; transition: box-shadow .2s; } .owner .front-link:hover { box-shadow: 0 0 0 3px var(--act); }
 .foot-owner { padding: 26px 0 30px; }
 
 /* ---------- the list of all units ---------- */

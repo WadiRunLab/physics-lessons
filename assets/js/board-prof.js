@@ -4,11 +4,10 @@
   'use strict';
   const L = window.L, TAU = Math.PI * 2, P = L.prof = {};
 
-  /* The professor of this course, drawn as a cartoon, and two others to choose from. */
+  /* The professor of this course, drawn as a cartoon, and one other to choose. */
   P.cast = {
     me: { skin: '#dba37b', deep: '#b0774f', lip: '#b4584f', hair: '#2a2220', shine: '#b9b2ac', coat: '#84238f', dark: '#5f1569', shirt: '#a743b3', kind: 'cap', voice: 'm', pitch: .97 },
-    a: { skin: '#b97a56', deep: '#8f5a3c', lip: '#a3493f', hair: '#2b1d1a', shine: '#4a332c', coat: '#0f766e', dark: '#0a4f4a', shirt: '#fff6e6', kind: 'curls', voice: 'f', pitch: 1.03 },
-    b: { skin: '#e2ab84', deep: '#bb8059', lip: '#a8584a', hair: '#c9ccd6', shine: '#eef0f5', coat: '#2f3f86', dark: '#1f2a5e', shirt: '#eaf1ff', kind: 'beard', voice: 'm', pitch: .94 }
+    a: { skin: '#b97a56', deep: '#8f5a3c', lip: '#a3493f', hair: '#2b1d1a', shine: '#4a332c', coat: '#0f766e', dark: '#0a4f4a', shirt: '#fff6e6', kind: 'curls', voice: 'f', pitch: 1.03 }
   };
 
   const base = ((document.currentScript || {}).src || '').replace(/js\/board-prof[^/]*$/, '');
@@ -34,7 +33,7 @@
     if (c.kind === 'cap') { path(g, 'M-26 119 C-18 143 18 143 26 119 L20 115 L-20 115 Z', c.dark); path(g, 'M-21 116 C-14 136 14 136 21 116 Z', c.skin); g.strokeStyle = 'rgba(255,235,255,.75)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(42, 131); g.quadraticCurveTo(56, 136, 66, 147); g.stroke(); } else { path(g, 'M-19 116 L0 158 L19 116 Z', c.shirt); path(g, 'M-20 116 C-30 124 -30 134 -24 144 L-2 176 L0 160 Z', c.dark); path(g, 'M20 116 C30 124 30 134 24 144 L2 176 L0 160 Z', c.dark); }
     /* neck */
     path(g, 'M-14 94 L-14 118 C-8 130 8 130 14 118 L14 94 Z', c.skin); path(g, 'M-14 100 C-6 112 8 112 14 102 L14 94 L-14 94 Z', c.deep);
-    if (c.kind === 'beard') { path(g, 'M0 127 L-15 119 L-15 136 Z M0 127 L15 119 L15 136 Z', '#d99a1c'); ell(g, 0, 127, 4, 4.6, '#b87d0e'); } else if (c.kind === 'curls') { g.beginPath(); g.arc(0, 108, 19, .5, Math.PI - .5); g.strokeStyle = '#f0c35a'; g.lineWidth = 2; g.stroke(); ell(g, 0, 128, 3.4, 3.4, '#f0c35a'); }
+    if (c.kind === 'curls') { g.beginPath(); g.arc(0, 108, 19, .5, Math.PI - .5); g.strokeStyle = '#f0c35a'; g.lineWidth = 2; g.stroke(); ell(g, 0, 128, 3.4, 3.4, '#f0c35a'); }
     g.restore();
 
     /* head: everything above the neck moves together */
@@ -47,18 +46,17 @@
     ell(g, -34 + fx * .3, 62, 6.5, 9.5, c.deep); ell(g, 34 + fx * .3, 62, 6.5, 9.5, c.deep);
     path(g, 'M-33 48 C-35 78 -24 102 0 106 C24 102 35 78 33 48 C31 18 -31 18 -33 48 Z', c.skin);
     soft(g, -19 + fx, 77 + fy, 11, '220,90,70', .28); soft(g, 19 + fx, 77 + fy, 11, '220,90,70', .28);
-    if (c.kind === 'beard') { path(g, 'M-34 58 C-36 84 -26 112 0 115 C26 112 36 84 34 58 C30 66 29 74 24 78 C14 72 8 74 0 76 C-8 74 -14 72 -24 78 C-29 74 -30 66 -34 58 Z', c.hair); path(g, 'M-28 84 C-22 104 -10 110 0 111 C-12 106 -20 98 -24 82 Z', c.shine); path(g, 'M-33 46 C-34 26 -22 16 -4 18 C14 12 30 22 33 44 C24 36 16 28 4 27 C-10 30 -24 32 -33 46 Z', c.hair); path(g, 'M-26 26 C-14 16 6 14 22 24 C8 19 -10 20 -26 26 Z', c.shine); }
-    else if (c.kind === 'cap') P.capHead(g, c);
+    if (c.kind === 'cap') P.capHead(g, c);
     else { path(g, 'M-34 48 C-36 22 -14 12 4 15 C24 14 36 26 34 46 C30 38 25 32 14 29 C4 36 -16 32 -27 34 C-31 38 -33 42 -34 48 Z', c.hair); [[-26, 30, 9], [-14, 22, 9], [2, 19, 9], [17, 22, 9], [28, 32, 8]].forEach(([x, y, r]) => ell(g, x, y, r, r * .8, c.hair)); g.strokeStyle = c.shine; g.lineWidth = 2; [[-20, 17, 8], [6, 9, 9], [26, 19, 7], [-38, 42, 7], [38, 46, 7]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 3.6, 5.2); g.stroke(); }); }
     g.translate(fx, fy);
     /* eyes */
     const shut = 1 - (s.blink || 0); [-14.5, 14.5].forEach(x => { ell(g, x, 57.4, 7.4, 6.3 * shut + .7, '#fff'); if (shut > .25) { g.save(); g.beginPath(); g.ellipse(x, 57.4, 7.4, 6.3 * shut + .7, 0, 0, TAU); g.clip(); ell(g, x + lx * 3, 57 + ly * 2.4, 4.9, 4.9, '#3a2418'); ell(g, x + lx * 3, 57 + ly * 2.4, 2.4, 2.4, '#120a08'); ell(g, x + lx * 3 + 1.7, 55.2 + ly * 2.4, 1.3, 1.3, '#fff'); g.restore(); g.strokeStyle = c.deep; g.lineWidth = 1.8; g.beginPath(); g.ellipse(x, 57.4, 7.6, 6.3 * shut + .9, 0, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); } });
     /* glasses */
     if (c.kind === 'cap') { g.strokeStyle = '#15161d'; g.fillStyle = 'rgba(225,238,255,.13)'; [-14.6, 14.6].forEach(x => { const q = new Path2D('M' + (x - 12.6) + ' 49 Q' + (x - 12.4) + ' 47.6 ' + (x - 10.6) + ' 47.6 L' + (x + 10.6) + ' 47.6 Q' + (x + 12.4) + ' 47.6 ' + (x + 12.6) + ' 49 L' + (x + 11.6) + ' 63 Q' + (x + 11) + ' 67.4 ' + (x + 6.6) + ' 67.4 L' + (x - 6.6) + ' 67.4 Q' + (x - 11) + ' 67.4 ' + (x - 11.6) + ' 63 Z'); g.fill(q); g.lineWidth = 2.9; g.stroke(q); limb(g, [[x - 11.6, 48], [x + 11.6, 48]], 3.9, '#15161d'); }); limb(g, [[-3, 51.5], [0, 50.4], [3, 51.5]], 2.9, '#15161d'); limb(g, [[-27, 50], [-34 - fx * .6, 54]], 2.9, '#15161d'); limb(g, [[27, 50], [34 - fx * .6, 54]], 2.9, '#15161d'); }
-    else { g.strokeStyle = c.kind === 'beard' ? '#2c2f3d' : '#c0392b'; g.lineWidth = 2.5; [-14.5, 14.5].forEach(x => { g.beginPath(); if (c.kind === 'beard') g.ellipse(x, 57.5, 12, 11.4, 0, 0, TAU); else g.ellipse(x, 57, 12.6, 11, 0, 0, TAU); g.stroke(); }); g.beginPath(); g.moveTo(-3, 55); g.quadraticCurveTo(0, 52.5, 3, 55); g.moveTo(-26.5, 55); g.lineTo(-33 - fx * .6, 57); g.moveTo(26.5, 55); g.lineTo(33 - fx * .6, 57); g.stroke(); }
+    else { g.strokeStyle = '#c0392b'; g.lineWidth = 2.5; [-14.5, 14.5].forEach(x => { g.beginPath(); g.ellipse(x, 57, 12.6, 11, 0, 0, TAU); g.stroke(); }); g.beginPath(); g.moveTo(-3, 55); g.quadraticCurveTo(0, 52.5, 3, 55); g.moveTo(-26.5, 55); g.lineTo(-33 - fx * .6, 57); g.moveTo(26.5, 55); g.lineTo(33 - fx * .6, 57); g.stroke(); }
     g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.6; [-14.5, 14.5].forEach(x => { g.beginPath(); g.arc(x, 57, 8.6, 3.5, 4.3); g.stroke(); });
     /* eyebrows */
-    const b = (s.brow || 0) * (c.kind === 'cap' ? 3.2 : 4.5) - (c.kind === 'cap' ? 1.2 : 0); g.strokeStyle = c.kind === 'beard' ? '#a5a9b8' : c.kind === 'cap' ? '#1f1816' : c.hair; g.lineWidth = c.kind === 'cap' ? 4.4 : 3.4; g.beginPath(); g.moveTo(-24, 42 - b * .7); g.quadraticCurveTo(-15, 37.5 - b, -7, 41 - b * .8); g.moveTo(24, 42 - b); g.quadraticCurveTo(15, 37.5 - b * 1.25, 7, 41 - b); g.stroke();
+    const b = (s.brow || 0) * (c.kind === 'cap' ? 3.2 : 4.5) - (c.kind === 'cap' ? 1.2 : 0); g.strokeStyle = c.kind === 'cap' ? '#1f1816' : c.hair; g.lineWidth = c.kind === 'cap' ? 4.4 : 3.4; g.beginPath(); g.moveTo(-24, 42 - b * .7); g.quadraticCurveTo(-15, 37.5 - b, -7, 41 - b * .8); g.moveTo(24, 42 - b); g.quadraticCurveTo(15, 37.5 - b * 1.25, 7, 41 - b); g.stroke();
     /* nose */
     g.strokeStyle = c.deep; g.lineWidth = 2.4; g.beginPath(); g.moveTo(1, 63); g.quadraticCurveTo(6.4, 73, -.5, 73.6); g.stroke();
     /* mouth */
@@ -66,7 +64,6 @@
     if (o < .07) { g.strokeStyle = c.lip; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, my - m * 2.2); g.quadraticCurveTo(0, my + m * 5, mw, my - m * 2.2); g.stroke(); }
     else { const d = 2.6 + o * 9.5, q = new Path2D('M' + -mw + ' ' + (my - m * 2) + ' Q0 ' + (my - 1.5 - o) + ' ' + mw + ' ' + (my - m * 2) + ' Q' + mw * .72 + ' ' + (my + d) + ' 0 ' + (my + d) + ' Q' + -mw * .72 + ' ' + (my + d) + ' ' + -mw + ' ' + (my - m * 2) + ' Z'); path(g, q, '#4a1418'); g.save(); g.clip(q); g.fillStyle = '#fff'; g.fillRect(-mw, my - 5, 2 * mw, 6.2); ell(g, 0, my + d + 1, mw * .62, d * .5, '#d8606a'); g.restore(); g.strokeStyle = c.lip; g.lineWidth = 1.9; g.stroke(q); }
     if (c.kind === 'cap') path(g, 'M-17.4 87 C-15 78.6 -6 76 0 78.4 C6 76 15 78.6 17.4 87 C12 82.4 5.4 80.6 0 81.4 C-5.4 80.6 -12 82.4 -17.4 87 Z', 'rgba(52,42,39,.95)');
-    if (c.kind === 'beard') { path(g, 'M-15 82 C-10 74 -4 75 0 77.5 C4 75 10 74 15 82 C9 81 4 80 0 81 C-4 80 -9 81 -15 82 Z', c.shine); }
     g.restore();
 
     /* A hand that helps to explain: always open, with all five fingers, so it can never look like a rude sign. Not even for a moment: it fades in
@@ -83,11 +80,11 @@
     }
     g.restore();
   };
-  /* short beard with gray in it, and a cap that is worn backward */
-  const BEARD = 'M-33.6 55 C-34.6 80 -24 104.4 0 107.6 C24 104.4 34.6 80 33.6 55 L29.8 57 C30 72 26.6 83.6 18.6 90 C12.6 94.6 7 93 0 93 C-7 93 -12.6 94.6 -18.6 90 C-26.6 83.6 -30 72 -29.8 57 Z';
+  /* a short dark beard with only a few white hairs at the chin, and a cap that is worn backward */
+  const BEARD = 'M-33.4 58 C-34 80 -23.4 102.8 0 105.8 C23.4 102.8 34 80 33.4 58 L30.8 60 C30.6 74 27.4 85.6 19.4 92 C13.2 96.6 7 95.6 0 95.6 C-7 95.6 -13.2 96.6 -19.4 92 C-27.4 85.6 -30.6 74 -30.8 60 Z';
   P.capHead = (g, c) => {
-    const b = g.createRadialGradient(0, 106, 2, 0, 92, 40); b.addColorStop(0, 'rgba(150,141,135,.95)'); b.addColorStop(.5, 'rgba(112,101,95,.92)'); b.addColorStop(1, 'rgba(62,51,47,.9)'); path(g, BEARD, b);
-    g.save(); g.clip(new Path2D(BEARD)); const r = L.ink.seed('beard'); g.lineWidth = .9; for (let i = 0; i < 150; i++) { const x = -34 + 68 * r(), y = 58 + 50 * r(), k = Math.hypot(x / 34, (y - 104) / 40); g.strokeStyle = r() > .25 + k * .55 ? 'rgba(234,229,225,.5)' : 'rgba(26,19,17,.45)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + x * .02, y + 1.7); g.stroke(); } g.restore();
+    const b = g.createRadialGradient(0, 106, 2, 0, 92, 40); b.addColorStop(0, 'rgba(84,71,65,.93)'); b.addColorStop(.5, 'rgba(66,54,49,.92)'); b.addColorStop(1, 'rgba(50,40,36,.9)'); path(g, BEARD, b);
+    g.save(); g.clip(new Path2D(BEARD)); const r = L.ink.seed('beard'); g.lineWidth = .9; for (let i = 0; i < 230; i++) { const x = -34 + 68 * r(), y = 60 + 46 * r(), k = Math.hypot(x / 34, (y - 104) / 40); g.strokeStyle = r() > .64 + k * .42 ? 'rgba(236,231,227,.5)' : 'rgba(24,17,15,.45)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + x * .02, y + 1.7); g.stroke(); } g.restore();
     const cap = 'M-36 43 C-41 8 -24 -8 2 -8 C28 -8 41 10 37 41 C24 25 -21 25 -36 43 Z'; path(g, cap, '#f3f1ec'); g.save(); g.clip(new Path2D(cap)); g.fillStyle = 'rgba(120,128,144,.38)'; for (let y = -8; y < 42; y += 3.4) for (let x = -40 + (Math.round(y / 3.4) % 2) * 1.7; x < 26; x += 3.4) { g.beginPath(); g.arc(x, y, .85, 0, TAU); g.fill(); }
     path(g, 'M19 -10 C34 -8 42 14 38 44 L24 34 C27 20 25 4 19 -10 Z', '#7d2137'); path(g, null, null); g.restore(); g.strokeStyle = '#e2ded6'; g.lineWidth = 4; g.beginPath(); g.moveTo(-11, -6); g.quadraticCurveTo(-16, 10, -14, 29); g.stroke(); g.lineWidth = 2.6; g.beginPath(); g.moveTo(20, -5); g.quadraticCurveTo(27, 12, 25, 31); g.stroke(); g.lineWidth = 4.4; g.beginPath(); g.moveTo(-35.4, 41.5); g.bezierCurveTo(-21, 24, 24, 24, 36.6, 40); g.stroke();
   };
@@ -126,19 +123,20 @@
   };
 
   /* ---------- the voice ----------
-     Every device has other voices. The best English one is taken, and the student can choose another. A sentence at a time, because some browsers
+     Every device has other voices. Two of them are offered: a woman from the United States and a man from the United Kingdom. A sentence at a time, because some browsers
      fall silent in the middle of a long text. If a device has no voice, or it does not answer, the words simply run along in the usual rhythm. */
   const SY = window.speechSynthesis, V = L.voice = { on: true, rate: 1, vol: 1, pick: {}, dead: false }, KEEP = 'board', FUN = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Pipe Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Princess|Ralph|Agnes|Bruce|Vicki|Victoria|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i,
-    FEM = /samantha|ava|allison|susan|zoe|joelle|noelle|nicky|karen|moira|tessa|fiona|serena|kate|stephanie|martha|catherine|google us english|female|aria|jenny|michelle|ana\b|emma|libby|sonia|natasha|zira|hazel|linda|heera|clara|jane|nancy|amber|ashley|cora|elizabeth|monica|sara/i, MAL = /\bmale|alex|daniel|tom\b|evan|nathan|aaron|arthur|gordon|oliver|rishi|lee\b|guy|andrew|brian|christopher|eric|roger|steffan|ryan|william|david|mark\b|james|george|ravi|liam|tony|jason|davis|jacob|brandon/i;
-  const mem = () => L.store.get(KEEP) || {}; { const m = mem(); if (m.on === false) V.on = false; if (m.rate) V.rate = m.rate; if (m.pick) V.pick = m.pick; V.who = P.cast[m.who] ? m.who : 'me'; }
+    FEM = /samantha|ava|allison|susan|zoe|joelle|noelle|nicky|karen|moira|tessa|fiona|serena|kate|stephanie|martha|catherine|google us english|female|aria|jenny|michelle|ana\b|emma|libby|sonia|natasha|zira|hazel|linda|heera|clara|jane|nancy|amber|ashley|cora|elizabeth|monica|sara/i, MAL = /\bmale|alex|daniel|tom\b|evan|nathan|aaron|arthur|gordon|oliver|rishi|lee\b|guy|andrew|brian|christopher|eric|roger|steffan|ryan|william|david|mark\b|james|george|ravi|liam|tony|jason|davis|jacob|brandon|jamie|thomas/i;
+  const mem = () => L.store.get(KEEP) || {}; { const m = mem(); if (m.on === false) V.on = false; if (m.rate) V.rate = m.rate; if (m.pick) Object.keys(m.pick).forEach(k => { const n = m.pick[k]; if (n === 'us' || n === 'uk') V.pick[k] = n; else if (/uk english male|daniel|arthur|oliver|george|ryan/i.test(n)) V.pick[k] = 'uk'; /* a name that was chosen before there were only two */ }); V.who = P.cast[m.who] ? m.who : 'me'; }
   V.keep = () => L.store.set(KEEP, { on: V.on, rate: V.rate, pick: V.pick, who: V.who });
   V.can = () => !!(SY && window.SpeechSynthesisUtterance);
   V.list = () => (V.can() ? SY.getVoices() : []).filter(v => /^en([-_]|$)/i.test(v.lang) && !FUN.test(v.name));
-  V.best = who => {
-    const l = V.list(), want = V.pick[who], sex = P.cast[who].voice, own = want && l.find(v => v.name === want); if (own) return own;
-    const mark = v => (/natural|neural/i.test(v.name) ? 50 : /premium|enhanced/i.test(v.name) ? 46 : /^(aaron|nicky)\b/i.test(v.name) ? 34 : /samantha|alex\b|\bava|evan/i.test(v.name) ? 32 : /google/i.test(v.name) ? 29 : /daniel|karen|allison|susan|tom\b|zoe/i.test(v.name) ? 26 : /zira|david|mark\b/i.test(v.name) ? 20 : 12) + (/^en[-_]us/i.test(v.lang) ? 7 : /^en[-_]gb/i.test(v.lang) ? 3 : 0) + (v.localService ? 4 : 0) + ((sex === 'f' ? FEM : MAL).test(v.name) && !(sex === 'm' && /female/i.test(v.name)) ? 15 : (sex === 'f' ? MAL : FEM).test(v.name) ? -8 : 0) + (v.default ? 1 : 0);
-    return l.slice().sort((a, b) => mark(b) - mark(a))[0] || null;
-  };
+  /* the two voices that can be chosen: us, a woman from the United States, and uk, a man from the United Kingdom. null: this device has none.
+     First come the natural voices of Edge, then those of Chrome, then what the system brings along. If nobody knows whether a voice is a man or a woman, it counts as us. */
+  const mark = v => (/natural|neural/i.test(v.name) ? 50 : /google/i.test(v.name) ? 48 : /premium|enhanced/i.test(v.name) ? 46 : /^(aaron|nicky)\b/i.test(v.name) ? 34 : /samantha|\bava|daniel|arthur/i.test(v.name) ? 32 : /allison|susan|oliver|zoe/i.test(v.name) ? 26 : /zira|george|hazel/i.test(v.name) ? 20 : 12) + (v.localService ? 1 : 0) + (v.default ? 1 : 0),
+    man = v => MAL.test(v.name) && !/female/i.test(v.name), woman = v => FEM.test(v.name) && !man(v), top = f => V.list().filter(f).sort((a, b) => mark(b) - mark(a))[0] || null, land = c => v => new RegExp('^en[-_]' + c, 'i').test(v.lang);
+  V.woman = woman; V.two = () => ({ us: top(v => land('us')(v) && woman(v)) || top(v => land('us')(v) && !man(v)), uk: top(v => land('gb')(v) && man(v)) });
+  V.best = who => { const q = V.two(), male = P.cast[who].voice === 'm'; return q[V.pick[who]] || (male ? q.uk || top(man) || q.us : q.us || q.uk) || top(() => true); };
   if (SY && SY.addEventListener) SY.addEventListener('voiceschanged', () => { if (V.onlist) V.onlist(); });
   /* how long a text takes, in seconds. The guess gets better with every sentence that was really spoken. */
   let pace = 1; V.time = s => (.32 + s.length * .063) * pace / V.rate / (V.on ? 1 : L.speed);

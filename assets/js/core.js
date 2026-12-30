@@ -5,8 +5,8 @@
   const L = root.L = root.L || {};
 
   L.owner = 'WadiRunLab is owned and run by Prof.\u00a0Mahmoud\u00a0Hammouri.';
-  /* the logo and the line at the end of every page. up: the way from the page to the main folder. index.html and 404.html have it too. */
-  L.ownerLine = up => '<img src="' + up + 'assets/logo.svg" alt="" width="52" height="52"><span>' + L.owner + '</span>';
+  /* the logo and the line at the end of every page. The logo leads to the front page with the lectures and the labs. up: the way from the page to the main folder. index.html and 404.html have it too. */
+  L.ownerLine = up => '<a class="front-link" href="https://wadirunlab.github.io/" aria-label="Front page of WadiRunLab"><img src="' + up + 'assets/logo.svg" alt="" width="52" height="52"></a><span>' + L.owner + '</span>';
   /* Constants as the book rounds them. */
   L.k = { h: 6.63e-34, hev: 4.14e-15, c: 3.00e8, hc: 1240, e: 1.60e-19, me: 9.11e-31, mp: 1.67e-27, aB: 0.0529, E0: 13.6, R: 1.097e7, g: 9.80,
     ke: 8.99e9, G: 6.67e-11, gas: 8.31, kB: 1.38e-23, NA: 6.02e23, atm: 1.01e5, sigma: 5.67e-8, mu0: 4e-7 * Math.PI };
