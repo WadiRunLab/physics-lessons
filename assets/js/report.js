@@ -26,6 +26,7 @@
 
     paper.append(el('p', { class: 'sum', text: fin + ' of ' + all.length + ' stops finished. ' + (sum('tasks') ? sum('tasksDone') + ' of ' + sum('tasks') + ' experiment tasks. ' : '') + sum('first') + ' of ' + sum('q') + ' questions right on the first try, ' + sum('right') + ' right in the end. Time: ' + time(sum('time')) + '.' }));
     { const b = L.boardReport && L.boardReport(unit, W); if (b) paper.append(el('p', { class: 'board-line', text: b })); }
+    { const b = L.catchLine && L.catchLine(unit); if (b) paper.append(el('p', { class: 'board-line', text: b })); }
     { const b = L.setLine && L.setLine(unit); if (b) paper.append(el('p', { class: 'board-line', text: b })); }
     if (!unit.short) paper.append(el('h3', { text: 'Stop by stop' }), L.table('Results for each stop', ['Stop', 'Parts done', 'Experiments', 'Right on first try', 'Right in the end', 'Time'], all.map((s, i) => { const t = ts[i]; return [(s.n == null ? '' : s.n + '. ') + s.title, t.done + ' of ' + t.parts, t.tasks ? t.tasksDone + ' of ' + t.tasks : '\u2013', t.first + ' of ' + t.q, t.right + ' of ' + t.q, time(t.time)]; })));
     if (unit.report) unit.report(paper, W);

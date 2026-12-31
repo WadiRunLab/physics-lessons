@@ -6,6 +6,8 @@ Students make a guess, run the experiment in the browser, solve problems with th
 
 In every lesson there is also a whiteboard: Prof. Hammouri solves six problems, from easy to hard. Everything is written and drawn by hand and explained out loud, with a question now and then. After that, students solve the same problem with their own numbers.
 
+There is also a game, Catch the professor: four more problems on the whiteboard, and in each one the cartoon makes one mistake on purpose. Students tap the line where it happens and help to fix it. Each round ends with a check that finds the same kind of mistake in their own work.
+
 Every chapter ends with twelve questions, from easy to challenging: concepts, numbers and answers in words, most of them with a drawing. Each student has different numbers. A number counts as right when it is within 5% of the exact answer. Every set is worth 30 points, and the points go into a report of its own.
 
 The lessons go with [OpenStax College Physics 2e](https://openstax.org/details/books/college-physics-2e), which is free online. They link to its sections. The text, the experiments and the problems are original.
@@ -61,6 +63,7 @@ Plain HTML, CSS and JavaScript, with no build step and nothing loaded from other
 - `assets/js/review/` holds the review. It takes its questions from the units, so a corrected question in a unit is corrected in the review too.
 - `assets/js/` holds what all pages share: `course.js` (the list of lessons), `book.js` (the sections of the book), `core.js` (numbers, formulas, saved work), `stage.js` and `props.js` (experiments and pictures), `lesson.js` (pages and questions), `report.js` (the report), `list.js` (the start page).
 - `assets/js/board.js` is the whiteboard, with `board-ink.js` (the handwriting and the pen) and `board-prof.js` (the professor and the voice). The examples of a lesson are in its folder in `board.js`, and the list of the spoken sentences is in `voices.js`.
+- `assets/js/catch.js` is the game Catch the professor. It plays on the same whiteboard. The rounds of a chapter are in its folder in `catch.js`, and the head of the first file explains their form.
 - `assets/js/questions.js` is the page with the questions at the end of a chapter: it draws the numbers, grades the answers and writes the report. The questions of a chapter are in its folder in `questions.js`, and the head of the first file explains their form.
 - `assets/voice/` holds the spoken sentences, one small sound file for each. The file name is made from the text (`L.voice.key`). A sentence that is changed needs a new file. Until then, the words are only shown.
 - `assets/img/covers/` holds the pictures of the start page.

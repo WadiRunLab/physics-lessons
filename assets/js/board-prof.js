@@ -17,7 +17,7 @@
   const soft = (g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(' + c + ',' + a + ')'); q.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
 
   /* ---------- the face ----------
-     s: { who, open 0..1 (mouth), smile -1..1, brow -1..1, look [x, y] -1..1, blink 0..1, tilt, nod, hand: '' | 'open' | 'ask' | 'yes', up 0..1 (how far the hand is raised), t } */
+     s: { who, open 0..1 (mouth), smile -1..1, brow -1..1, sly 0..1 (one eyebrow up), look [x, y] -1..1, blink 0..1, tilt, nod, hand: '' | 'open' | 'ask' | 'yes', up 0..1 (how far the hand is raised), t } */
   P.draw = (g, w, h, s) => {
     const c = P.cast[s.who] || P.cast.a, k = Math.min(h / 188, w / 168), t = s.t || 0;
     g.save(); g.lineCap = g.lineJoin = 'round';
@@ -56,12 +56,12 @@
     else { g.strokeStyle = '#c0392b'; g.lineWidth = 2.5; [-14.5, 14.5].forEach(x => { g.beginPath(); g.ellipse(x, 57, 12.6, 11, 0, 0, TAU); g.stroke(); }); g.beginPath(); g.moveTo(-3, 55); g.quadraticCurveTo(0, 52.5, 3, 55); g.moveTo(-26.5, 55); g.lineTo(-33 - fx * .6, 57); g.moveTo(26.5, 55); g.lineTo(33 - fx * .6, 57); g.stroke(); }
     g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.6; [-14.5, 14.5].forEach(x => { g.beginPath(); g.arc(x, 57, 8.6, 3.5, 4.3); g.stroke(); });
     /* eyebrows */
-    const b = (s.brow || 0) * (c.kind === 'cap' ? 3.2 : 4.5) - (c.kind === 'cap' ? 1.2 : 0); g.strokeStyle = c.kind === 'cap' ? '#1f1816' : c.hair; g.lineWidth = c.kind === 'cap' ? 4.4 : 3.4; g.beginPath(); g.moveTo(-24, 42 - b * .7); g.quadraticCurveTo(-15, 37.5 - b, -7, 41 - b * .8); g.moveTo(24, 42 - b); g.quadraticCurveTo(15, 37.5 - b * 1.25, 7, 41 - b); g.stroke();
+    const b = (s.brow || 0) * (c.kind === 'cap' ? 3.2 : 4.5) - (c.kind === 'cap' ? 1.2 : 0); g.strokeStyle = c.kind === 'cap' ? '#1f1816' : c.hair; g.lineWidth = c.kind === 'cap' ? 4.4 : 3.4; const z = s.sly || 0; g.beginPath(); g.moveTo(-24, 42 - b * .7 + z * 1.6); g.quadraticCurveTo(-15, 37.5 - b + z * 1.8, -7, 41 - b * .8 + z * 2); g.moveTo(24, 42 - b - z * 3.6); g.quadraticCurveTo(15, 37.5 - b * 1.25 - z * 5.4, 7, 41 - b - z * 1.4); g.stroke();
     /* nose */
     g.strokeStyle = c.deep; g.lineWidth = 2.4; g.beginPath(); g.moveTo(1, 63); g.quadraticCurveTo(6.4, 73, -.5, 73.6); g.stroke();
     /* mouth */
     const o = Math.max(0, Math.min(1, s.open || 0)), m = s.smile == null ? .6 : s.smile, my = 86, mw = 10.5 + m * 2.2 - o * 1.8;
-    if (o < .07) { g.strokeStyle = c.lip; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, my - m * 2.2); g.quadraticCurveTo(0, my + m * 5, mw, my - m * 2.2); g.stroke(); }
+    if (o < .07) { g.strokeStyle = c.lip; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, my - m * 2.2 + z * 1.8); g.quadraticCurveTo(z * 2.5, my + m * 5, mw + z * 1.6, my - m * 2.2 - z * 3); g.stroke(); }
     else { const d = 2.6 + o * 9.5, q = new Path2D('M' + -mw + ' ' + (my - m * 2) + ' Q0 ' + (my - 1.5 - o) + ' ' + mw + ' ' + (my - m * 2) + ' Q' + mw * .72 + ' ' + (my + d) + ' 0 ' + (my + d) + ' Q' + -mw * .72 + ' ' + (my + d) + ' ' + -mw + ' ' + (my - m * 2) + ' Z'); path(g, q, '#4a1418'); g.save(); g.clip(q); g.fillStyle = '#fff'; g.fillRect(-mw, my - 5, 2 * mw, 6.2); ell(g, 0, my + d + 1, mw * .62, d * .5, '#d8606a'); g.restore(); g.strokeStyle = c.lip; g.lineWidth = 1.9; g.stroke(q); }
     if (c.kind === 'cap') path(g, 'M-17.4 87 C-15 78.6 -6 76 0 78.4 C6 76 15 78.6 17.4 87 C12 82.4 5.4 80.6 0 81.4 C-5.4 80.6 -12 82.4 -17.4 87 Z', 'rgba(52,42,39,.95)');
     g.restore();
@@ -141,8 +141,9 @@
   /* how long a text takes, in seconds. The guess gets better with every sentence that was really spoken. */
   let pace = 1; V.time = s => (.32 + s.length * .063) * pace / V.rate / (V.on ? 1 : L.speed);
   V.parts = s => String(s).replace(/([.?!:])\s+/g, '$1\n').split('\n').filter(Boolean);
-  let turn = 0, mute = 0; const hold = [];
-  V.stop = () => { turn++; V.talking = false; hold.length = 0; if (tape.src && !tape.paused) tape.pause(); if (V.can()) try { SY.cancel(); } catch (e) { /* nothing was being said */ } };
+  let turn = 0, mute = 0, quit = null; const hold = [];
+  /* Ends the sentence at once, with everything that belongs to it, so that nothing of it can disturb the next one. */
+  V.stop = () => { turn++; V.talking = false; loud = ''; hold.length = 0; if (quit) quit(); if (tape.src && !tape.paused) tape.pause(); if (V.can()) try { SY.cancel(); } catch (e) { /* nothing was being said */ } };
   const nap = ms => new Promise(r => setTimeout(r, ms));
   /* ---------- the real voice ----------
      Lines in the professor's voice: L.recorded = { key of the text: [seconds, how loud it is] }, in voices.js of the unit. The files are in assets/voice.
@@ -161,10 +162,10 @@
     /* A word is due when that share of the voice is over. Pauses do not count, and a digit takes longer to say than a letter. */
     const words = [...text.matchAll(/\S+/g)].map(m => m.index), heavy = [...text].map(c => /\d/.test(c) ? 4.2 : /[\s.,?!:]/.test(c) ? .4 : 1), all = heavy.reduce((a, b) => a + b, 0), due = []; { let q = 0, k = 0; heavy.forEach((h, i) => { if (i === words[k]) { due.push(q / all); k++; } q += h; }); }
     const voiced = [0]; for (const d of loud) voiced.push(voiced[voiced.length - 1] + (d > 1 ? 1 : 0)); const sum = voiced[voiced.length - 1], share = t => { if (!sum) return t / (T * V.rate); const x = Math.min(voiced.length - 1, t * 12), i = Math.floor(x); return (voiced[i] + ((voiced[i + 1] || sum) - voiced[i]) * (x - i)) / sum; };
-    await new Promise(done => { let end = 0; const over = () => { if (end) return; end = 1; clearInterval(look); tape.onended = tape.onerror = tape.onplaying = null; done(); }; let k = 0;
-      const look = setInterval(() => { if (my !== turn) { tape.pause(); over(); return; } const at = share(tape.currentTime) + .012; while (k < words.length && due[k] <= at) { if (o.word) o.word(words[k]); k++; } if (performance.now() - t0 > T * 1000 + 9000) over(); }, 50);
+    await new Promise(done => { let end = 0; const over = () => { if (end) return; end = 1; clearInterval(look); tape.onended = tape.onerror = tape.onplaying = null; if (quit === over) quit = null; done(); }; quit = over; let k = 0;
+      const look = setInterval(() => { if (my !== turn) { over(); return; } const at = share(tape.currentTime) + .012; while (k < words.length && due[k] <= at) { if (o.word) o.word(words[k]); k++; } if (performance.now() - t0 > T * 1000 + 9000) over(); }, 50);
       tape.onended = over; tape.onerror = () => { ok = false; over(); }; const k0 = store[V.key(text)]; tape.src = typeof k0 === 'string' ? k0 : file(text); tape.playbackRate = V.rate; tape.volume = V.vol; const p = tape.play(); if (p && p.catch) p.catch(() => { ok = my !== turn; over(); }); });
-    V.talking = false; loud = ''; if (my === turn) lost = ok ? 0 : lost + 1; if (my === turn && ok) { if (o.word) o.word(text.length); await nap(100 / V.rate); } return ok;
+    if (my !== turn) return ok; V.talking = false; loud = ''; lost = ok ? 0 : lost + 1; if (ok) { if (o.word) o.word(text.length); await nap(100 / V.rate); } return ok;
   };
   /* Says a text. o.word(n): the voice has reached letter n. Ends when the last word is spoken, or at once after V.stop().
      o.real: with the professor's recording. o.mute: no voice at all, the words just run along. When recordings fail twice in a row, the device speaks. */
@@ -183,7 +184,7 @@
         const wait = setInterval(() => { if (my !== turn) { clearInterval(wait); over(); } else if (end) clearInterval(wait); }, 60); SY.speak(u);
       });
       else { run(); const ends = t0 + T * 1000; while (my === turn && performance.now() < ends) await nap(Math.min(60, Math.max(4, ends - performance.now()))); }
-      V.talking = false; if (my !== turn) return; if (o.word) o.word(at + part.length); await nap(110 / V.rate / L.speed);
+      if (my !== turn) return; V.talking = false; if (o.word) o.word(at + part.length); await nap(110 / V.rate / L.speed);
     }
   };
   window.addEventListener('pagehide', V.stop);

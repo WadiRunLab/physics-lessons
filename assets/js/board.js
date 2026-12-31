@@ -24,21 +24,21 @@
     constructor(host) { this.host = host; this.cv = el('canvas', { role: 'img' }); this.g = this.cv.getContext('2d'); host.append(this.cv); this.back = document.createElement('canvas'); this.b = this.back.getContext('2d'); this.n = 0; this.ink = 0; this.cam = 0; this.k = 0; this.hand = { x: 0, y: 0, out: 1, on: 0 }; this.age = {}; this.clock = 0; this.who = V.who; }
     load(m) { this.m = m; this.n = 0; this.ink = 0; this.cam = this.to = 0; this.age = {}; this.W = 0; this.full = false; this.spot = null; }
 
-    /* where everything stands */
-    layout(W, tall) { const wide = this.wide = W >= 640; let fs = wide ? lim(W / 33, 21, 31) : W < 420 ? 20.5 : 23; for (let i = 0; i < 7; i++) { this.place(W, fs, wide); if (!wide || this.H <= tall || fs < 20.5) break; fs *= .955; } this.W = W; this.fs = fs; }
+    /* where everything stands. twin: a longer version of the same lecture. Both get the same size of writing, so that nothing jumps when one takes the place of the other. */
+    layout(W, tall) { const wide = this.wide = W >= 640, m = this.m; if (this.twin) this.m = this.twin; let fs = wide ? lim(W / 33, 21, 31) : W < 420 ? 20.5 : 23; for (let i = 0; i < 7; i++) { this.place(W, fs, wide); if (!wide || this.H <= tall || fs < 20.5) break; fs *= .955; } if (this.twin) { const H = this.H; this.m = m; this.place(W, fs, wide); if (wide) this.H = Math.max(this.H, H); } this.W = W; this.fs = fs; }
     place(W, fs, wide) {
-      const m = this.m, u = fs / 100, pad = this.pad = wide ? Math.round(W * .027) : 14, colW = wide ? W * .46 - pad : W - 2 * pad, x2 = wide ? W * .46 + pad * 1.1 : pad, w2 = W - x2 - pad, items = this.items = [], names = this.names = {}, sk = m.sketch, pen = new I.Pen('marks' + m.title); this.lw = fs * .098; this.tight = 1; this.two = x2;
+      const m = this.m, u = fs / 100, pad = this.pad = wide ? Math.round(W * .027) : 14, colW = wide ? W * .46 - pad : W - 2 * pad, x2 = wide ? W * .46 + pad * 1.1 : pad, w2 = W - x2 - pad, items = this.items = [], names = this.names = {}, sk = m.sketch, pen = new I.Pen('marks' + m.title); this.lw = fs * .098; this.tight = 1; this.two = x2; let no = 0;
       const px = (q, x, y, k) => q.map(a => ({ p: a.p.map(r => [x + r[0] * k, y + r[1] * k]), c: a.c, w: a.w * (k / u), n: a.n * k }));
       const put = (src, c, x, top, w, i, o) => {
-        o = o || {}; const k0 = u * (o.s || 1), ls = wrap(src, w / k0, 90); let y = top, x0 = 1e9, x1 = 0;
-        ls.forEach((s, n) => { const q = I.line(s, c), dx = n ? fs * .9 : 0, k = Math.min(k0, (w - dx) / q.w), L0 = x + dx; if (k < k0 * .99) this.tight = Math.min(this.tight, k / k0); const up = Math.max(q.up, 60) * k; y += up; items.push({ i, marks: px(q.marks, L0, y, k), sp: 7.5, y0: y - up, y1: y + q.dn * k, x0: L0, x1: L0 + q.w * k }); Object.entries(q.box).forEach(([a, r]) => { names[a] = [L0 + r[0] * k, y + r[1] * k, L0 + r[2] * k, y + r[3] * k]; }); x0 = Math.min(x0, L0); x1 = Math.max(x1, L0 + q.w * k); y += q.dn * k + (n < ls.length - 1 ? fs * .3 : 0); });
+        o = o || {}; const ln = ++no, k0 = u * (o.s || 1), ls = wrap(src, w / k0, 90); let y = top, x0 = 1e9, x1 = 0;
+        ls.forEach((s, n) => { const q = I.line(s, c), dx = n ? fs * .9 : 0, k = Math.min(k0, (w - dx) / q.w), L0 = x + dx; if (k < k0 * .99) this.tight = Math.min(this.tight, k / k0); const up = Math.max(q.up, 60) * k; y += up; items.push({ i, ln, src, gv: o.gv, marks: px(q.marks, L0, y, k), sp: 7.5, y0: y - up, y1: y + q.dn * k, x0: L0, x1: L0 + q.w * k }); Object.entries(q.box).forEach(([a, r]) => { names[a] = [L0 + r[0] * k, y + r[1] * k, L0 + r[2] * k, y + r[3] * k]; }); x0 = Math.min(x0, L0); x1 = Math.max(x1, L0 + q.w * k); y += q.dn * k + (n < ls.length - 1 ? fs * .3 : 0); });
         if (o.name) names[o.name] = [x0, top, x1, y]; return { y, x0, x1, top };
       };
       const draw = (f, i) => { const q = new I.Pen(i); f(q, 0); return q; };
       /* left side: title, sketch, what is given */
       let y = pad * (wide ? .8 : .7); const t = put('"' + m.title + '"', 'b', pad, y, colW, -1, { s: 1.04 }); pen.c('b').cv([[pad - 2, t.y + fs * .16], [pad + (t.x1 - pad) * .5, t.y + fs * .1], [t.x1 + 4, t.y + fs * .17]]); items.push({ i: -1, marks: pen.out.splice(0), sp: 15 }); y = t.y + fs * .62;
       if (sk) { const k = Math.min(colW / sk.w, wide ? 1.35 : 1.05), x = pad + (colW - sk.w * k) / 2; this.sk = { x, y, k }; const y0 = y; Object.entries(sk.at || {}).forEach(([n, r]) => { names[n] = [x + r[0] * k, y0 + r[1] * k, x + r[2] * k, y0 + r[3] * k]; }); y += sk.h * k + fs * .5; m.steps.forEach((s, i) => arr(s.draw).forEach(name => { const f = sk[name]; if (!f) throw new Error('no drawing ' + name); const q = draw(f, name).out, a = px(q, x, this.sk.y, k).map((z, j) => ({ ...z, w: q[j].w })), all = a.flatMap(z => z.p); items.push({ i, name, f: f.length > 1 ? f : null, marks: a, sp: 16 }); if (all.length) names[name] = [Math.min(...all.map(r => r[0])), Math.min(...all.map(r => r[1])), Math.max(...all.map(r => r[0])), Math.max(...all.map(r => r[1]))]; })); }
-      { let x = pad, row = 0; m.steps.forEach((s, i) => arr(s.given).forEach(src => { const w = I.width(src) * u * .94; if (!wide && x > pad && x + w > pad + colW) { x = pad; y = row; } const r = put(src, s.gc || 'k', x, y, pad + colW - x, i, { s: .94 }); if (wide) y = r.y + fs * .36; else { row = Math.max(row, r.y + fs * .34); x = r.x1 + fs * 1.1; } })); if (!wide && row) y = row; }
+      { let x = pad, row = 0; m.steps.forEach((s, i) => arr(s.given).forEach(src => { const w = I.width(src) * u * .94; if (!wide && x > pad && x + w > pad + colW) { x = pad; y = row; } const r = put(src, s.gc || 'k', x, y, pad + colW - x, i, { s: .94, gv: 1 }); if (wide) y = r.y + fs * .36; else { row = Math.max(row, r.y + fs * .34); x = r.x1 + fs * 1.1; } })); if (!wide && row) y = row; }
       const left = y;
       /* right side, or below on a phone: the work */
       y = wide ? pad : y + (sk || left > 60 ? fs * .15 : 0);
@@ -87,6 +87,7 @@
       if (!this.k || !this.W) return; o = o || {}; const g = this.g, k = this.k, h = this.h, c = this.cam; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height);
       g.setTransform(k, 0, 0, k, 0, -c * k);
       if (this.spot && this.lit > 0) { const [a, b, d, e] = this.spot, q = this.fs * .22; g.fillStyle = 'rgba(255,221,64,' + .55 * this.lit + ')'; g.beginPath(); if (g.roundRect) g.roundRect(a - q * 1.4, b - q, d - a + 2.8 * q, e - b + 2 * q, q); else g.rect(a - q, b - q, d - a + 2 * q, e - b + 2 * q); g.fill(); }
+      if (this.under) this.under(g);
       const s = this.bk; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(this.back, 0, c * s, this.W * s, h * s, 0, 0, this.W * k, h * k); g.setTransform(k, 0, 0, k, 0, -c * k);
       /* drawings that move */
       this.items.forEach(q => { if (q.f && this.age[q.name] != null) { const p = new I.Pen(q.name), z = this.sk; q.f(p, L.calm() ? (this.m.sketch.still || 0) : Math.max(0, this.clock - this.age[q.name])); p.out.forEach(a => this.stroke(g, { p: a.p.map(r => [z.x + r[0] * z.k, z.y + r[1] * z.k]), c: a.c, w: a.w, n: a.n })); } });
@@ -96,10 +97,13 @@
       g.setTransform(1, 0, 0, 1, 0, 0);
     }
     /* what is on the board, in words */
-    words(n) { const m = this.m, t = s => L.plain(I.html(s)); return 'Whiteboard. ' + m.title + '. ' + m.steps.slice(0, n).flatMap(s => [...arr(s.given), ...arr(s.w), ...arr(s.box), ...arr(s.note)].map(t)).join('. '); }
+    words(n) { const m = this.m, t = I.text; return 'Whiteboard. ' + m.title + '. ' + m.steps.slice(0, n).flatMap(s => [...arr(s.given), ...arr(s.w), ...arr(s.box), ...arr(s.note)].map(t)).join('. '); }
   };
   /* a small picture of the finished drawing, for the list */
   Board.thumb = (cv, m, w, h) => { const k = Math.min(2.5, window.devicePixelRatio || 1), g = cv.getContext('2d'), s = m.sketch, z = Math.min((w - 20) / s.w, (h - 16) / s.h), x = (w - s.w * z) / 2, y = (h - s.h * z) / 2; cv.width = Math.round(w * k); cv.height = Math.round(h * k); g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = g.lineJoin = 'round'; m.steps.forEach(q => arr(q.draw).forEach(name => { const p = new I.Pen(name); s[name](p, s.still || 0); p.out.forEach(a => Board.prototype.stroke.call({ lw: 2.5 * Math.max(.62, z) }, g, { p: a.p.map(r => [x + r[0] * z, y + r[1] * z]), c: a.c, w: a.w, n: a.n })); })); };
+
+  /* a line of the board on a small white strip, for answers that are lines themselves */
+  const strip = L.strip = (src, c) => { const q = I.line(src, c), fs = 25, u = fs / 100, up = Math.ceil(Math.max(q.up, 66) * u + 7), w = Math.ceil(q.w * u + 20), h = Math.ceil(up + Math.max(q.dn, 10) * u + 7), k = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1)), cv = el('canvas', { class: 'cp-strip', role: 'img', 'aria-label': I.text(src), width: Math.round(w * k), height: Math.round(h * k), style: 'width:' + w + 'px' }), g = cv.getContext('2d'); g.scale(k, k); q.marks.forEach(m => Board.prototype.stroke.call({ lw: fs * .098 }, g, { p: m.p.map(r => [10 + r[0] * u, up + r[1] * u]), c: m.c, w: m.w, n: m.n * u })); return cv; };
 
   /* ---------- small parts of the page ---------- */
   const IC = { prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3.4v9.2L5.4 8z" fill="currentColor"/><path d="M4 3.4v9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.4v9.2L10.6 8z" fill="currentColor"/><path d="M12 3.4v9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', again: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.6-3.6M4.6 1.6v3h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>', sound: '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5.6h2.8L9 2.4v11.2L4.8 10.4H2z" fill="currentColor"/><path d="M11.8 5.2a4 4 0 0 1 0 5.6M14.2 3a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', mute: '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5.6h2.8L9 2.4v11.2L4.8 10.4H2z" fill="currentColor"/><path d="M12.2 5.6l4.8 4.8M17 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' };
@@ -129,7 +133,7 @@
   const Lecture = class {
     constructor(host, ex, o) {
       this.ex = ex; this.o = o; this.turn = 0; this.playing = false; this.pace = 1; this.face = { who: V.who, smile: .7, look: [0, 0], open: 0, brow: 0, up: 0, hand: '', t: 0, blink: 0, tilt: 0, nod: 0, photo: V.who === 'me' ? 1 : 0 }; this.next = 2; this.mood = {};
-      this.stage = el('div', { class: 'board', onclick: () => this.toggle() }); this.pot = tray(); this.big = el('button', { type: 'button', class: 'big-play', onclick: e => { e.stopPropagation(); this.play(); } }); this.stage.append(this.big);
+      this.stage = el('div', { class: 'board', onclick: e => this.tap(e) }); this.pot = tray(); this.big = el('button', { type: 'button', class: 'big-play', onclick: e => { e.stopPropagation(); this.play(); } }); this.stage.append(this.big);
       this.pcv = el('canvas', { 'aria-hidden': 'true' }); this.tag = el('span', { class: 'tag-name', text: 'Prof. Hammouri' }); this.cap = el('p', { class: 'cap' }); this.quiz = el('div', { class: 'quiz' }); this.live = el('p', { class: 'sr', 'aria-live': 'polite' });
       this.bPlay = icon(L.icon.play, 'Play', () => this.toggle(), 'main'); this.bPrev = icon(IC.prev, 'One step back', () => this.go(this.i - 1)); this.bNext = icon(IC.next, 'Next step', () => this.go(this.i + 1)); this.bVoice = icon('', '', () => { V.on = !V.on; V.keep(); this.keys(); if (this.playing) this.go(this.i, true); }); this.bSet = el('button', { type: 'button', class: 'key text', 'aria-label': 'Professor, voice and speed', onclick: () => { this.pause(); settings(() => { this.face.who = this.board.who = V.who; this.keys(); this.wake(); }); } });
       this.bar = el('input', { type: 'range', min: 0, step: 1, 'aria-label': 'Step', oninput: () => this.go(+this.bar.value) }); this.count = el('span', { class: 'count2' });
@@ -152,6 +156,7 @@
       this.big.hidden = p || this.i > 0 || this.asking; if (!this.big.hidden) { this.big.innerHTML = L.icon.play + '<span>' + (this.mine ? 'Solve it with my numbers' : 'Start') + '</span><small>about ' + mins(this.m) + ' min' + (V.on && (taped() ? this.own : V.can()) ? ', with voice' : '') + '</small>'; }
       this.board.cv.setAttribute('aria-label', this.board.words(this.i)); this.tag.hidden = V.who !== 'me';
     }
+    tap() { this.toggle(); }
     toggle() { if (this.asking) return; if (this.playing) this.pause(); else this.play(); }
     pause() { if (!this.playing) return; this.turn++; V.stop(); this.playing = false; this.asking = false; this.quiz.textContent = ''; this.keys(); this.wake(); }
     play() { if (this.playing || this.dead) return; if (this.i >= this.n) { this.i = 0; this.board.show(0); this.board.full = false; this.board.aim(true); this.fit(); } this.over = false; V.dead = false; this.run(); if (this.o.start) this.o.start(this); }
@@ -168,7 +173,7 @@
         const s = this.m.steps[this.i], b = this.board, l = b.line[this.i], text = s.say || s.ask.q, voice = this.own && taped(), T = V.length(text, voice); if (voice && V.on) { const n = this.m.steps[this.i + 1]; [...(n ? [n.say || n.ask.q] : []), ...(s.ask ? L.boardReplies(s.ask) : [])].forEach(V.warm); } b.aim(); b.spot = null; if (s.point) { b.spot = b.names[s.point]; b.aim(); }
         /* the writing takes about as long as the words, if a hand could do that */
         this.pace = l.D ? l.D / lim(T * .9, l.D * .42, l.D * 1.8) : 1;
-        const talk = this.speak(text, my, { face: s.ask ? 'ask' : s.face, ask: !!s.ask }); if (s.ask) this.ready = this.pose(s.ask, my);
+        const talk = this.speak(text, my, { face: s.ask ? 'ask' : s.face, ask: !!s.ask, ok: !!s.ok }); if (s.ask) this.ready = this.pose(s.ask, my);
         await talk; while (my === this.turn && !b.dry) await nap(30); if (my !== this.turn) return;
         if (s.ask) { this.asking = true; this.keys(); await this.ready; if (my !== this.turn) return; this.asking = false; this.quiz.textContent = ''; }
         await nap((s.rest || 320) / V.rate / L.speed); if (my !== this.turn) return; this.i++; b.show(this.i); b.spot = null; this.keep(); this.keys();
@@ -185,7 +190,7 @@
         const right = async say => { [...box.querySelectorAll('button,input')].forEach(b => { b.disabled = true; }); await reply(say, true); if (live()) done(); };
         const show = L.ui.btn('Show me', () => { if (!live() || busy) return; busy = true; const b = box.querySelectorAll('.opt'); if (q.options && b[at(q.a)]) b[at(q.a)].classList.add('ok'); right(q.options ? q.options[q.a][1] : L.boardReveal(q)); }, 'quiet');
         const order = q.options ? (q.fixed ? q.options.map((_, i) => i) : L.dice(L.work().seed + '|' + this.ex.id + this.i).mix(q.options.map((_, i) => i))) : [], at = i => order.indexOf(i);
-        if (q.options) { order.forEach(i => { const b = el('button', { type: 'button', class: 'opt', onclick: async () => { if (!live() || b.disabled) return; if (i === q.a) { busy = true; b.classList.add('ok'); b.querySelector('.mark').innerHTML = L.icon.tick; right(q.options[i][1]); } else { b.disabled = true; b.classList.add('no'); b.querySelector('.mark').innerHTML = L.icon.no; reply(q.options[i][1], false); } } }, el('span', { class: 'mark' }), el('span', { html: mk(q.options[i][0]) })); box.append(b); }); box.append(show); }
+        if (q.options) { order.forEach(i => { const b = el('button', { type: 'button', class: 'opt', 'aria-label': q.options[i][2] ? I.text(q.options[i][2]) : null, onclick: async () => { if (!live() || b.disabled) return; if (i === q.a) { busy = true; b.classList.add('ok'); b.querySelector('.mark').innerHTML = L.icon.tick; right(q.options[i][1]); } else { b.disabled = true; b.classList.add('no'); b.querySelector('.mark').innerHTML = L.icon.no; reply(q.options[i][1], false); } } }, el('span', { class: 'mark' }), q.options[i][2] ? strip(q.options[i][2]) : el('span', { html: mk(q.options[i][0]) })); box.append(b); }); box.append(show); }
         else {
           const a = el('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'your answer' + (q.unit ? ' in ' + L.plain(q.unit) : '') }), check = () => { if (!live() || busy) return; const v = L.read(a.value); if (v == null) { a.focus(); return; } const r = L.judge(v, q); if (r.ok) { busy = true; line.classList.remove('no'); line.classList.add('ok'); right(q.say || 'Right.'); } else { miss++; line.classList.add('no'); reply(r.say || q.hint || 'Not yet. Try again.', false); a.select(); } }, line = el('div', { class: 'num' }, a, L.ui.sign(a), q.unit ? el('span', { class: 'unit', html: mk(q.unit) }) : null);
           a.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } }); box.append(el('div', { class: 'answer' }, line, L.ui.btn('Check', check), show));
@@ -200,7 +205,7 @@
       if (go || after) b.clock += step; if (go) b.write(calm && !L.fast ? 9 : step * this.pace * (V.on ? 1 : 1));
       const H = b.hand, s = this.m.steps[this.i] || {}, pointing = go && b.spot && b.dry; if (pointing) { const r = b.spot, q = b.clock * 3; H.on = .5; const x = r[0] + (r[2] - r[0]) * (.55 + .16 * Math.cos(q)), y = r[3] + b.fs * .25 + 3 * Math.sin(q); H.x += (x - H.x) * Math.min(1, step * 9); H.y += (y - H.y) * Math.min(1, step * 9); }
       b.lit = lim((b.lit || 0) + (b.spot ? 1 : -1) * step * 5, 0, 1); if (go || !(this.i > 0)) H.out = lim(H.out + (H.on > 0 && !calm ? -1 : 1) * step * 3.4, 0, 1); b.cam += ((b.to || 0) - b.cam) * Math.min(1, step * 6); if (Math.abs((b.to || 0) - b.cam) < .4) b.cam = b.to || 0;
-      if (this.seen) b.paint(); const pen = this.pot.dataset.c || '', use = H.out < .8 ? b.ink0 || '' : ''; if (pen !== use) { this.pot.dataset.c = use; [...this.pot.querySelectorAll('i')].forEach(q => q.classList.toggle('up', q.dataset.c === use)); }
+      if (this.seen) b.paint(); const pen = this.pot.dataset.c || '', use = H.out < .8 ? b.ink0 || '' : ''; if (pen !== use) { this.pot.dataset.c = use; [...this.pot.querySelectorAll('i')].forEach(q => q.classList.toggle('taken', q.dataset.c === use)); }
       const moving = this.act(dt, t, calm); if (go || after || moving || H.out > 0 && H.out < 1 || b.cam !== (b.to || 0) || (b.lit > 0 && !b.spot)) this.raf = requestAnimationFrame(q => this.frame(q));
       else if (this.seen && !calm && !document.hidden && (this.face.photo < .99 || this.over)) { clearTimeout(this.idle); this.idle = setTimeout(() => this.wake(), 90); }
     }
@@ -212,7 +217,7 @@
       ease('brow', this.asking || m.ask ? .8 : m.ok ? .5 : talk ? .25 + .3 * s(t * .0013) : 0, 6); ease('smile', m.ok || m.end ? 1 : this.asking ? .8 : .6, 5); ease('tilt', calm ? 0 : this.asking ? -.7 : (writing ? (side ? -.5 : .1) : .25 * s(t * .0009)), 4); ease('nod', m.ok && t - m.from < 1300 ? Math.abs(s((t - m.from) * .008)) * 1.6 : talk && !calm ? .5 * s(t * .0052) : 0, 12);
       const since = t - (m.from || 0), hand = m.face && (since < 2600 || this.asking && m.ask) && (talk || m.end || this.asking) ? m.face : ''; if (hand) f.hand = hand; ease('up', hand ? 1 : 0, 8);
       /* the real photo stands still: before the lecture, and again when it is over */
-      const still = f.who === 'me' && !this.playing && !this.asking && (this.over ? t - this.over > 4200 : !this.i); f.photo += ((still ? 1 : 0) - f.photo) * Math.min(1, dt * 4.5);
+      const still = f.who === 'me' && !this.drawn && !this.playing && !this.asking && (this.over ? t - this.over > 4200 : !this.i); f.photo += ((still ? 1 : 0) - f.photo) * Math.min(1, dt * 4.5);
       this.next -= dt; if (this.next < 0) this.next = 2 + Math.random() * 3.4; f.blink = this.next < .13 && !calm ? s(this.next / .13 * Math.PI) : 0;
       if (this.pw && this.seen) { const q = this.pcv.getContext('2d'); q.setTransform(this.pk, 0, 0, this.pk, 0, 0); if (f.photo < .99) P.draw(q, this.pw, this.ph, f); P.photo(q, this.pw, this.ph, { a: f.photo }); }
       return talk || f.up > .02 && !hand || f.blink > 0 || (still ? f.photo < .99 : f.photo > .01);
@@ -254,6 +259,9 @@
     const paint = () => pics.forEach(([cv, m]) => { const r = cv.parentNode.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (w && (cv.w !== w || cv.h !== h)) { cv.w = w; cv.h = h; Board.thumb(cv, m, w, h); } }); paint(); const o = new ResizeObserver(paint); o.observe(cards); L.labs = (L.labs || []).concat({ close: () => o.disconnect() }); window.scrollTo(0, 0);
   };
   L.openBoard = (app, unit, id) => { const list = L.boards[unit.id], ex = list.find(e => e.id === id); if (ex) openOne(app, unit, ex, list); else openList(app, unit, list); };
+
+  /* what catch.js builds on */
+  L.boardKit = { Lecture, Board, chip, IC, mins, real, taped, arr, lim, nap, icon };
 
   /* ---------- the way to the board, from a stop and from the front page ---------- */
   L.boardLink = (unit, stop) => { const l = (L.boards[unit.id] || []).filter(e => e.stop === stop.id); if (!l.length) return null; return el('p', { class: 'to-board' }, el('span', { html: L.icon.play }), 'See one solved first: ', l.map((e, i) => [i ? ', ' : '', el('a', { href: '#board/' + e.id, text: e.title }), ' (' + LEVEL[e.level].toLowerCase() + ')']), ', on the whiteboard, with voice.'); };

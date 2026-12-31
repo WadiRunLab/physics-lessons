@@ -127,8 +127,8 @@
 
   /* ---------- the same line as page text ---------- with the signs that L.mk understands */
   const PLAINWORDS = /^(KE|PE|COP|Eff|sin|cos|tan|log|rms|LED|AC|DC)$/;
-  I.html = src => {
-    let unit = false; const isNum = c => /[0-9.,]/.test(c), run = [];
+  I.html = (src, flat) => {
+    let unit = false; const term = a => /[+\u2212\u00d7=]/.test(a) ? '(' + a + ')' : a, isNum = c => /[0-9.,]/.test(c), run = [];
     const go = (n, sub) => {
       let s = '';
       for (let i = 0; i < n.length; i++) {
@@ -138,8 +138,8 @@
           if (q.words || unit || sub || PLAINWORDS.test(w)) s += w; else { const m = /^(\u0394?)(.+)$/.exec(w); s += m && m[1] ? '\u0394*' + m[2] + '*' : '*' + w + '*'; }
         } else if (q.t === 'ch') { s += q.c === '<' ? '&lt;' : q.c === '>' ? '&gt;' : q.c; if (isNum(q.c)) { const p = n[i - 1], z = n[i + 1], lone = /[2-9]/.test(q.c) && !(p && p.t === 'ch' && isNum(p.c)) && !(z && z.t === 'ch' && isNum(z.c)); unit = !lone; } else if (!/[/\u00b7\u00b0%$]/.test(q.c)) unit = false; }
         else if (q.t === 'sp') s += ' ';
-        else if (q.t === 'sup') { const u = unit; s += '^{' + go(q.a, true) + '}'; unit = u; } else if (q.t === 'sub') { const u = unit; s += '_{' + go(q.a, true) + '}'; unit = u; }
-        else if (q.t === 'frac') { const a = (unit = false, go(q.a)), b = (unit = false, go(q.b)); s += q.small ? '\u00bd' : L.frac(a, b); unit = false; }
+        else if (q.t === 'sup') { const u = unit, e = go(q.a, true); s += !flat ? '^{' + e + '}' : e === '2' ? '\u00b2' : e === '3' ? '\u00b3' : '^' + e; unit = u; } else if (q.t === 'sub') { const u = unit, e = go(q.a, true); s += !flat ? '_{' + e + '}' : /^\d/.test(e) ? e : ' ' + e; unit = u; }
+        else if (q.t === 'frac') { const a = (unit = false, go(q.a)), b = (unit = false, go(q.b)); s += q.small ? '\u00bd' : flat ? term(a) + ' / ' + term(b) : L.frac(a, b); unit = false; }
         else if (q.t === 'root') { unit = false; s += '\u221a(' + go(q.a) + ')'; unit = false; } else if (q.t === 'par') { const u = unit, p = n[i - 1]; unit = u && !!p && p.t === 'ch' && p.c === '/'; s += '(' + go(q.a) + ')'; unit = unit || u; }
         else s += go(q.a, sub);
       }
@@ -147,6 +147,8 @@
     };
     return go(parse(src)).replace(/\*\*/g, '\u200a').replace(/<span> +/g, '<span>').replace(/ +<\/span>/g, '</span>').replace(/\s+/g, ' ').trim();
   };
+  /* the same line in words and signs only, for somebody who listens to the page: a = F net / m */
+  I.text = src => L.plain(I.html(src, true)).replace(/\u200a/g, ' ').replace(/&gt;/g, '>').replace(/&lt;/g, '<');
 
   /* ---------- the drawing pen ----------
      Sketches are drawn in a field of their own size, y goes down. Every call adds marks, in the order in which a hand would draw them. */
