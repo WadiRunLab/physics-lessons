@@ -57,7 +57,9 @@
         { say: '120 divided by 24 is 5. The second coil has 5 volts. That sounds more like a phone.', box: 'V_s = [120 V | 24.0] = 5.00 V', face: 'open' },
         { say: 'The 24 was right. I only used it in the wrong direction. One look at the two coils would have told me.', note: '"fewer turns: the voltage goes down"' }
       ],
-      check: ['Up or down?', 'Decide first whether the answer has to be bigger or smaller. Then choose whether you multiply or divide.'] },
+      check: ['Up or down?', 'Decide first whether the answer has to be bigger or smaller. Then choose whether you multiply or divide.'],
+      tell: { model: 'The professor multiplied the 120 V by 24 instead of dividing. Every turn has the same voltage, so the second coil, with fewer turns, has less, only 5.00 V. I would first check which coil has more turns, because that one has the higher voltage.',
+        keys: ['The second coil has fewer turns, so its voltage is lower, not higher', 'A way to notice it, for example comparing the turns of both coils first'] } },
 
     { id: 'north', level: 2, title: 'The wire that points north',
       ask: 'At a place near the equator, the magnetic field of the Earth is level and points exactly north, with 3.00 \u00d7 10^{\u22125} T. A straight power line runs exactly north, too, and carries a steady current of 800 A to the north. How strong is the force of this field on 100 m of the wire?',
@@ -89,7 +91,9 @@
         { say: 'The sine of zero is zero. So the field does not push on this wire at all.', box: 'F = (2.40 N) sin 0#o = 0 N', face: 'open' },
         { say: 'If the line ran east, 2.4 newtons would be right. The force is always at a right angle to the field. But a wire can run any way it likes.', note: '"along the field: no push"' }
       ],
-      check: ['Which angle is it?', 'Before you use a sine or a cosine, say in words between which two things the angle lies.'] },
+      check: ['Which angle is it?', 'Before you use a sine or a cosine, say in words between which two things the angle lies.'],
+      tell: { model: 'The professor used the 90.0\u00b0 between the force and the field. But theta is between the current and the field, and both point north, so it is zero and there is no magnetic force. Before I use a sine, I would draw both arrows and mark the angle between them.',
+        keys: ['Theta is the angle between current and field, and here it is zero', 'A way to notice it, for example drawing the current and the field as arrows'] } },
 
     { id: 'guitar', level: 2, title: 'The voice of a guitar',
       ask: 'Under the strings of an electric guitar sits a coil with 7,000 turns of thin wire, with small magnets in it. A steel string vibrates, and the flux through every turn of the coil changes by 2.00 \u00d7 10^{\u22128} T\u00b7m^{2} in 1.00 ms. How big is the average voltage of the coil during this time?',
@@ -119,7 +123,9 @@
         { say: 'And now all 7,000 of them. That is 0.14 volts. An amplifier does the rest.', box: '"voltage" = (7,000)(2.00 * 10^{-5} V) = 0.140 V', face: 'open' },
         { say: 'I read the 7,000 out loud, and then I never used it. A number that is left over is a warning.', note: '"a number left over? look again"' }
       ],
-      check: ['Is a number left over?', 'At the end, look at the given values again. If you did not use one of them, ask yourself why.'] },
+      check: ['Is a number left over?', 'At the end, look at the given values again. If you did not use one of them, ask yourself why.'],
+      tell: { model: 'Only one turn was counted, but the coil has 7,000 of them. Each turn makes this voltage, and they are all in a row, so the voltages add up. When I am done, I would mark every given number that I used and see whether one is left.',
+        keys: ['Every one of the 7,000 turns makes this voltage, so the voltages add up', 'A way to notice it, for example looking for a given number that was not used'] } },
 
     { id: 'circle', level: 3, title: 'Twice as fast in the magnet',
       ask: 'Between the poles of a magnet, the field is the same everywhere. A proton flies at a right angle to this field, on a circle with a radius of 5.00 cm. A second proton flies at a right angle to the same field, twice as fast. What is the radius of its circle?',
@@ -152,6 +158,8 @@
         { say: 'Twice the speed, twice the radius. That is 10 centimeters.', box: 'r_2 = 2 (5.00 cm) = 10.0 cm', face: 'open', draw: 'two' },
         { say: 'I doubled the speed in one place and forgot it in the other. And look, both protons need the same time for one round.', note: '"v is in two places"' }
       ],
-      check: ['What else changes?', 'When you double something, look for it in the whole formula. It may be there more than once.'] }
+      check: ['What else changes?', 'When you double something, look for it in the whole formula. It may be there more than once.'],
+      tell: { model: 'The professor doubled the force but forgot the speed squared on top. For the same circle, a proton twice as fast needs four times the force but gets only twice as much, so its circle is twice as big. I would mark the speed everywhere in the formula.',
+        keys: ['The speed is also on top, squared, so the radius is twice as big', 'A way to notice it, for example looking for the speed in the whole formula'] } }
   ];
 })();

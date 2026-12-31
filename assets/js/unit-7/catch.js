@@ -40,7 +40,9 @@
         { say: '1.05 times 120 is 126. So the volume is 126 liters.', box: 'V_2 = 1.05 * 120 L = 126 L', face: 'open' },
         { say: 'With degrees Celsius, the flamingo would be completely flat at zero degrees, although no air got out. So in every gas law, use kelvins.', note: '"at" 0 #oC", it is still a flamingo"' }
       ],
-      check: ['Kelvins in every gas law', 'A gas law counts from absolute zero. So first add 273 to every temperature in degrees Celsius.'] },
+      check: ['Kelvins in every gas law', 'A gas law counts from absolute zero. So first add 273 to every temperature in degrees Celsius.'],
+      tell: { model: 'The professor used degrees Celsius, but they do not start at absolute zero. A gas law needs kelvins, and then the volume grows by only 5 percent and does not double. I would change every temperature to kelvins before I do anything else.',
+        keys: ['A gas law needs kelvins, because they start at absolute zero', 'A way to notice it, for example changing every temperature to kelvins first'] } },
 
     { id: 'pogo', level: 2, title: 'The pogo stick full of air',
       ask: 'A pogo stick has a cylinder full of air instead of a spring. When you land, you do 80.0 J of work on the air. At the same time, 5.00 J of heat goes out of the air. By how much does the internal energy of the air change?',
@@ -74,7 +76,9 @@
         { say: 'Subtracting minus 80 is the same as adding 80. So the internal energy goes up by 75 joules.', box: '#DU = -5.00 J - (-80.0 J) = +75.0 J', face: 'open' },
         { say: '80 joules went in, and 5 went out. So there has to be more energy in the air than before, and it gets warmer. Count that first, then look at the signs.', note: '"80 J in, 5 J out"' }
       ],
-      check: ['Who does the work?', 'In the first law, as we write it, W is the work that the gas does. When something squeezes the gas, W is negative.'] },
+      check: ['Who does the work?', 'In the first law, as we write it, W is the work that the gas does. When something squeezes the gas, W is negative.'],
+      tell: { model: 'The work got the wrong sign. *W* stands for the work that the air does, but here I squeeze the air, so *W* is negative. Before I choose a sign, I would ask whether the gas expands or gets squeezed.',
+        keys: ['The work is done on the air, not by the air, so *W* is negative', 'A way to notice it, for example asking whether the gas gets squeezed'] } },
 
     { id: 'zoo', level: 2, title: 'Penguins and crocodiles',
       ask: 'In a zoo, one machine cools the penguin house and heats the crocodile house. In every minute, it takes 300 kJ of heat out of the penguin house and uses 100 kJ of electric energy. Nothing gets lost on the way. How much heat does the crocodile house get in every minute?',
@@ -104,7 +108,9 @@
         { say: '300 plus 100 is 400. So the crocodiles get 400 kilojoules in every minute.', box: 'Q_h = 300 kJ + 100 kJ = 400 kJ', face: 'open' },
         { say: 'The machine moves heat from the cold side to the warm side. And what it takes from the outlet ends up there, too. So count everything that goes in.', note: '"400 kJ in, 400 kJ out"' }
       ],
-      check: ['Count what goes in', 'Energy never gets lost. What goes into a machine comes out again somewhere, or it is still inside.'] },
+      check: ['Count what goes in', 'Energy never gets lost. What goes into a machine comes out again somewhere, or it is still inside.'],
+      tell: { model: 'The electric energy does not disappear in the machine. It turns into heat and goes to the crocodiles, too, so the 100 kJ has to be added, not subtracted. I would list what goes in and what comes out, and compare the two sums.',
+        keys: ['The electric energy also turns into heat, so it has to be added', 'A way to notice it, for example comparing what goes in with what comes out'] } },
 
     { id: 'basketball', level: 3, title: 'The air in a basketball',
       ask: 'A basketball has a volume of 7.10 L. A pressure gauge on the ball shows 55.0 kPa. The air in the ball is at 20.0 \u00b0C. The pressure of the air outside is 101 kPa. How many moles of air are in the ball?',
@@ -139,6 +145,8 @@
         { say: 'Now the ball holds 0.455 moles of air. That is almost three times as much as before.', box: 'n = [(156,000 Pa)(0.00710 m^3) | (8.31 J/(mol#.K))(293 K)] = 0.455 mol', face: 'open' },
         { say: 'When the gauge shows zero, the ball is flat, but it is not empty. The air in it pushes as hard as the air outside.', note: '"gauge at 0: still 101 kPa inside"' }
       ],
-      check: ['What does zero mean here?', 'A pressure gauge counts from the pressure of the air outside. For a gas law, add that pressure first.'] }
+      check: ['What does zero mean here?', 'A pressure gauge counts from the pressure of the air outside. For a gas law, add that pressure first.'],
+      tell: { model: 'The professor put the gauge pressure into the gas law. But a gauge shows only how much higher the pressure is than outside, so the 101 kPa has to be added. When I see the word \u201cgauge\u201d in a problem, I would ask what zero on the gauge means.',
+        keys: ['The gauge leaves out the outside pressure, so 101 kPa has to be added', 'A way to notice it, for example asking what zero on the gauge means'] } }
   ];
 })();

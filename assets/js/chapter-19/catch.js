@@ -35,7 +35,9 @@
         { say: '2 times 5 is 10. So the battery moves only 10 microcoulombs.', box: 'Q = (2.00 #mF)(5.00 V) = 10.0 #mC', face: 'open' },
         { say: 'In a row, the two have to share the 5 volts. So each one takes less charge than it would take alone.', note: '2.00 #mF < 3.00 #mF' }
       ],
-      check: ['Less than the smallest one', 'Capacitors in a row (in series) always have less capacitance together than the smallest one alone. If you get more, something is wrong.'] },
+      check: ['Less than the smallest one', 'Capacitors in a row (in series) always have less capacitance together than the smallest one alone. If you get more, something is wrong.'],
+      tell: { model: 'Capacitors in a row do not add up like resistors. They share the voltage of the battery, so together they take less charge than each one would take alone, and 1 over *C* adds up. I would check that the total capacitance is less than the smallest one.',
+        keys: ['For capacitors in a row, 1 over *C* adds up, not *C* itself', 'A way to notice it, for example comparing the total with the smallest capacitance'] } },
 
     { id: 'ball', level: 2, title: 'The ball with wild hair',
       ask: 'In a science museum, a metal ball with hair made of paper stands on a plastic column. When the ball is charged, its hair stands up. The ball has a radius of 15.0 cm and a charge of +2.50 \u00b5C. How big is the voltage at its surface, counted from far away?',
@@ -65,7 +67,9 @@
         { say: 'Now it is 1.5 times 10 to the 5 volts. That is 150,000 volts.', box: 'V = [(8.99 * 10^9 N#.m^2/C^2)(2.50 * 10^{-6} C) | 0.150 m] = 1.50 * 10^5 V', face: 'open' },
         { say: 'And what was my 999,000? It was the electric field at the surface, in volts per meter.', note: 'E = [k Q | r^2] = 9.99 * 10^5 V/m' }
       ],
-      check: ['Volts, or volts per meter?', 'The voltage is in volts, and the electric field is in volts per meter. The unit tells you which of the two you have.'] },
+      check: ['Volts, or volts per meter?', 'The voltage is in volts, and the electric field is in volts per meter. The unit tells you which of the two you have.'],
+      tell: { model: 'The professor used the rule for the electric field, not for the voltage. Dividing by *r* squared gives volts per meter, but a voltage is in volts, so we divide only by *r*. I would put the units into the formula and see whether volts come out.',
+        keys: ['The rule with *r* squared is for the electric field, and the voltage has only *r*', 'A way to notice it, for example putting the units into the formula'] } },
 
     { id: 'toycar', level: 2, title: 'The car with a capacitor',
       ask: 'A toy car gets all of its energy from a capacitor. With the capacitor charged to 3.00 V, the car drives 20.0 m and stops. How far does it drive with the same capacitor charged to 6.00 V? Friction is always equally strong, and it takes all of the energy.',
@@ -95,7 +99,9 @@
         { say: 'And the car drives four times as far. That is 80 meters.', box: 'd_2 = 4.00 * 20.0 m = 80.0 m', face: 'open', draw: 'far' },
         { say: 'Why four times? With twice the voltage, there is twice the charge on the plates. And each coulomb brings twice the energy, too.', note: '"twice the charge, twice the volts"' }
       ],
-      check: ['Read the square in the rule', 'Twice as much of something that is squared gives four times the result. Three times as much gives nine times the result.'] },
+      check: ['Read the square in the rule', 'Twice as much of something that is squared gives four times the result. Three times as much gives nine times the result.'],
+      tell: { model: 'Twice the voltage means four times the energy, not only twice as much. The capacitor then holds twice as much charge, and each coulomb brings twice as much energy, too. Before I compare two cases, I would mark the squares in the rule.',
+        keys: ['The energy goes with the square of the voltage, so it is four times as big', 'A way to notice it, for example marking the squares in the rule'] } },
 
     { id: 'ion', level: 3, title: 'The engine of a space probe',
       ask: 'The engine of a space probe shoots out atoms of xenon. Each atom has lost one electron, so its charge is +*e*. It starts from rest and goes through a voltage of 1,000 V. Its mass is 2.18 \u00d7 10^{\u221225} kg. How fast does it get?',
@@ -127,6 +133,8 @@
         { say: 'Now the speed is 3.83 times 10 to the 4 meters per second.', box: 'v = sqrt{[2 * 1.60 * 10^{-16} J | 2.18 * 10^{-25} kg]} = 3.83 * 10^4 m/s', face: 'open' },
         { say: 'That is 38 kilometers in every second. From New York to Los Angeles, such an atom would need less than two minutes. That is fast enough for me.', note: '3.83 * 10^4 m/s = 38.3 km/s' }
       ],
-      check: ['Joules before speed', 'Electron volts are handy for tiny particles. But when you look for a speed in meters per second, the energy has to be in joules.'] }
+      check: ['Joules before speed', 'Electron volts are handy for tiny particles. But when you look for a speed in meters per second, the energy has to be in joules.'],
+      tell: { model: 'The professor put in 1,000 electron volts as if they were joules. But with a mass in kilograms, the energy has to be in joules, and an electron volt is far smaller than a joule. If something comes out faster than light, I would check every unit again.',
+        keys: ['The energy in the formula has to be in joules, not in electron volts', 'A way to notice it, for example comparing the speed with the speed of light'] } }
   ];
 })();

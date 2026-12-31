@@ -57,7 +57,9 @@
         { say: '12 plus 5 is 17. Times 0.27, that is 4.59 kilogram meters per second.', box: '#Dp = (0.270 kg)(17.0 m/s) = 4.59 ' + P, face: 'open', draw: 'sum' },
         { say: 'First the ball has to stop, and then it has to speed up the other way. One hit does both. So when something flies straight back, the two speeds add up.', note: '"stop it, then send it back"' }
       ],
-      check: ['Where is plus?', 'Choose one direction as plus before you put in numbers. Everything that moves the other way gets a minus.'] },
+      check: ['Where is plus?', 'Choose one direction as plus before you put in numbers. Everything that moves the other way gets a minus.'],
+      tell: { model: 'The ball turns around, but the professor gave both velocities the same sign. Before the hit, it flew the other way, so that counts as minus 5.00 m/s, and the two speeds add up. I would draw an arrow for plus and give every velocity a sign.',
+        keys: ['The ball turns around, so one velocity is negative and the two speeds add up', 'A way to notice it, for example choosing first which direction is plus'] } },
 
     { id: 'chair', level: 2, title: 'The cat on the office chair',
       ask: 'A cat with a mass of 5.00 kg runs off a table at 4.00 m/s and lands on an office chair that stands still. The chair has a mass of 15.0 kg, and its wheels turn without friction. The cat holds on. How fast do the two roll on together?',
@@ -86,7 +88,9 @@
         { say: 'Together, the two have a mass of 20 kilograms. So they roll on at 1 meter per second.', box: 'V = [20.0 ' + P + ' | 5.00 kg + 15.0 kg] = 1.00 m/s', face: 'open' },
         { say: 'With my 2 meters per second, they would have twice as much momentum as the cat brought. And nobody pushed them.', note: '(20.0 kg)(2.00 m/s) = 40.0 ' + P }
       ],
-      check: ['Bounce or stick?', 'When two things collide and stick together, a part of the kinetic energy turns into heat. The total momentum stays the same.'] },
+      check: ['Bounce or stick?', 'When two things collide and stick together, a part of the kinetic energy turns into heat. The total momentum stays the same.'],
+      tell: { model: 'The professor said that no kinetic energy gets lost. But when the cat lands and holds on, a part of that energy turns into heat. The total momentum does stay the same. In every collision, I would ask first whether the two bounce off or stick together.',
+        keys: ['When two things stick together, the momentum stays the same, but the kinetic energy does not', 'A way to notice it, for example asking whether they bounce off or stick together'] } },
 
     { id: 'elephant', level: 2, title: 'An elephant on roller skates',
       ask: 'An elephant stands still on roller skates. Then it sprays 9.00 kg of water straight forward out of its trunk. Seen from the ground, the water flies at 10.0 m/s. Without this water, the elephant has a mass of 3,000 kg. The skates roll without friction. How fast does the elephant roll back?',
@@ -116,7 +120,9 @@
         { say: '90 divided by 3,000 is 0.03. So the elephant rolls back at 3 centimeters per second.', box: 'V = [90.0 ' + P + ' | 3,000 kg] = 0.0300 m/s', face: 'open' },
         { say: 'The push is equally hard for both, and so both get the same amount of momentum. But with so much mass, that is very little speed.', note: '"same momentum, not the same speed"' }
       ],
-      check: ['Same push, same speed?', 'When two things push each other away, both get the same amount of momentum. The one with more mass gets less speed.'] },
+      check: ['Same push, same speed?', 'When two things push each other away, both get the same amount of momentum. The one with more mass gets less speed.'],
+      tell: { model: 'An equal push does not mean an equal speed. Both get the same amount of momentum, but the elephant has much more mass than the water, so it gets much less speed. In my own work, I would compare the two masses before I compare the speeds.',
+        keys: ['Both get the same amount of momentum, so the heavy elephant gets much less speed', 'A way to notice it, for example comparing the two masses first'] } },
 
     { id: 'dogs', level: 3, title: 'Two dogs and one stick',
       ask: 'Two dogs slide over smooth ice. One has a mass of 30.0 kg and slides east at 2.00 m/s. The other one has a mass of 20.0 kg and slides north at 4.00 m/s. At the same moment, they grab the same light stick, and both hold on. How fast do they slide on together? There is no friction.',
@@ -148,6 +154,8 @@
         { say: 'I divide by 50 kilograms. So they slide on at 2 meters per second.', box: 'V = [100 ' + P + ' | 50.0 kg] = 2.00 m/s', face: 'open' },
         { say: 'Their direction is between east and north. And when two arrows point in different directions, their sum is shorter than both lengths added up.', note: '"at a right angle: a triangle"' }
       ],
-      check: ['Momentum has a direction', 'Plus and minus work only along one line. At a right angle, two arrows are the short sides of a triangle, and their sum is the long one.'] }
+      check: ['Momentum has a direction', 'Plus and minus work only along one line. At a right angle, two arrows are the short sides of a triangle, and their sum is the long one.'],
+      tell: { model: 'One momentum points east and the other one north, so they do not add up to 140 kg\u00b7m/s. At a right angle, the total is the long side of a triangle, 100 kg\u00b7m/s. I would write the direction next to every momentum before I add them.',
+        keys: ['Momentum has a direction, so east and north add up as a right triangle', 'A way to notice it, for example writing the direction next to every momentum'] } }
   ];
 })();

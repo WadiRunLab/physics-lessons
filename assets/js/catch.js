@@ -7,7 +7,8 @@
      hint, caught           said when the student asks for help, and when the line is found
      fix: [[line, reply], ...]   what could be there instead. The first one is right
      right: [...]           the way from there to the right answer
-     check: [name, words] } how to find such a mistake in one's own work */
+     check: [name, words]   how to find such a mistake in one's own work
+     tell: { model, keys } } a good answer to the question after the round, and the two ideas in it */
 (function () {
   'use strict';
   const L = window.L, I = L.ink; if (!I) return; L.catches = L.catches || {};
@@ -35,6 +36,8 @@
   const el = L.el, P = L.prof, V = L.voice, mk = L.mk, { arr, nap, chip, mins } = K, btn = (...a) => L.ui.btn(...a), TRIES = 2, NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
   const work = id => { const W = L.work(), b = W.catch = W.catch || {}; return b[id] = b[id] || {}; }, peek = id => ((L.work().catch || {})[id]) || {};
   const score = list => { const p = list.map(c => peek(c.id)).filter(w => w.got != null), you = p.filter(w => w.got).length; return { n: p.length, you, prof: p.length - you }; };
+  /* extra credit: after a round, the student explains the mistake in their own words, compares with a good answer and ticks what they have. The instructor reads it in the report */
+  const EACH = .5, WORDS = 12, WHY = 'What was wrong, and how would you notice it in your own work?', pts = x => String(Math.round(x * 10) / 10), said = c => (peek(c.id).tell || {}), wrote = c => !!said(c).open, credit = list => { const n = list.filter(wrote).length; return { n, got: EACH * n, of: EACH * list.length }; }, open = c => { const w = peek(c.id); return !!w.end && (!c.tell || w.end === 1 || wrote(c) || !!w.skip); };
   let told = false;
 
   /* ---------- one round on the board ---------- */
@@ -52,7 +55,7 @@
     }
     load(m) { this.phase = 'bad'; this.deaf = 0; this.said = null; this.tries = TRIES; this.tested = {}; this.hunting = this.heard = this.wait = this.hinted = false; this.lit = null; this.miss = 0; this.board.twin = L.catchMake(this.ex.c, 'won'); super.load(m); }
     say0() { super.say0(SAY.start); }
-    keep() { if (this.phase === 'good' && this.i >= this.n) { work(this.ex.id).end = 1; L.save(); } }
+    keep() { if (this.phase === 'good' && this.i >= this.n) { const w = work(this.ex.id); w.end = w.end || (this.ex.c.tell ? 2 : 1); L.save(); } }
     keys() {
       super.keys(); if (!this.hunt) return; const bad = this.phase === 'bad'; this.hunt.hidden = !bad || !(this.i || this.playing || this.wait || this.hunting); this.bShow.hidden = !this.hunting; this.bHint.hidden = !this.hunting; this.bList.hidden = this.playing;
       [...this.lives.children].forEach((d, i) => d.classList.toggle('cp-gone', i >= this.tries)); this.left.textContent = this.tries + (this.tries === 1 ? ' try left' : ' tries left'); this.stage.classList.toggle('cp-hunted', bad);
@@ -120,33 +123,62 @@
   const state = w => w.got ? 'Your point, ' + (w.miss ? 'second try' : w.fast ? 'before I was done' : 'first try') : 'My point';
   const checkText = c => [el('b', { text: c.check[0] + (/\?$/.test(c.check[0]) ? ' ' : '. ') }), c.check[1]];
 
+  /* the sheet of paper on which the student explains the mistake */
+  const sheet = (host, c, changed, next) => {
+    const id = 'tell-' + c.id, t = el('textarea', { rows: 4, id, oninput: () => { const w = work(c.id); (w.tell = w.tell || {}).a = t.value; L.save(); } }), fb = L.ui.feedback(), after = el('div', {}), much = el('span', { class: 'cp-half' });
+    const go = btn('Compare with a good answer', async () => {
+      if ((said(c).a || '').trim().split(/\s+/).filter(Boolean).length < WORDS) { L.ui.tell(fb, 'no', 'Write a little more first. Two or three full sentences are enough.'); t.focus(); return; }
+      if (!(await L.ask('Is your answer finished?', 'After you have seen the good answer, you cannot change yours anymore.', 'Show me the good answer', 'Keep writing'))) return; work(c.id).tell.open = 1; L.save(); paint(); changed();
+    });
+    const paint = () => {
+      const m = said(c); t.value = m.a || ''; t.readOnly = !!m.open; go.hidden = !!m.open; much.textContent = m.open ? 'Half a point of extra credit' : 'Extra credit: half a point'; much.classList.toggle('cp-earned', !!m.open); after.textContent = ''; if (!m.open) return; L.ui.tell(fb, '', ''); m.t = m.t || {};
+      after.append(el('div', { class: 'model' }, el('p', { class: 'was', text: 'One good answer:' }), el('p', { html: mk(c.tell.model) }), el('p', { class: 'look', text: 'Tick what your own answer says. Be honest, that is how you learn from it.' }), c.tell.keys.map((k, i) => { const x = el('input', { type: 'checkbox', onchange: () => { m.t[i] = x.checked ? 1 : 0; L.save(); } }); x.checked = !!m.t[i]; return el('label', { class: 'point' }, x, el('span', { html: mk(k) })); }), el('p', { class: 'left', text: 'Your instructor reads your answer in your report and can change the points.' })), el('div', { class: 'answer' }, next()));
+    };
+    host.append(el('div', { class: 'cp-own-head' }, el('h2', { text: 'Now you explain it' }), much), el('label', { class: 'ask', for: id, text: WHY }), t, el('div', { class: 'answer' }, go), fb, after); paint();
+  };
+
   /* ---------- the page of one round ---------- */
   const openOne = (app, unit, c, list) => {
-    const i = list.indexOf(c), nx = list[i + 1], room = el('div', { class: 'wide' }), tv = points(list, 'cp-tv'), end = el('div', { class: 'cp-end', hidden: true }); document.title = c.title + ' | Catch the professor'; let lec = null;
+    const i = list.indexOf(c), nx = list[i + 1], room = el('div', { class: 'wide' }), tv = points(list, 'cp-tv'), end = el('div', { class: 'cp-end', hidden: true }), own = el('section', { class: 'cp-own', hidden: true, 'aria-label': 'In your own words' }), spot = el('div', {}), keys = el('div', { class: 'answer' }); document.title = c.title + ' | Catch the professor'; let lec = null;
     app.append(L.frame.bar('Catch the professor', ''), el('main', { class: 'board-page' }, el('section', { class: 'room lab' }, room)));
     room.append(el('p', { class: 'crumb' }, el('a', { href: '#catch', html: L.icon.back + '<span>All rounds</span>' })), el('div', { class: 'board-head' }, el('h1', { text: c.title }), chip(c.level)), el('p', { class: 'task', html: mk(c.ask) }));
     const start = () => { const g = room.querySelector('.board-grid').getBoundingClientRect(); if (g.top < 54 || g.top > 90) window.scrollTo({ top: Math.max(0, scrollY + g.top - 62), behavior: L.calm() || L.speed !== 1 ? 'auto' : 'smooth' }); };
+    /* the check comes after the student has written something, or when they ask for it */
+    const more = cls => nx ? el('a', { class: 'btn' + cls, href: '#catch/' + nx.id, text: 'Round ' + (i + 2) + ': ' + nx.title }) : null, report = cls => el('a', { class: 'btn' + cls, href: '#catch-report', text: 'My report' });
+    const check = () => { keys.textContent = ''; const todo = c.tell && !wrote(c), left = list.length - score(list).n, add = (...a) => a.filter(Boolean).forEach(x => keys.append(x)); add(todo ? btn('Explain it for extra credit', () => { own.scrollIntoView({ block: 'center', behavior: L.calm() || L.speed !== 1 ? 'auto' : 'smooth' }); own.querySelector('textarea').focus({ preventScroll: true }); }, 'solid') : null, more(todo ? '' : ' solid') || (todo ? null : el('a', { class: 'btn solid', href: '#catch', text: left ? 'All rounds' : 'See the score' })), btn('Play this round again', () => { end.hidden = true; lec.load(Object.assign(L.catchMake(c, 'bad'), { title: c.title })); lec.keys(); start(); }, 'quiet'), nx || todo ? el('a', { class: 'btn quiet', href: '#catch', text: 'All rounds' }) : null, wrote(c) ? report(' quiet') : null);
+      spot.textContent = ''; spot.append(open(c) ? el('p', { class: 'cp-check' }, el('span', { class: 'cp-no', text: String(i + 1) }), el('span', {}, 'A check for your own work. ', checkText(c))) : el('p', { class: 'cp-check' }, el('span', { class: 'cp-no cp-ask', text: '?' }), el('span', {}, 'Explain the mistake below. Then you get a check for your own work, and half a point of extra credit. ', el('button', { type: 'button', class: 'link', onclick: () => { work(c.id).skip = 1; L.save(); check(); } }, 'Show me only the check')))); };
+    const explain = () => { if (!c.tell || !peek(c.id).end || !own.hidden) return; own.hidden = false; sheet(own, c, check, () => more(' solid') || report(' solid')); };
     const done = q => {
-      if (q.phase !== 'good') return; const s = score(list), left = list.length - s.n, m = q.m, words = q.won ? 'You found the mistake ' + (q.early ? 'before I was done, ' : '') + 'at the ' + (q.miss ? 'second' : 'first') + ' try.' : 'This time I got away with it.';
-      end.textContent = ''; end.append(el('div', { class: 'cp-card' }, face(104, q.won ? { sly: 0, brow: .9, open: .36 } : {}), el('div', {}, el('h2', { text: q.won ? 'Your point' : 'My point' }), el('p', { text: words + (q.first ? '' : ' The score stays as it was, because only the first time counts.') }), el('p', { class: 'cp-check' }, el('span', { class: 'cp-no', text: String(i + 1) }), el('span', {}, 'A check for your own work. ', checkText(c))),
-        el('div', { class: 'answer' }, nx ? el('a', { class: 'btn solid', href: '#catch/' + nx.id, text: 'Round ' + (i + 2) + ': ' + nx.title }) : el('a', { class: 'btn solid', href: '#catch', text: left ? 'All rounds' : 'See the score' }), btn('Play this round again', () => { end.hidden = true; lec.load(Object.assign(L.catchMake(c, 'bad'), { title: c.title })); lec.keys(); start(); }, 'quiet'), nx ? el('a', { class: 'btn quiet', href: '#catch', text: 'All rounds' }) : null)), points(list)),
-        el('details', { class: 'more' }, el('summary', { text: 'The right solution as text' }), el('div', { class: 'eq' }, m.steps.filter(z => !z.bad).flatMap(z => [...arr(z.given), ...arr(z.w), ...arr(z.box)]).map(x => el('div', { html: mk(I.html(x)) }))))); end.hidden = false;
+      if (q.phase !== 'good') return; const m = q.m, words = q.won ? 'You found the mistake ' + (q.early ? 'before I was done, ' : '') + 'at the ' + (q.miss ? 'second' : 'first') + ' try.' : 'This time I got away with it.';
+      end.textContent = ''; end.append(el('div', { class: 'cp-card' }, face(104, q.won ? { sly: 0, brow: .9, open: .36 } : {}), el('div', {}, el('h2', { text: q.won ? 'Your point' : 'My point' }), el('p', { text: words + (q.first ? '' : ' The score stays as it was, because only the first time counts.') }), spot,
+        keys), points(list)),
+        el('details', { class: 'more' }, el('summary', { text: 'The right solution as text' }), el('div', { class: 'eq' }, m.steps.filter(z => !z.bad).flatMap(z => [...arr(z.given), ...arr(z.w), ...arr(z.box)]).map(x => el('div', { html: mk(I.html(x)) }))))); check(); end.hidden = false; explain();
     };
-    lec = new Round(room, c, { tv, start, end: done, score: first => tv.again(first) }); room.append(end); window.scrollTo(0, 0); L.lecture = lec;
+    lec = new Round(room, c, { tv, start, end: done, score: first => tv.again(first) }); room.append(end, own); explain(); window.scrollTo(0, 0); L.lecture = lec;
   };
 
   /* ---------- all rounds of a unit ---------- */
   const openList = (app, unit, list) => {
     document.title = 'Catch the professor | ' + L.frame.tag(); const s = score(list), all = s.n === list.length, cards = el('ol', { class: 'cards cp-rounds' }), pics = [], N = n => NUM[n] || String(n);
     const talk = !s.n ? 'In every round I make one mistake, on purpose. Try to catch me.' : !all ? s.you > s.prof ? 'You are ahead. I have to be more careful.' : s.you === s.prof ? 'So far it is a tie. Go on.' : 'I am ahead. Watch me more closely.' : !s.prof && list.every(c => !peek(c.id).miss) ? 'Nothing gets past you. ' + N(s.you)[0].toUpperCase() + N(s.you).slice(1) + ' to zero.' : s.you > s.prof ? N(s.you)[0].toUpperCase() + N(s.you).slice(1) + ' to ' + N(s.prof) + ' for you. Well done.' : s.you === s.prof ? 'A tie. That was close.' : 'I win this time. Look at the checks below, then try again.';
-    list.forEach((c, i) => { const w = peek(c.id), cv = el('canvas', { 'aria-hidden': 'true' }), m = L.catchMake(c, 'bad'); pics.push([cv, { sketch: c.sketch, steps: c.steps }]); cards.append(el('li', {}, el('a', { href: '#catch/' + c.id }, el('span', { class: 'mini' }, cv), el('span', { class: 'card-text' }, el('span', { class: 'cp-round' }, 'Round ' + (i + 1), chip(c.level)), el('b', { text: c.title }), el('span', { class: 'short', html: mk(c.ask) }), el('span', { class: 'state2' + (w.got ? ' done' : w.got === 0 ? ' cp-lost' : '') }, w.got ? el('span', { html: L.icon.tick }) : null, w.got == null ? 'About ' + mins(m) + ' min' : state(w)))))); });
+    list.forEach((c, i) => { const w = peek(c.id), cv = el('canvas', { 'aria-hidden': 'true' }), m = L.catchMake(c, 'bad'); pics.push([cv, { sketch: c.sketch, steps: c.steps }]); cards.append(el('li', {}, el('a', { href: '#catch/' + c.id }, el('span', { class: 'mini' }, cv), el('span', { class: 'card-text' }, el('span', { class: 'cp-round' }, 'Round ' + (i + 1), chip(c.level)), el('b', { text: c.title }), el('span', { class: 'short', html: mk(c.ask) }), el('span', { class: 'state2' + (w.got ? ' done' : w.got === 0 ? ' cp-lost' : '') }, w.got ? el('span', { html: L.icon.tick }) : null, w.got == null ? 'About ' + mins(m) + ' min' : state(w) + (c.tell && w.end ? wrote(c) ? ' \u00b7 explained' : ' \u00b7 not explained yet' : '')))))); });
     app.append(L.frame.bar('Catch the professor', ''), el('main', { class: 'board-list cp-list' }, el('section', { class: 'room lab' }, el('div', { class: 'wide' },
       el('div', { class: 'greet' }, face(148, all && !s.prof ? { sly: 0, brow: .9, open: .36 } : {}), el('div', {}, el('h1', { text: 'Catch the professor' }), el('p', { class: 'bubble', text: talk }))),
-      el('div', { class: 'cp-how' }, el('p', { class: 'intro', text: 'The cartoon of Prof. Hammouri solves ' + N(list.length) + ' problems for you, out loud, and makes one mistake in each, on purpose. Tap the line where it happens, as soon as you see it. You have ' + N(TRIES) + ' tries. Then help to fix it.' }), points(list, 'cp-big')), cards,
-      el('section', { class: 'cp-checks' }, el('h2', { text: 'Checks for your own work' }), el('p', { text: 'These mistakes happen to everybody, in homework and in exams. Each round gives you one check that finds them.' }), el('ol', {}, list.map((c, i) => { const got = peek(c.id).end; return el('li', { class: got ? 'cp-got' : '' }, el('span', { class: 'cp-no', text: String(i + 1) }), el('span', {}, got ? checkText(c) : 'Play round ' + (i + 1) + ' to get this one.')); })))))));
+      el('div', { class: 'cp-how' }, el('p', { class: 'intro', text: 'The cartoon of Prof. Hammouri solves ' + N(list.length) + ' problems for you, out loud, and makes one mistake in each, on purpose. Tap the line where it happens, as soon as you see it. You have ' + N(TRIES) + ' tries. Then help to fix it.' + (list.some(c => c.tell) ? ' For extra credit, explain each mistake in your own words: half a point for every round.' : '') }), el('div', { class: 'cp-side' }, points(list, 'cp-big'), list.some(c => c.tell) ? el('p', { class: 'cp-credit' }, 'Extra credit: ', el('b', { text: pts(credit(list).got) + ' of ' + pts(credit(list).of) + ' points' }), el('a', { href: '#catch-report', text: 'My report' })) : null)), cards,
+      el('section', { class: 'cp-checks' }, el('h2', { text: 'Checks for your own work' }), el('p', { text: 'These mistakes happen to everybody, in homework and in exams. Each round gives you one check that finds them.' }), el('ol', {}, list.map((c, i) => { const got = open(c); return el('li', { class: got ? 'cp-got' : '' }, el('span', { class: 'cp-no', text: String(i + 1) }), el('span', {}, got ? checkText(c) : peek(c.id).end ? 'Explain round ' + (i + 1) + ' in your own words to get this one.' : 'Play round ' + (i + 1) + ' to get this one.')); })))))));
     const paint = () => pics.forEach(([cv, m]) => { const r = cv.parentNode.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (w && (cv.w !== w || cv.h !== h)) { cv.w = w; cv.h = h; K.Board.thumb(cv, m, w, h); } }); paint(); const o = new ResizeObserver(paint); o.observe(cards); L.labs = (L.labs || []).concat({ close: () => o.disconnect() }); window.scrollTo(0, 0);
   };
   L.openCatch = (app, unit, id) => { const list = L.catches[unit.id], c = list.find(e => e.id === id); if (c) openOne(app, unit, c, list); else openList(app, unit, list); };
+
+  /* ---------- the report for the extra credit ---------- */
+  L.openCatchReport = (app, unit, W) => {
+    const list = L.catches[unit.id], s = score(list), x = credit(list), n = list.length, title = 'Catch the professor, ' + L.frame.tag() + ': ' + unit.title; document.title = 'My report: catch the professor | ' + L.frame.tag(); app.append(L.frame.bar('My report: catch the professor', ''));
+    const paper = L.reportPage(app, W, { title, kind: 'set-report', file: L.frame.tag() + ' catch the professor', intro: x.n < n ? 'You have explained ' + x.n + ' of ' + n + ' mistakes. You can look at your report now, and save it when all of them are done.' : 'All mistakes are explained. Fill in your name, save the report as a PDF, and hand the file in on Blackboard.' });
+    paper.append(el('p', { class: 'sum', html: '<b>Extra credit: ' + pts(x.got) + ' of ' + pts(x.of) + ' points.</b> ' + x.n + ' of ' + n + ' mistakes explained. You ' + s.you + ', the professor ' + s.prof + '.' }),
+      el('h3', { text: 'Round by round' }), L.table('What happened in each round', ['Round', 'Level', 'The mistake', 'Explained', 'Extra credit'], list.map((c, i) => { const w = peek(c.id); return [(i + 1) + '. ' + c.title, ['', 'Easy', 'Medium', 'Hard'][c.level], w.got == null ? 'not played yet' : w.got ? w.miss ? 'found at the second try' : w.fast ? 'found before the professor was done' : 'found at the first try' : 'not found', wrote(c) ? 'yes' : 'no', pts(wrote(c) ? EACH : 0) + ' of ' + EACH]; })));
+    const texts = list.map((c, i) => { const m = said(c), bad = c.steps[c.steps.length - 1]; if (!(m.a || '').trim()) return null; return el('div', { class: 'said' }, el('p', { text: (i + 1) + '. ' + c.title + (/\?$/.test(c.title) ? ' ' : ': ') + WHY }), el('p', { text: m.a.trim() }), el('p', { class: 'tag', html: 'The wrong line: ' + mk(I.html(bad.w || bad.box)) + '<br>The right one: ' + mk(I.html(c.fix[0][0])) }), el('p', { class: 'tag', text: m.open ? 'The student\u2019s own check: what was wrong, ' + ((m.t || {})[0] ? 'yes' : 'no') + '; how to notice it, ' + ((m.t || {})[1] ? 'yes' : 'no') + '.' : 'Not finished yet.' })); }).filter(Boolean);
+    if (texts.length) paper.append(el('h3', { text: 'In my own words' }), ...texts); paper.append(el('p', { class: 'tag foot-line', text: 'Made with the WadiRunLab physics lessons.' })); L.reportFit(paper); window.scrollTo(0, 0);
+  };
 
   /* ---------- on the front page and in the report ---------- */
   L.catchTeaser = unit => {
@@ -156,5 +188,5 @@
     requestAnimationFrame(() => { const w = Math.round(cv.parentNode.clientWidth), h = Math.round(cv.parentNode.clientHeight); if (!w) return; const k = Math.min(2.5, window.devicePixelRatio || 1), g = cv.getContext('2d'), p = new I.Pen('two'); cv.width = Math.round(w * k); cv.height = Math.round(h * k); p.t('2 + 2 = 5', 150, 76, { s: 52, a: 'center' }).c('r').t('"?"', 262, 40, { s: 40, a: 'center' }).cv([[56, 122], [150, 114], [244, 124]], false, 1.5); const z = Math.min(w / 300, h / 164); g.setTransform(k * z, 0, 0, k * z, (w - 300 * z) / 2 * k, (h - 164 * z) / 2 * k); p.out.forEach(a => K.Board.prototype.stroke.call({ lw: 3.6 }, g, a)); });
     return box;
   };
-  L.catchLine = unit => { const list = L.catches[unit.id]; if (!list) return ''; const s = score(list); const first = list.filter(c => peek(c.id).got && !peek(c.id).miss).length; return s.n ? 'Catch the professor: ' + s.n + ' of ' + list.length + ' rounds played, the mistake found in ' + s.you + (s.you ? ', at the first try in ' + first : '') + '.' : ''; };
+  L.catchLine = unit => { const list = L.catches[unit.id]; if (!list) return ''; const s = score(list); const first = list.filter(c => peek(c.id).got && !peek(c.id).miss).length; return s.n ? 'Catch the professor: ' + s.n + ' of ' + list.length + ' rounds played, the mistake found in ' + s.you + (s.you ? ', at the first try in ' + first : '') + '.' + (credit(list).n ? ' Extra credit: ' + pts(credit(list).got) + ' of ' + pts(credit(list).of) + ' points for ' + credit(list).n + (credit(list).n === 1 ? ' mistake' : ' mistakes') + ' explained in my own words.' : '') : ''; };
 })();

@@ -45,7 +45,9 @@
         { say: 'Half of a half is a quarter. So 25 percent of the tritium is still there.', box: '"left:" (0.500)(0.500) = 0.250 = 25.0%', face: 'open', draw: 'pie' },
         { say: 'A half-life never takes everything. It always leaves half of what was there. That is why the watch still glows, only more weakly.', note: '"100%, 50%, 25%, 12.5%, ..."' }
       ],
-      check: ['Half of what?', 'Each half-life takes half of what is still there, not half of what was there at the beginning.'] },
+      check: ['Half of what?', 'Each half-life takes half of what is still there, not half of what was there at the beginning.'],
+      tell: { model: 'The professor took away half of the full amount twice. But the second half-life only takes half of what is still there, so a quarter is left. I would write down what is left after each half-life: 50%, 25%, 12.5%, and so on.',
+        keys: ['The second half-life takes only half of the rest, so a quarter is left', 'A way to notice it, for example writing down what is left after each half-life'] } },
 
     { id: 'beryllium', level: 2, title: 'What does beryllium become?',
       ask: 'In the ice of Antarctica, there are a few atoms of beryllium-10. Their nucleus has 4 protons. In beta decay, it sends out an electron (and an antineutrino, which has no charge). How many protons does the new nucleus have, and which element is it? Lithium has 3 protons, and boron has 5.',
@@ -80,7 +82,9 @@
         { say: 'So the new nucleus has 5 protons. Element number 5 is boron. One of the neutrons has turned into a proton.', box: 'Z_{new} = 4 + 1 = 5', face: 'open', draw: 'fresh' },
         { say: 'Add up the charges, and you catch me. 5 minus 1 is 4, as before. But with my 3, it would be only 2.', note: '4 = 5 - 1' }
       ],
-      check: ['Taking away a minus', 'When something negative leaves, the rest becomes more positive. Add up the charges before and after, and compare.'] },
+      check: ['Taking away a minus', 'When something negative leaves, the rest becomes more positive. Add up the charges before and after, and compare.'],
+      tell: { model: 'The electron that leaves is negative, so the nucleus has one more positive charge than before, not one less. That means 5 protons, because a neutron has turned into a proton. I would check that the total charge after the decay is still 4.',
+        keys: ['The electron is negative, so the nucleus gets one more proton, not one less', 'A way to notice it, for example adding up the charges before and after'] } },
 
     { id: 'mammoth', level: 2, title: 'How old is the mammoth?',
       ask: 'In the hair of a mammoth, only one eighth of the carbon-14 is left. The half-life of carbon-14 is 5,730 years. How old is the hair?',
@@ -116,7 +120,9 @@
         { say: '3 times 5,730 is about 17,200 years.', box: 't = 3 (5,730 years) = 17,200 years', face: 'open' },
         { say: 'After 8 half-lives, only 1 part in 256 is left. That is far less than one eighth. So my 8 did not fit.', note: '[1 | 2^8] = [1 | 256]' }
       ],
-      check: ['Count the halves', 'Write down one half, one quarter, one eighth, and count the steps. The number at the bottom is not the number of steps.'] },
+      check: ['Count the halves', 'Write down one half, one quarter, one eighth, and count the steps. The number at the bottom is not the number of steps.'],
+      tell: { model: 'One eighth does not mean 8 half-lives. Every half-life cuts the rest in half, so one eighth is left after only 3 of them. In my homework, I would keep cutting in half until I get to one eighth, and count the steps.',
+        keys: ['Every half-life cuts the rest in half, so one eighth means 3 half-lives', 'A way to notice it, for example counting the steps: one half, one quarter, one eighth'] } },
 
     { id: 'fluorine', level: 3, title: 'The glue in a nucleus',
       ask: 'There is fluorine in many toothpastes. The nucleus of fluorine-19 has 9 protons and 10 neutrons. All its parts together have 0.1587 u more mass than the nucleus. How big is the binding energy for each nucleon? (1 u of mass is worth 931.5 MeV.)',
@@ -149,6 +155,8 @@
         { say: '147.8 divided by 19 is 7.78 million electron volts for each nucleon.', box: '[BE | A] = [147.8 MeV | 19] = 7.78 MeV', face: 'open' },
         { say: 'No nucleus is bound more tightly than those near iron, with 8.8. So my 16.4 could not be true.', note: '"never more than" 8.8 MeV' }
       ],
-      check: ['Count the neutrons, too', 'The number of an element counts only its protons. The number after the name counts the protons and the neutrons.'] }
+      check: ['Count the neutrons, too', 'The number of an element counts only its protons. The number after the name counts the protons and the neutrons.'],
+      tell: { model: 'The professor shared the binding energy among the 9 protons only. But the 10 neutrons are nucleons, too, so all 19 share it. Before I divide, I would look at the number in the name fluorine-19, because it counts all the nucleons.',
+        keys: ['Neutrons are nucleons, too, so the energy has to be divided by 19', 'A way to notice it, for example looking at the number in the name fluorine-19'] } }
   ];
 })();

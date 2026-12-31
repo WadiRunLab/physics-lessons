@@ -35,7 +35,9 @@
         { say: '45 divided by 25 is 1.8. So the acceleration is 1.8 meters per second squared.', box: 'a = [45.0 N | 25.0 kg] = 1.80 m/s^2', face: 'open' },
         { say: 'With my mistake, friction would help you push. So look at the arrows first. The same direction means plus. Opposite directions mean minus.', note: '"same direction: +   opposite: -"' }
       ],
-      check: ['Draw the arrows', 'Forces in the same direction add up. Forces in opposite directions work against each other.'] },
+      check: ['Draw the arrows', 'Forces in the same direction add up. Forces in opposite directions work against each other.'],
+      tell: { model: 'The professor added friction to the push. But friction points the other way, so it has to be subtracted. In my own work, I would draw both arrows first and check whether they help each other.',
+        keys: ['Friction points against the push, so it has to be subtracted', 'A way to notice it, for example drawing the arrows first'] } },
 
     { id: 'robot', level: 2, title: 'The ping-pong robot',
       ask: 'A robot plays ping-pong. For 0.0400 s, the net force on the ball is 0.540 N. The ball has a mass of 2.70 g and starts from rest. How fast does it fly off?',
@@ -67,7 +69,9 @@
         { say: 'And now the speed. 200 times 0.04 is 8 meters per second.', box: 'v = (200 m/s^2)(0.0400 s) = 8.00 m/s', face: 'open' },
         { say: 'That is about 18 miles per hour. Now it plays ping-pong. When an answer looks strange, check the units first.', note: '"strange answer? check the units"' }
       ],
-      check: ['Is the answer possible?', 'A ball that needs almost six minutes to cross the table? When a result looks strange, check the units first.'] },
+      check: ['Is the answer possible?', 'A ball that needs almost six minutes to cross the table? When a result looks strange, check the units first.'],
+      tell: { model: 'A newton has kilograms in it, so the mass has to be in kilograms, too. The professor left it in grams, and the acceleration came out a thousand times too small. I would ask whether a ball can be that slow, and then check the units.',
+        keys: ['The mass has to be in kilograms, not in grams, when the force is in newtons', 'A way to notice it, for example asking whether a ball can be that slow'] } },
 
     { id: 'teddy', level: 2, title: 'The flying teddy bear',
       ask: 'A balloon lifts a teddy bear with a mass of 0.500 kg. The string pulls the bear up with 7.50 N. What is the acceleration of the bear?',
@@ -97,7 +101,9 @@
         { say: 'The acceleration is the net force, divided by the mass. That is 5.2 meters per second squared.', box: 'a = [F_{net} | m] = [2.60 N | 0.500 kg] = 5.20 m/s^2', face: 'open' },
         { say: 'Newtons minus kilograms is like dollars minus apples. It cannot work. From a force, I can only subtract another force.', note: '"force - force, never force - mass"' }
       ],
-      check: ['Compare the units', 'You can only add or subtract two numbers when they have the same unit.'] },
+      check: ['Compare the units', 'You can only add or subtract two numbers when they have the same unit.'],
+      tell: { model: 'A mass is not a force, but the professor subtracted it from one. The bear is pulled down by its weight, and that is mass times *g*, 4.90 N. I would write the unit after every number, because only newtons can be subtracted from newtons.',
+        keys: ['The weight has to be subtracted, and that is mass times *g*, not the mass', 'A way to notice it, for example comparing the units before you subtract'] } },
 
     { id: 'otter', level: 3, title: 'The otter slide',
       ask: 'An otter with a mass of 10.0 kg slides down a grassy hill on its belly. The hill is tilted by 35.0\u00b0. The coefficient of kinetic friction is 0.300. What is the acceleration of the otter?',
@@ -133,6 +139,8 @@
         { say: 'And the acceleration is 3.21 meters per second squared.', box: 'a = [32.1 N | 10.0 kg] = 3.21 m/s^2', face: 'open' },
         { say: 'On flat ground, I would have been right. But try the extremes. If the hill were a wall, the otter would not press on it at all.', note: '"flat: N = the weight,  wall: N = 0"' }
       ],
-      check: ['Try the extremes', 'What if the hill were flat? What if it were a wall? A line that is right has to work for both.'] }
+      check: ['Try the extremes', 'What if the hill were flat? What if it were a wall? A line that is right has to work for both.'],
+      tell: { model: 'On a slope, the normal force is not as big as the weight. A part of the weight points along the hill, and only the part with the cosine presses on it. I would test my formula with a wall, where the otter would not press at all.',
+        keys: ['The normal force balances only the part of the weight that points into the hill', 'A way to notice it, for example trying flat ground and a wall'] } }
   ];
 })();

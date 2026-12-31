@@ -55,7 +55,9 @@
         { say: 'The square root of 225 is 15. So the robot is 15 meters from its start.', box: 'd = sqrt{225 m^2} = 15.0 m', face: 'open' },
         { say: 'The straight line is always the shortest. I can add two arrows like numbers only when they point in the same direction.', note: '"straight: 15.0 m,  around: 21.0 m"' }
       ],
-      check: ['Arrows are not numbers', 'Draw them first. The straight line is never longer than the way around. It is equally long only when all the arrows point in the same direction.'] },
+      check: ['Arrows are not numbers', 'Draw them first. The straight line is never longer than the way around. It is equally long only when all the arrows point in the same direction.'],
+      tell: { model: 'East and north make a right angle, so you cannot add them like plain numbers. The straight line is the long side of a right triangle, and Pythagoras gives its length. I would draw the arrows and check that my answer is shorter than the whole path.',
+        keys: ['East and north are at a right angle, so the distance comes from a right triangle', 'A way to notice it, for example drawing the arrows and the straight line'] } },
 
     { id: 'shirt', level: 2, title: 'A T-shirt for the top row',
       ask: 'At a basketball game, the mascot shoots a T-shirt into the crowd. It leaves the tube at 20.0 m/s, at 60.0\u00b0 above the ground. How high does it get above the end of the tube? Leave out the air.',
@@ -87,7 +89,9 @@
         { say: '17.3 squared, divided by 2 times 9.8, is 15.3 meters. Now there is a T-shirt for the top row, too.', box: 'h = [(17.3 m/s)^2 | 2 (9.80 m/s^2)] = 15.3 m', face: 'open', draw: 'flight' },
         { say: 'Test it with 90 degrees, straight up. Then the whole velocity is upward. But the cosine of 90 degrees is zero.', note: 'cos 90#o = 0,  sin 90#o = 1' }
       ],
-      check: ['Steep means mostly up', 'Draw the arrow. When it is steeper than 45 degrees, the upward part has to be the longer one. When it is flatter, it is the forward part.'] },
+      check: ['Steep means mostly up', 'Draw the arrow. When it is steeper than 45 degrees, the upward part has to be the longer one. When it is flatter, it is the forward part.'],
+      tell: { model: 'The professor used the cosine for the upward part. But the angle is measured from the ground, so the cosine belongs to the forward part, and the upward part needs the sine. I would draw the arrow first, because a steep arrow goes more up than forward.',
+        keys: ['The angle is measured from the ground, so the upward part takes the sine', 'A way to notice it, for example drawing the arrow to see which part is longer'] } },
 
     { id: 'meatball', level: 2, title: 'A meatball leaves the table',
       ask: 'A meatball rolls off a table at 1.20 m/s. The table is level and 0.750 m high. How far from the edge of the table does the meatball land, measured along the floor? Leave out the air.',
@@ -120,7 +124,9 @@
         { say: '1.2 times 0.391 is 0.469. So it lands 0.469 meters from the edge. The dog knew it all along.', box: 'x = (1.20 m/s)(0.391 s) = 0.469 m', face: 'open', draw: 'path' },
         { say: 'Two motions happen at once. Across, it keeps its 1.2 meters per second. Down, it starts at zero and gets faster and faster.', note: '"across: steady,  down: faster and faster"' }
       ],
-      check: ['Keep across and down apart', 'Make two lists, one for across and one for down. Only the time belongs in both.'] },
+      check: ['Keep across and down apart', 'Make two lists, one for across and one for down. Only the time belongs in both.'],
+      tell: { model: 'The professor divided the height by the speed across. But the downward motion starts from rest, and gravity makes it faster and faster, so the time depends only on the height and *g*. I would sort my numbers into two columns first, across and down.',
+        keys: ['Gravity and the height decide how long the fall takes, not the speed across', 'A way to notice it, for example sorting the numbers into across and down'] } },
 
     { id: 'kangaroo', level: 3, title: 'One hop of a kangaroo',
       ask: 'A kangaroo takes off at 8.00 m/s, at 25.0\u00b0 above level ground. How far does it get in this hop? Leave out the air.',
@@ -153,6 +159,8 @@
         { say: '7.25 times 0.69 is 5. So the hop is 5 meters long.', box: 'R = (7.25 m/s)(0.690 s) = 5.00 m', face: 'open' },
         { say: 'I stopped my clock at the top. But there, the hop is only half over. And a big red kangaroo can do even more than that.', note: '"up: 0.345 s,  down: 0.345 s"' }
       ],
-      check: ['Up, and down again', 'Ask what your time means. Is it the time to the top, or the time of the whole flight?'] }
+      check: ['Up, and down again', 'Ask what your time means. Is it the time to the top, or the time of the whole flight?'],
+      tell: { model: 'After 0.345 s, the kangaroo is at the top, so the professor got only half of the hop. On level ground, coming down takes just as long, so the time has to be doubled. I would make a sketch and mark where each time begins and ends.',
+        keys: ['The time to the top is only half of the time in the air', 'A way to notice it, for example marking in a sketch where each time ends'] } }
   ];
 })();

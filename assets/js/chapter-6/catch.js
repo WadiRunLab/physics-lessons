@@ -54,7 +54,9 @@
         { say: '5 times 0.75 is 3.75. So the outer penguin moves at 3.75 meters per second.', box: 'v_2 = r_2 #w = (5.00 m)(0.750 rad/s) = 3.75 m/s', face: 'open', draw: 'way' },
         { say: 'In the same time, its way is two and a half times as long. The penguins share omega, but not the speed.', note: '"the same "#w", but not the same v"' }
       ],
-      check: ['What is the same for both?', 'When something turns as one piece, all of its points have the same angular velocity. The points farther out are faster.'] },
+      check: ['What is the same for both?', 'When something turns as one piece, all of its points have the same angular velocity. The points farther out are faster.'],
+      tell: { model: 'Both penguins turn with the same angular velocity, but they do not have the same speed. The outer one covers a longer path in the same time, so it is faster. When something turns, I would compare how far each point gets in one full turn.',
+        keys: ['The angular velocity is the same for both, but farther out the speed is greater', 'A way to notice it, for example comparing the two paths in one full turn'] } },
 
     { id: 'candy', level: 2, title: 'The cotton candy machine',
       ask: 'In a cotton candy machine, a small drum turns 3,000 times a minute. Melted sugar sits at the wall of the drum, 0.0600 m from the middle. How big is the acceleration of the sugar?',
@@ -88,7 +90,9 @@
         { say: 'That is about 600 times g. Where the wall has tiny holes, the sugar flies out in thin threads.', draw: 'threads' },
         { say: 'One turn is about 6 radians. So omega is about 6 times the turns per second.', note: '1 "turn" = 2 #p "rad" ~= 6.28 "rad"' }
       ],
-      check: ['Turns or radians?', 'Omega counts radians. One full turn is 2\u03c0 radians, so about six of them.'] },
+      check: ['Turns or radians?', 'Omega counts radians. One full turn is 2\u03c0 radians, so about six of them.'],
+      tell: { model: 'The drum makes 50 turns in a second, but that is not 50.0 rad/s. Each turn has 2\u03c0 radians, so omega is about six times that number. In my own work, I would write \u201cturns\u201d or \u201cradians\u201d next to the number before I use it.',
+        keys: ['One full turn is 2\u03c0 radians, so the turns have to be multiplied by 2\u03c0', 'A way to notice it, for example asking whether a number counts turns or radians'] } },
 
     { id: 'cow', level: 2, title: 'The cow over the Moon',
       ask: 'In an old song for children, a cow jumps over the Moon. The highest point of the jump is 860 km above the ground of the Moon. How big is *g* up there? The Moon has a radius of 1,740 km, and for the Moon, *GM* = 4.90 \u00d7 10^{12} N\u00b7m^{2}/kg.',
@@ -119,7 +123,9 @@
         { say: 'Now g is 0.725 meters per second squared.', box: 'g = [4.90 * 10^{12} N#.m^2/kg | (2.60 * 10^6 m)^2] = 0.725 m/s^2', face: 'open' },
         { say: 'Now it fits. Farther out, gravity is weaker than on the ground. If your g grows on the way up, check the distance.', note: '"farther out: a smaller" g' }
       ],
-      check: ['Measure from the center', 'In the law of gravitation, the distance starts at the center of the planet or moon, not at the ground.'] },
+      check: ['Measure from the center', 'In the law of gravitation, the distance starts at the center of the planet or moon, not at the ground.'],
+      tell: { model: 'The 860 km is only the height above the ground. For gravity, the distance is measured from the center of the Moon, so the professor should have added the radius. I would check the answer at the end: farther out, *g* has to be smaller than on the ground.',
+        keys: ['The distance starts at the center of the Moon, so its radius has to be added', 'A way to notice it, for example checking that *g* gets smaller on the way up'] } },
 
     { id: 'yoyo', level: 3, title: 'Around the world',
       ask: 'You swing a yo-yo on a light string in a big upright circle, and your hand stays in the middle. The circle has a radius of 0.900 m, and the yo-yo has a mass of 0.0500 kg. At the top, it moves at 6.00 m/s. How hard does the string pull on the yo-yo there?',
@@ -156,6 +162,8 @@
         { say: 'So the string has to add only what is missing. 2 minus 0.49 is 1.51 newtons.', box: 'F = 2.00 N - 0.490 N = 1.51 N', face: 'open', draw: 'both' },
         { say: 'At the lowest point, my line would be right. There, the weight points away from the middle. At the top, it helps.', note: '"top: the weight helps"' }
       ],
-      check: ['Does it point to the middle?', 'On a circle, forces that point to the middle count as plus. Forces that point away from it count as minus.'] }
+      check: ['Does it point to the middle?', 'On a circle, forces that point to the middle count as plus. Forces that point away from it count as minus.'],
+      tell: { model: 'The professor added the weight, but at the top, the weight helps the string. Both forces point to the middle of the circle, so together they are the net force, and the string has to pull less. I would draw both forces and mark where the middle is.',
+        keys: ['At the top, the weight points to the middle, so the string has to pull less', 'A way to notice it, for example asking which forces point to the middle'] } }
   ];
 })();

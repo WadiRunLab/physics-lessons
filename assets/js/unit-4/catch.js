@@ -39,7 +39,9 @@
         { say: 'The cosine of 90 degrees is zero. So you do no work on the cake at all.', box: 'W = (150 N)(40.0 m) cos 90.0#o = 0 J', face: 'open', draw: 'force' },
         { say: 'Your arms get tired. But the cake is no higher and no faster than before. Where would it keep 6,000 joules?', note: '"force up, motion forward: "W = 0 J' }
       ],
-      check: ['Which way does the force point?', 'Only the part of a force along the motion does work. A force at a right angle to the motion does none.'] },
+      check: ['Which way does the force point?', 'Only the part of a force along the motion does work. A force at a right angle to the motion does none.'],
+      tell: { model: 'The force that holds the cake points up, but you walk forward. So the angle between the two is 90.0\u00b0, not 0\u00b0, and the force does no work. In my homework, I would draw both arrows before I choose the angle.',
+        keys: ['The force points up and the motion is forward, so the force does no work', 'A way to notice it, for example drawing the force and the motion as arrows'] } },
 
     { id: 'toast', level: 2, title: 'Toast for breakfast',
       ask: 'A toaster uses 900 W. It needs 4.00 min for two slices of toast. How much electric energy is that, in kilowatt-hours?',
@@ -72,7 +74,9 @@
         { say: 'One kilowatt-hour is 3.6 million joules. So the toast needs 0.06 kilowatt-hours.', box: 'E = [216,000 J | 3,600,000 J/kWh] = 0.0600 kWh', face: 'open' },
         { say: 'With 3,600 joules, this toaster would be done after 4 seconds. I have never seen toast that fast.', note: '3,600 J / (900 W) = 4.00 s' }
       ],
-      check: ['Watts go with seconds', 'Watts times seconds are joules. When the time is in minutes, change it into seconds first.'] },
+      check: ['Watts go with seconds', 'Watts times seconds are joules. When the time is in minutes, change it into seconds first.'],
+      tell: { model: 'The professor multiplied watts by minutes. But a watt is one joule in each second, so 4.00 min has to become 240 s first. When I see watts in my homework, I would always look at the unit of the time.',
+        keys: ['A watt is one joule in each second, so the time has to be in seconds', 'A way to notice it, for example looking at the unit of the time'] } },
 
     { id: 'hamster', level: 2, title: 'The hamster and the lamp',
       ask: 'A hamster runs in its wheel and does 50.0 J of work. The energy goes through a generator, a charger and a battery, one after the other, and then to a lamp. Each of the three loses 20.0% of the energy that it takes in. How much energy gets to the lamp?',
@@ -108,7 +112,9 @@
         { say: 'The battery passes on 80 percent of that. So the lamp gets 25.6 joules.', box: 'E = (0.800)(32.0 J) = 25.6 J', face: 'open' },
         { say: 'The way I did it, nothing would be left after five of them. And with a sixth one, the lamp would have to give something back.', note: '"20% of 40 J, not of 50 J"' }
       ],
-      check: ['Percent of what?', 'A percentage always belongs to an amount. When the amount changes on the way, use the new amount.'] },
+      check: ['Percent of what?', 'A percentage always belongs to an amount. When the amount changes on the way, use the new amount.'],
+      tell: { model: 'The professor took 20.0% of 50.0 J three times. But the charger and the battery take in less than that, so they also lose less. I would write down how much energy goes into each step before I take a percentage.',
+        keys: ['Each one loses 20.0% of what it takes in, and that is less every time', 'A way to notice it, for example writing down how much goes into each step'] } },
 
     { id: 'seal', level: 3, title: 'The sliding seal',
       ask: 'A seal slides on its belly over smooth, level ice at 6.00 m/s. Then it slides up a slope of smooth ice that is tilted by 20.0\u00b0. How far along the slope does it get? There is no friction.',
@@ -138,6 +144,8 @@
         { say: '1.84, divided by the sine of 20 degrees. That is 5.38 meters along the slope.', box: 'd = [1.84 m | sin 20.0#o] = 5.38 m', face: 'open', draw: 'tri' },
         { say: 'Now the path is longer than the height, as it has to be. The gentler the slope, the longer the path.', note: '"path along the slope > height"' }
       ],
-      check: ['The slanted side is the longest', 'In a triangle with a right angle, the slanted side is always the longest one. Compare the sides after every sine and cosine.'] }
+      check: ['The slanted side is the longest', 'In a triangle with a right angle, the slanted side is always the longest one. Compare the sides after every sine and cosine.'],
+      tell: { model: 'The sine is the height divided by the path, so the professor should have divided the height by the sine, not multiplied. The path is the slanted side of the triangle. I would make a sketch and check that the path comes out longer than the height.',
+        keys: ['The sine is the height divided by the path, so you divide by the sine', 'A way to notice it, for example checking that the path is longer than the height'] } }
   ];
 })();

@@ -43,7 +43,9 @@
         { say: '6.9 divided by 23 is 0.3. So the humidity is 30 percent.', box: 'RH = [6.90 g/m^3 | 23.0 g/m^3] = 0.300 = 30.0%', face: 'open' },
         { say: 'The air is not even half full. That is quite dry, and my cactus is happy.', note: '"23 places, about 7 are taken"', draw: 'places' }
       ],
-      check: ['More than 100 percent?', 'A part cannot be bigger than the whole. When a humidity comes out above 100 percent, look at your fraction again.'] },
+      check: ['More than 100 percent?', 'A part cannot be bigger than the whole. When a humidity comes out above 100 percent, look at your fraction again.'],
+      tell: { model: 'The fraction was upside down. Relative humidity is the vapor that is in the air, divided by the most that would fit. When my answer is above 100 percent, I would stop and ask which number is the part and which is the whole.',
+        keys: ['Relative humidity is what is in the air, divided by the most that fits', 'A way to notice it, for example stopping when the answer is above 100 percent'] } },
 
     { id: 'pot', level: 2, title: 'A fridge made of clay',
       ask: 'In a hot country, a wet clay pot keeps drinks cool. 0.0600 kg of water evaporates from its wall. All the heat for that comes out of the 2.00 kg of lemonade in the pot. By how many degrees does the lemonade cool down? It takes *L* = 2,430 kJ to evaporate one kilogram of water. The specific heat of lemonade is *c* = 4,186 J/(kg\u00b7\u00b0C).',
@@ -73,7 +75,9 @@
         { say: 'Now the 2 kilograms are in the line. So the lemonade gets 17.4 degrees colder.', box: '#DT = [146,000 J | (2.00 kg)(4,186 J/(kg#.#oC))] = 17.4 #oC', face: 'open' },
         { say: 'So a little water cools a lot of lemonade. People have used such pots for thousands of years, and they need no electricity.', note: '"one mass evaporates, the other one cools"' }
       ],
-      check: ['Which mass goes with it?', 'When there are two masses in a problem, give each one a name. Here one evaporates, and the other one gets colder.'] },
+      check: ['Which mass goes with it?', 'When there are two masses in a problem, give each one a name. Here one evaporates, and the other one gets colder.'],
+      tell: { model: 'The wrong mass was in the formula. The lemonade gives off the heat and gets colder, so its mass has to be there, not the mass of the water. Next to each mass, I would write what it belongs to and what happens to it.',
+        keys: ['The lemonade gets colder, so its mass counts, not the mass of the water', 'A way to notice it, for example asking what happens to each mass'] } },
 
     { id: 'frog', level: 2, title: 'The frog in the glass box',
       ask: 'A tree frog lives in a closed glass box. At night, the air in the box is at 15.0 \u00b0C and has a relative humidity of 75.0%. In the morning, a lamp warms this air to 25.0 \u00b0C. No water gets in or out, and none evaporates in the box. How big is the relative humidity now? (At 15.0 \u00b0C, up to 12.8 g/m^{3} of water vapor fit into the air. At 25.0 \u00b0C, it is 23.0 g/m^{3}.)',
@@ -101,7 +105,9 @@
         { say: '9.6 divided by 23 is 0.417. So the humidity is only 41.7 percent.', box: 'RH_2 = [9.60 g/m^3 | 23.0 g/m^3] = 0.417 = 41.7%', face: 'open' },
         { say: 'So the frog was right. Nobody took any water away, but in the warm air there is almost twice as much room.', note: '"the same water, but more room"' }
       ],
-      check: ['Did the whole change, too?', 'A percentage is a part of a whole. In warmer air, more water would fit. So the same water is a smaller percentage.'] },
+      check: ['Did the whole change, too?', 'A percentage is a part of a whole. In warmer air, more water would fit. So the same water is a smaller percentage.'],
+      tell: { model: 'The amount of water stays the same, but the relative humidity does not. The warm air has room for almost twice as much, so it is less full than before. With a percentage, I would always ask what the 100 percent is, and whether it has changed.',
+        keys: ['More vapor fits into warm air, so the relative humidity gets lower', 'A way to notice it, for example asking whether the 100 percent has changed'] } },
 
     { id: 'ears', level: 3, title: 'The ears of a jackrabbit',
       ask: 'It is evening in the desert, and a jackrabbit cools down with its big ears. They have a temperature of 38.0 \u00b0C and an emissivity of 0.950. Front and back together, their area is 0.0380 m^{2}. Everything around them is at 25.0 \u00b0C. How much power do the ears lose by radiation, all in all? (*\u03c3* = 5.67 \u00d7 10^{\u22128} W/(m^{2}\u00b7K^{4}))',
@@ -132,6 +138,8 @@
         { say: 'Now I multiply again. The ears lose 3.01 watts, and that is a lot for such a small animal.', box: 'P = (2.047 * 10^{-9} W/K^4)(1.469 * 10^9 K^4) = 3.01 W', face: 'open' },
         { say: '3 squared minus 2 squared is 5, and not 1. When I am not sure about a step, I try it with small numbers first.', note: '3^2 - 2^2 = 5,   (3 - 2)^2 = 1' }
       ],
-      check: ['Powers first, then subtract', 'The difference of two powers is not the power of the difference. If you are not sure, try the step with small numbers.'] }
+      check: ['Powers first, then subtract', 'The difference of two powers is not the power of the difference. If you are not sure, try the step with small numbers.'],
+      tell: { model: 'The professor subtracted first and took the fourth power afterward. But each temperature needs its own fourth power, one for what the ears send out and one for what comes back. I would test a step like this with small numbers, for example 3 and 2.',
+        keys: ['Each temperature needs its own fourth power first, and then comes the difference', 'A way to notice it, for example testing the step with small numbers'] } }
   ];
 })();

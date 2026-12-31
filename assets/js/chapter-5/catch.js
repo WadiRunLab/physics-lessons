@@ -45,7 +45,9 @@
         { say: 'And the 196 newtons? That is the most that friction can give here. If you push harder than that, the sofa starts to slide.', w: 'f_{max} = #m_s N = 196 N' },
         { say: 'Static friction is polite. It pushes back exactly as hard as it has to, and never harder.', note: '"as much as needed, up to 196 N"' }
       ],
-      check: ['Does it stay at rest?', 'Then the net force is zero, and static friction is only as big as it has to be. The coefficient tells you only how big it can get.'] },
+      check: ['Does it stay at rest?', 'Then the net force is zero, and static friction is only as big as it has to be. The coefficient tells you only how big it can get.'],
+      tell: { model: 'The professor used the biggest possible friction, 196 N. But the sofa stays at rest, so the net force is zero, and friction is only as big as the push, 100 N. Before I use the coefficient, I would ask whether anything moves at all.',
+        keys: ['The sofa stays at rest, so friction is exactly as big as the push', 'A way to notice it, for example asking whether the sofa moves at all'] } },
 
     { id: 'egg', level: 2, title: 'An egg with a parachute',
       ask: 'An egg falls under a small parachute, at a steady 2.00 m/s. Together with the parachute, its mass is 0.0800 kg. Then you hang more eggs on the same parachute, until the total mass is 0.320 kg. How fast does it fall then, once its speed is steady?',
@@ -76,7 +78,9 @@
         { say: 'It falls only twice as fast, at 4 meters per second.', box: 'v_2 = 2.00 * 2.00 m/s = 4.00 m/s', face: 'open', draw: 'air2' },
         { say: 'At twice the speed, the drag is already four times as big. That is enough to hold four times the weight.', note: '"2 times the speed: 4 times the drag"' }
       ],
-      check: ['What is squared?', 'Write down the formula before you compare. When the force goes with the speed squared, four times the force takes only twice the speed.'] },
+      check: ['What is squared?', 'Write down the formula before you compare. When the force goes with the speed squared, four times the force takes only twice the speed.'],
+      tell: { model: 'Four times the mass does not mean four times the speed. The drag goes with the speed squared, so twice the speed is already enough to hold four times the weight. In my own work, I would write down the formula first and mark what is squared.',
+        keys: ['The drag goes with the speed squared, so twice the speed holds four times the weight', 'A way to notice it, for example marking what is squared in the formula'] } },
 
     { id: 'elephant', level: 2, title: 'The elephant on the wire',
       ask: 'The bronze statue of an elephant hangs from a crane, at rest. Together with its plate, it has a mass of 3,000 kg. The steel cable is solid and round, 12.0 m long and 2.00 cm thick. How much longer does the cable get under this load? Leave out the weight of the cable. For steel, *Y* = 210 \u00d7 10^{9} N/m^{2}.',
@@ -107,7 +111,9 @@
         { say: 'So the cable stretches four times as much, 5.35 millimeters.', box: '#DL = [(29,400 N)(12.0 m) | (210 * 10^9 N/m^2)(0.000314 m^2)] = 5.35 mm', face: 'open' },
         { say: 'That is a stack of four dimes, not one. When a cable is 2 centimeters thick, that is its diameter. But the circle wants the radius.', note: '"thickness = diameter"' }
       ],
-      check: ['Radius or diameter?', 'When you read how thick or how wide a round thing is, that is its diameter. Take half of it before you square.'] },
+      check: ['Radius or diameter?', 'When you read how thick or how wide a round thing is, that is its diameter. Take half of it before you square.'],
+      tell: { model: 'The cable is 2.00 cm thick, and that is its diameter, not its radius. The professor put it in as the radius, so the area came out four times too big. I would draw the circle and see whether my number goes all the way across.',
+        keys: ['The thickness of the cable is its diameter, so the radius is only half of it', 'A way to notice it, for example drawing the circle and marking its radius'] } },
 
     { id: 'books', level: 3, title: 'The book sandwich',
       ask: 'You carry a row of eight books like a sandwich. Your open hands press on it from the left and from the right, and nothing is below it. Each book has a mass of 0.500 kg. Between your hands and the books, the coefficient of static friction is 0.400. The books do not slip on one another. How hard do you have to press with each hand, at least, so that the books do not fall?',
@@ -142,6 +148,8 @@
         { say: 'Does it fit? One hand can hold 0.4 times 49, that is 19.6 newtons.', w: 'f_{max} = (0.400)(49.0 N) = 19.6 N' },
         { say: 'Two times 19.6 is 39.2. That is exactly the weight of the books. So draw one arrow for every hand that helps.', note: '2 * 19.6 N = 39.2 N' }
       ],
-      check: ['Count who is helping', 'How many hands, ropes or legs hold the load? When they share it equally, each one has to hold only its part.'] }
+      check: ['Count who is helping', 'How many hands, ropes or legs hold the load? When they share it equally, each one has to hold only its part.'],
+      tell: { model: 'There are two hands, and each one holds half of the weight with its friction. The professor let one hand carry all of the books, so the push came out twice as big as needed. I would draw the books and count how many arrows point up.',
+        keys: ['Two hands hold the books, so each one has to carry only half of the weight', 'A way to notice it, for example counting how many hands hold the books'] } }
   ];
 })();

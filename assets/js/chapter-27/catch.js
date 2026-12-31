@@ -46,7 +46,9 @@
         { say: 'So a quarter of the thickness means 4 times the width. That is 6.4 centimeters.', box: 'y_{sheep} = 4.00 * 1.60 cm = 6.40 cm', face: 'open' },
         { say: 'A shadow would get smaller. But light is a wave. The thinner the hair, the more the light spreads.', draw: 'wide', note: '"thinner hair, wider pattern"' }
       ],
-      check: ['Top or bottom of the fraction?', 'Look where the quantity is in the rule. When it is on top, more gives more. When it is in the bottom, more gives less.'] },
+      check: ['Top or bottom of the fraction?', 'Look where the quantity is in the rule. When it is on top, more gives more. When it is in the bottom, more gives less.'],
+      tell: { model: 'The professor made the pattern narrower for the thinner hair. But light spreads more behind a thinner hair, so the pattern gets 4 times as wide. I would look at the rule first: the thickness is at the bottom, so less gives more.',
+        keys: ['Light spreads more behind a thinner hair, so the pattern gets wider', 'A way to notice it, for example checking where the thickness is in the rule'] } },
 
     { id: 'monster', level: 2, title: 'A night-light for a monster',
       ask: 'The night-light of a little monster has two polarizing sheets, one behind the other. At first their axes point in the same direction, and all the light from the first sheet gets through the second one, too. Then you turn the second sheet by 60.0\u00b0. What percentage of this light still gets through?',
@@ -92,7 +94,9 @@
         { say: 'So only 25 percent of the light gets through. The monster was right. And now it can sleep.', box: '[I | I_0] = 0.250 = 25.0%', face: 'open', draw: 'sleep' },
         { say: 'In the rule for the brightness, the cosine is squared. The cosine alone is for the field.', note: 'I = I_0 cos^2 #t' }
       ],
-      check: ['Field or brightness?', 'Half of the field is only a quarter of the brightness. When you go from one to the other, think of the square.'] },
+      check: ['Field or brightness?', 'Half of the field is only a quarter of the brightness. When you go from one to the other, think of the square.'],
+      tell: { model: 'One half was right for the field, but not for the intensity. The intensity depends on the field squared, and one half squared is only one quarter. Next to every number, I would write whether it belongs to the field or to the intensity.',
+        keys: ['The intensity goes with the square of the field, so half becomes a quarter', 'A way to notice it, for example marking each number as field or intensity'] } },
 
     { id: 'unicorn', level: 2, title: 'A rainbow for a unicorn',
       ask: 'A unicorn wants a rainbow. White light falls straight onto a grating with 800 lines in every millimeter. How many degrees away from straight ahead is the red light (650 nm) of the first rainbow?',
@@ -133,10 +137,12 @@
         { say: 'So the red light appears at 31.3 degrees.', box: '#t = sin^{-1} 0.520 = 31.3#o', face: 'open' },
         { say: 'Now the unicorn has its rainbow. With my mistake, the lines would be more than a millimeter apart. That is a comb, not a grating.', draw: 'rainbow', note: '"1.25 mm apart: a comb"' }
       ],
-      check: ['800 lines in what?', 'When a number belongs to a length, write down to which one. Then divide this length by the number.'] },
+      check: ['800 lines in what?', 'When a number belongs to a length, write down to which one. Then divide this length by the number.'],
+      tell: { model: 'The professor divided a whole meter by 800. But the 800 lines are in one millimeter, so the distance between two lines is a thousand times smaller. I would look at a ruler and see that 1.25 mm from line to line is far too much.',
+        keys: ['The 800 lines share one millimeter, so *d* is 1 mm divided by 800', 'A way to notice it, for example comparing the distance between the lines with a ruler'] } },
 
     { id: 'confetti', level: 3, title: 'Confetti in green light',
-      ask: 'At a party, confetti falls through green light with a wavelength of 540 nm in air. It is made of a thin clear film (n = 1.50), with air on both sides. The light falls straight onto a piece. How thin can the film be and still throw back this light as strongly as possible?',
+      ask: 'At a party, confetti falls through green light with a wavelength of 540 nm in air. It is made of a thin clear film (*n* = 1.50), with air on both sides. The light falls straight onto a piece. How thin can the film be and still throw back this light as strongly as possible?',
       sketch: { w: 400, h: 208, still: 1.3,
         party: (p, t) => {
           p.l(8, 198, 392, 198, 1.3).at(28, 24, z => z.r4(-17, -10, 26, 20, 1.4).pl([[9, -10], [17, -14], [17, 14], [9, 10]], false, 1.4), .72); p.c('g').l(50, 30, 248, 58, .5).l(32, 48, 62, 195, .5).c('k');
@@ -169,6 +175,8 @@
         { say: 'And the film is half as thick, 90 nanometers.', box: 't = [180 nm | 2] = 90.0 nm', face: 'open' },
         { say: 'Now I know why my confetti stayed dark. At 180 nanometers, the two waves cancel.', note: '"180 nm: dark,   90 nm: bright"' }
       ],
-      check: ['Is one of the waves turned?', 'A wave that bounces off a larger n comes back upside down. That counts as half a wave. So count the turns first.'] }
+      check: ['Is one of the waves turned?', 'A wave that bounces off a larger n comes back upside down. That counts as half a wave. So count the turns first.'],
+      tell: { model: 'Only one of the two waves comes back upside down, and that already counts as half a wave. So the longer path has to add only the other half, not a whole wave. At every surface, I would check whether the wave comes back upside down.',
+        keys: ['Only one wave comes back upside down, so the extra path is half a wave', 'A way to notice it, for example checking which waves come back upside down'] } }
   ];
 })();

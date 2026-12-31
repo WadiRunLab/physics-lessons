@@ -67,7 +67,9 @@
         { say: 'So 8 waves fit into every meter. In 20 meters, that is 160 waves.', box: 'N = [20.0 m | 0.125 m] = 160', face: 'open' },
         { say: 'Behind my wrong 8, I wrote meters, because I wanted meters. The units on the board said something else.', note: '"let the units decide"' }
       ],
-      check: ['Let the units do the work', 'Put the units into your formula, too. If they do not fit, the formula cannot be right.'] },
+      check: ['Let the units do the work', 'Put the units into your formula, too. If they do not fit, the formula cannot be right.'],
+      tell: { model: 'The professor divided the frequency by the speed. But the wavelength is the speed divided by the frequency, because a higher frequency means shorter waves. I would put the units into the formula and see whether meters come out.',
+        keys: ['The wavelength is the speed divided by the frequency, not the other way around', 'A way to notice it, for example checking whether the units give meters'] } },
 
     { id: 'moose', level: 2, title: 'The moose and the radio',
       ask: 'A small radio station sends with a power of 50.0 W. At a lake in the woods, its wave has an electric field of only 0.500 mV/m. A moose at the lake wants to hear the show, but its radio needs 2.00 mV/m. The station stays where it is, and so does the moose. How much power does the station need?',
@@ -99,7 +101,9 @@
         { say: '16 times 50 is 800 watts. That moose is an expensive listener.', box: 'P_2 = (16.0)(50.0 W) = 800 W', face: 'open', draw: 'music' },
         { say: 'Why a square? A wave has an electric field and a magnetic field. Both have to get 4 times as strong, and 4 times 4 is 16.', note: '"4 times the field: 16 times the power"' }
       ],
-      check: ['Is there a square in it?', 'Look at the rule before you say how much something grows. With a square, 4 times as much becomes 16 times as much.'] },
+      check: ['Is there a square in it?', 'Look at the rule before you say how much something grows. With a square, 4 times as much becomes 16 times as much.'],
+      tell: { model: 'The power goes with the square of the electric field, not with the field itself. The magnetic field grows, too, so for 4 times the field, the station needs 4 times 4, or 16 times the power. I would look for a square in the rule before comparing two cases.',
+        keys: ['The power goes with the square of the field, so 4 times becomes 16 times', 'A way to notice it, for example looking for a square in the rule first'] } },
 
     { id: 'firefly', level: 2, title: 'The firefly flies away',
       ask: 'At night, a hedgehog reads a book by the light of a firefly. The firefly shines evenly in all directions. It is 0.200 m away from the book, and there, its light has an intensity of 150 \u00b5W/m^{2}. Then the firefly moves to a distance of 1.00 m and goes on shining as before. How big is the intensity at the book now?',
@@ -132,7 +136,9 @@
         { say: '150 divided by 25 is 6. So only 6 microwatts per square meter are left.', box: 'I_2 = [150 #mW/m^2 | 25.0] = 6.00 #mW/m^2', face: 'open' },
         { say: 'So this hedgehog needs 25 fireflies over there. Let us invite the whole family.', note: '"5 times as far: 25 times the area"', draw: 'swarm' }
       ],
-      check: ['Light covers an area', 'Twice as far from a small lamp does not mean half as much light. It covers four times the area, so only a quarter is left.'] },
+      check: ['Light covers an area', 'Twice as far from a small lamp does not mean half as much light. It covers four times the area, so only a quarter is left.'],
+      tell: { model: 'Five times as far does not mean a fifth of the light. It spreads up and down, too, not only to the sides, so it has to cover 25 times the area. When light goes out in all directions, I would ask how big an area it covers.',
+        keys: ['The light spreads over 25 times the area, so the intensity is divided by 25', 'A way to notice it, for example asking how big an area the light covers'] } },
 
     { id: 'owl', level: 3, title: 'The eye of the owl',
       ask: 'An owl looks at the full moon. The moonlight has an intensity of 2.00 \u00d7 10^{\u22123} W/m^{2}. The pupil of the owl is a circle with a radius of 6.00 mm. How much power gets into one eye?',
@@ -167,6 +173,8 @@
         { say: 'Times the intensity, that is 2.26 times 10 to the minus 7 watts. For an owl, this is enough.', box: 'P = (2.00 * 10^{-3} W/m^2)(1.13 * 10^{-4} m^2) = 2.26 * 10^{-7} W', face: 'open' },
         { say: 'A square millimeter is not a thousandth of a square meter. It is a thousandth of a thousandth, and that is a millionth.', note: '1 mm^2 = 10^{-6} m^2' }
       ],
-      check: ['Square all of it', 'A square belongs to the number, to the power of ten and to the unit. Write parentheses around all three.'] }
+      check: ['Square all of it', 'A square belongs to the number, to the power of ten and to the unit. Do them one by one, and ask whether the area can be that big.'],
+      tell: { model: 'The professor squared the 6.00 but not the 10^{\u22123}. A square millimeter is only a millionth of a square meter, so it has to be 10^{\u22126}. I would ask whether the size makes sense, because 0.113 m^{2} is a large pizza, not a pupil.',
+        keys: ['The power of ten has to be squared, too, so it is 10^{\u22126}', 'A way to notice it, for example asking whether a pupil can be that big'] } }
   ];
 })();

@@ -44,7 +44,9 @@
         { say: '24 divided by 6.28 is 3.82. So the wheel makes almost 4 turns.', box: 'n = [24.0 rad | 6.28 rad] = 3.82 turns', face: 'open' },
         { say: 'A radian is only a piece of a turn, about a sixth. So the number of turns has to be smaller than the number of radians.', note: '"1 turn" = 2 #p "rad" = 6.28 "rad"', draw: 'rad' }
       ],
-      check: ['Did they ask for turns?', 'With radians per second, the angle comes out in radians. One turn is 6.28 radians, so the number of turns has to be smaller.'] },
+      check: ['Did they ask for turns?', 'With radians per second, the angle comes out in radians. One turn is 6.28 radians, so the number of turns has to be smaller.'],
+      tell: { model: 'The professor counted each radian as a whole turn. But a whole turn is about 6.28 radians, so 24.0 rad is only 3.82 turns. I would look at the unit of my angle, and I would expect fewer turns than radians.',
+        keys: ['One turn is about 6.28 radians, so the angle has to be divided by 6.28', 'A way to notice it, for example checking that there are fewer turns than radians'] } },
 
     { id: 'dough', level: 2, title: 'The spinning pizza',
       ask: 'A pizza baker spins a flat, round piece of dough on one hand. It turns around its middle, like a record. It has a mass of 0.500 kg and a radius of 0.200 m, and it is equally thick everywhere. The net torque on it is 0.100 N\u00b7m. What is its angular acceleration?',
@@ -75,7 +77,9 @@
         { say: '0.1 divided by 0.01 is 10. So the angular acceleration is 10 radians per second squared.', box: '#a = [0.100 N#.m | 0.0100 kg#.m^2] = 10.0 rad/s^2', face: 'open' },
         { say: 'My line belongs to a ring, with all its mass at the edge. In a disk, a lot of the mass is closer to the middle, and there it counts less.', note: '"ring:" m R^2,   "disk:" #h m R^2', draw: 'shapes' }
       ],
-      check: ['Which shape is it?', 'Rotational inertia depends on where the mass sits. So compare the shape and the axis before you take a formula from the table.'] },
+      check: ['Which shape is it?', 'Rotational inertia depends on where the mass sits. So compare the shape and the axis before you take a formula from the table.'],
+      tell: { model: 'The dough is a disk, not a ring. A lot of its mass is closer to the middle, so the rotational inertia is only half of what the professor wrote. I would first name the shape and the axis, and only then look for the formula.',
+        keys: ['The dough is a disk, not a ring, so the formula needs the one half', 'A way to notice it, for example asking which shape the formula is for'] } },
 
     { id: 'star', level: 2, title: 'A star pulls itself together',
       ask: 'A star turns once in 30.0 days. Then it shrinks to a tenth of its radius. It keeps all its mass, and the mass is spread out in the same way as before. No torque acts from outside. How long does one turn take now?',
@@ -106,7 +110,9 @@
         { say: 'So one turn takes 0.3 days. That is about 7 hours.', box: 'T_2 = [30.0 days | 100] = 0.300 days', face: 'open' },
         { say: 'The square makes a big difference. Some dead stars have shrunk even more, and they turn many times in every second.', note: 'R -> [1 | 10] R,   I -> [1 | 100] I' }
       ],
-      check: ['Is there a square in it?', 'When one number changes, look at the rule first. With a square in it, twice as much becomes four times as much.'] },
+      check: ['Is there a square in it?', 'When one number changes, look at the rule first. With a square in it, twice as much becomes four times as much.'],
+      tell: { model: 'The rotational inertia does not shrink like the radius. It goes with the radius squared, so it becomes a hundredth, not a tenth. In my homework, I would write down the formula before I change a number, and check whether something is squared.',
+        keys: ['The rotational inertia goes with the radius squared, so it becomes a hundredth', 'A way to notice it, for example checking whether the radius is squared'] } },
 
     { id: 'cheese', level: 3, title: 'The cheese goes downhill',
       ask: 'A wheel of cheese is a solid disk with a mass of 4.00 kg. It starts from rest and rolls down a grassy hill that is 5.00 m high. It does not slip, and no energy is lost. How fast is it at the bottom?',
@@ -138,6 +144,8 @@
         { say: 'I solve that for v. The answer is 8.08 meters per second.', box: 'v = sqrt{[4 (196 J) | 3 (4.00 kg)]} = 8.08 m/s', face: 'open' },
         { say: 'A third of the energy goes into turning. So the cheese is slower than a falling stone.', note: '"it rolls: it moves and it turns"' }
       ],
-      check: ['Does it spin, too?', 'Something that rolls moves forward and turns at the same time. So its kinetic energy has two parts.'] }
+      check: ['Does it spin, too?', 'Something that rolls moves forward and turns at the same time. So its kinetic energy has two parts.'],
+      tell: { model: 'One part of the kinetic energy was missing. The cheese moves forward, but it also turns, and that takes a part of the energy. When I read that something rolls, I would write down both kinds of kinetic energy.',
+        keys: ['The cheese also turns, and a part of the energy goes into that', 'A way to notice it, for example asking whether the object also turns'] } }
   ];
 })();

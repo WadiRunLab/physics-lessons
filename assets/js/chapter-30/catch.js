@@ -53,7 +53,9 @@
         { say: 'The formula says the same. 2 times l, plus 1. The plus 1 is the zero.', w: '2 l + 1 = 2 (2) + 1 = 5' },
         { say: 'With the zero, the result is always odd: 1, 3, 5, or 7. So my 4 was impossible.', note: '"always odd: 1, 3, 5, 7"' }
       ],
-      check: ['Do not forget the zero', 'When you count from \u22123 up to 3, the zero counts, too. That is 7 numbers, not 6.'] },
+      check: ['Do not forget the zero', 'When you count from \u22123 up to 3, the zero counts, too. That is 7 numbers, not 6.'],
+      tell: { model: 'The professor left out the zero. But *m*_{l} goes from \u22122 to 2 in steps of 1, and 0 is one of these values, so there are 5 directions. I would write down the whole list and check that every step is 1.',
+        keys: ['Zero is one of the values, too, so there are 5 directions, not 4', 'A way to notice it, for example checking that the numbers always go up by 1'] } },
 
     { id: 'platypus', level: 2, title: 'Why a platypus glows',
       ask: 'In ultraviolet light of 365 nm, the fur of a platypus glows. One photon goes in, leaves 0.900 eV in the fur as heat, and the rest comes out again as one photon of light. What is the wavelength of the glow? (*hc* = 1,240 eV\u00b7nm)',
@@ -85,7 +87,9 @@
         { say: '1,240 divided by 2.5 is 496 nanometers. That is blue-green.', box: '#l_{out} = [1,240 eV#.nm | 2.50 eV] = 496 nm', face: 'open', draw: 'glow' },
         { say: 'The photon that comes out never has more energy than the one that went in. So its wave is longer, and you can see it.', note: '"less energy, longer waves"' }
       ],
-      check: ['What went in?', 'What comes out can never have more energy than what went in. So compare the two before you go on.'] },
+      check: ['What went in?', 'What comes out can never have more energy than what went in. So compare the two before you go on.'],
+      tell: { model: 'The heat stays in the fur, so it has to be subtracted from the energy of the photon, not added. Only the rest, 2.50 eV, comes out as light. I would compare the two photons, because the one that comes out cannot have more energy.',
+        keys: ['The heat stays in the fur, so it has to be subtracted', 'A way to notice it, for example comparing the energy of the two photons'] } },
 
     { id: 'can', level: 2, title: 'Is this can made of aluminum?',
       ask: 'You aim an X-ray device at a soda can. It shows the main line (K-alpha) at 1.49 keV. Is the can made of aluminum (*Z* = 13)? Work out the energy that this line of aluminum should have. In hydrogen, the same fall, from level 2 to level 1, gives 10.2 eV.',
@@ -118,7 +122,9 @@
         { say: 'I put that into the same formula. 12 squared is 144. Times 10.2, that is 1.47 kiloelectron volts.', box: 'E = (10.2 eV)(12)^2 = 1,470 eV = 1.47 keV', face: 'open' },
         { say: 'The device shows 1.49, and that fits within about 1 percent. With 13, I was off by 15 percent. So yes, the can is made of aluminum.', note: '"1.47 keV fits 1.49 keV"' }
       ],
-      check: ['Who stands in between?', 'Electrons near the nucleus hide a part of its charge from those that are farther out. So count them first.'] },
+      check: ['Who stands in between?', 'Electrons near the nucleus hide a part of its charge from those that are farther out. So count them first.'],
+      tell: { model: 'The falling electron does not feel all 13 protons. There is still one electron on level 1, and it hides one of them, so 12 are left. Before I put in a number, I would count the electrons that are closer to the nucleus.',
+        keys: ['One electron is still on level 1 and hides one of the 13 protons', 'A way to notice it, for example counting the electrons that are closer to the nucleus'] } },
 
     { id: 'lithium', level: 3, title: 'The last electron of lithium',
       ask: 'An atom of lithium (*Z* = 3) has already lost two of its three electrons. Now light should take away the last one, from the lowest level. What is the longest wavelength that can do it? In hydrogen (*Z* = 1), the lowest level is at \u221213.6 eV. (*hc* = 1,240 eV\u00b7nm)',
@@ -152,6 +158,8 @@
         { say: '1,240 divided by 122.4 is 10.1 nanometers. That is almost an X-ray.', box: '#l = [1,240 eV#.nm | 122.4 eV] = 10.1 nm', face: 'open', draw: 'kick' },
         { say: 'For the last electron, helium needs 4 times as much energy as hydrogen, and lithium 9 times. 1, 4, and 9 are squares.', note: '"1, 4, 9: squares"' }
       ],
-      check: ['Does it come with a square?', 'Three times the charge does not always mean three times the result. When the formula has a square, it is nine times.'] }
+      check: ['Does it come with a square?', 'Three times the charge does not always mean three times the result. When the formula has a square, it is nine times.'],
+      tell: { model: 'At the same distance, three protons pull three times as hard, but the electron is also three times closer. So the level is nine times as deep as in hydrogen, not three times. I would look at the formula and check whether the charge comes with a square.',
+        keys: ['The charge of the nucleus is squared, so the level is nine times as deep', 'A way to notice it, for example checking whether the formula has a square'] } }
   ];
 })();

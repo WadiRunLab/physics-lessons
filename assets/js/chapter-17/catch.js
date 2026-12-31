@@ -43,7 +43,9 @@
         { say: '7 minus 2.4 is 4.6. The giraffe is 4.6 meters tall, about 15 feet. That looks more like a giraffe.', box: 'h = 7.00 m - 2.40 m = 4.60 m', face: 'open' },
         { say: 'When you measure with an echo, the time is always for both ways. Bats know that, too.', note: '"echo: there and back"' }
       ],
-      check: ['There and back?', 'The time of an echo is for the way there and the way back. So the distance is half of speed times time.'] },
+      check: ['There and back?', 'The time of an echo is for the way there and the way back. So the distance is half of speed times time.'],
+      tell: { model: 'The professor used the whole path of the sound as the distance to the head. But the sound goes down and comes back up, so the distance is only half of that. With an echo, I would first draw the path of the sound with two arrows.',
+        keys: ['The sound travels there and back, so the distance is only half of speed times time', 'A way to notice it, for example drawing the path of the sound with arrows'] } },
 
     { id: 'spider', level: 2, title: 'The spider tunes its web',
       ask: 'A spider plucks a thread of its web. The thread swings in one loop, with a frequency of 160 Hz. Then the spider tightens the thread until its tension is twice as big. The length of the thread and the mass of one meter stay the same. What is the frequency now?',
@@ -74,7 +76,9 @@
         { say: '1.41 times 160 is 226 hertz.', box: 'f_2 = 1.41 * 160 Hz = 226 Hz', face: 'open' },
         { say: 'For one octave, the spider has to pull four times as hard, because the square root of 4 is 2.', note: '"4 times the tension, 2 times the frequency"' }
       ],
-      check: ['What is under the root?', 'When something under a square root gets twice as big, the result does not. It is only 1.41 times as big.'] },
+      check: ['What is under the root?', 'When something under a square root gets twice as big, the result does not. It is only 1.41 times as big.'],
+      tell: { model: 'When the tension doubles, the wave does not get twice as fast. The tension is under a square root, so the speed and the frequency are only 1.41 times as high. In the formula, I would circle the quantity that changes and check whether it is under a square root.',
+        keys: ['The tension is under a square root, so twice the tension does not double the frequency', 'A way to notice it, for example circling the tension and looking for a root'] } },
 
     { id: 'hammock', level: 2, title: 'The hammock calms down',
       ask: 'A hammock chair hangs from a branch and makes small swings, 20.0 cm to each side. The energy of this swing is 8.00 J. After a while, it swings only 10.0 cm to each side. How much energy is left?',
@@ -103,7 +107,9 @@
         { say: 'A quarter of 8 is 2 joules.', box: 'E_2 = 0.250 * 8.00 J = 2.00 J', face: 'open' },
         { say: 'Why the square? Half as far out means half the way to the middle, and also half the force. Half times half is a quarter.', note: '"half the way, half the force"' }
       ],
-      check: ['Does it come with a square?', 'The energy of a swing does: half as far out, a quarter of the energy. Twice as far out, four times the energy.'] },
+      check: ['Does it come with a square?', 'The energy of a swing does: half as far out, a quarter of the energy. Twice as far out, four times the energy.'],
+      tell: { model: 'The professor cut the energy in half, because the chair swings half as far. But at half the distance, the force back to the middle is also half as big, so only a quarter of the energy is left. I would check whether the amplitude is squared in the formula.',
+        keys: ['The energy goes with the square of the amplitude, so only a quarter is left', 'A way to notice it, for example asking whether the amplitude is squared in the formula'] } },
 
     { id: 'clarinet', level: 3, title: 'The cat plays the clarinet',
       ask: 'A clarinet works like a tube that is closed at the mouthpiece and open at the other end. With all holes covered, the air in it is 0.580 m long. The speed of sound is 343 m/s. A cat plays the lowest note. What is the next higher frequency at which the air in the tube can swing?',
@@ -138,6 +144,8 @@
         { say: '3 times 148 is 444 hertz.', box: 'f_2 = 3 * 148 Hz = 444 Hz', face: 'open' },
         { say: 'A guitar string is held at both ends, so every step fits, 1, 2, 3 and so on. With one closed end, only the odd steps fit. So a clarinet skips the octave.', note: '"one closed end: 1, 3, 5"' }
       ],
-      check: ['Open or closed?', 'Look at the two ends and draw the wave first. Two equal ends: every step fits. One closed end: only the odd steps fit.'] }
+      check: ['Open or closed?', 'Look at the two ends and draw the wave first. Two equal ends: every step fits. One closed end: only the odd steps fit.'],
+      tell: { model: 'Twice the frequency is right for a guitar string, but not for this clarinet. The tube is closed at only one end, so first a quarter of a wave fits, then three quarters, and that is three times the frequency. I would draw the waves in the tube first.',
+        keys: ['With one closed end, the next frequency is three times the lowest one, not twice', 'A way to notice it, for example drawing the waves that fit into the tube'] } }
   ];
 })();

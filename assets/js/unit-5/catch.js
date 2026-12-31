@@ -52,7 +52,9 @@
         { say: 'Times g, the buoyant force is 196 newtons.', box: 'F_B = (20.0 kg)(9.80 m/s^2) = 196 N', face: 'open' },
         { say: 'What is inside the flamingo does not matter. Full of sand, it would get exactly the same push.', note: '"what counts: the water that makes room"' }
       ],
-      check: ['Whose density?', 'The buoyant force comes from the fluid around the object. So take the density of the fluid, not the density of the object.'] },
+      check: ['Whose density?', 'The buoyant force comes from the fluid around the object. So take the density of the fluid, not the density of the object.'],
+      tell: { model: 'The professor used the density of the air in the flamingo. But the buoyant force is as big as the weight of the water that makes room, so the density of water counts. In my own work, I would first ask what pushes the object up.',
+        keys: ['The water pushes the flamingo up, so the density of the water counts', 'A way to notice it, for example asking what pushes the object up'] } },
 
     { id: 'lion', level: 2, title: 'The cat lifts the lion',
       ask: 'A lion sits on a platform, and a cat lifts it with a pump. Again and again, the cat pushes a small piston down with 40.0 N. The small piston has an area of 2.00 cm^{2}. The big one under the lion has 80.0 cm^{2}. The lion should rise by 10.0 cm. How far does the cat have to push the small piston down, all strokes together?',
@@ -81,7 +83,9 @@
         { say: 'So the small piston has to go 40 times as far as the lion. That is 400 centimeters, or 4 meters.', box: 'd_1 = [80.0 cm^2 | 2.00 cm^2] (10.0 cm) = 400 cm = 4.00 m', face: 'open' },
         { say: 'Now the cat puts in 160 joules, and the lion gets 160. You can save force, but you pay for it with distance.', note: '"in: 160 J,   out: 160 J"' }
       ],
-      check: ['Energy in, energy out', 'No machine gives out more energy than you put in. When it saves you force, it costs you distance.'] },
+      check: ['Energy in, energy out', 'No machine gives out more energy than you put in. When it saves you force, it costs you distance.'],
+      tell: { model: 'The two pistons do not go equally far. They move the same volume of oil, so the small one has to go 40 times as far. I would compare force times distance on both sides, because the lion cannot get more energy than the cat puts in.',
+        keys: ['The volume of the oil is the same, so the small piston goes much farther', 'A way to notice it, for example comparing the energy in and out'] } },
 
     { id: 'cake', level: 2, title: 'The big birthday cake',
       ask: 'A birthday cake for a whole school has a mass of 30.0 kg. It stands in the middle of a table with a mass of 20.0 kg. The table has four legs, and each leg touches the floor with 4.00 cm^{2}. How big is the pressure under the legs?',
@@ -111,7 +115,9 @@
         { say: 'So the pressure is 306 kilopascals, about three times the pressure of the air.', box: 'P = [490 N | 0.00160 m^2] = 306 kPa', face: 'open' },
         { say: 'So the table was not there for decoration. A number that is left over is a good reason to look again.', note: '"30.0 kg + 20.0 kg: both count"' }
       ],
-      check: ['Is a number left over?', 'If you never used one of the given numbers, ask yourself why. Sometimes you do not need it. But often, something is missing.'] },
+      check: ['Is a number left over?', 'If you never used one of the given numbers, ask yourself why. Sometimes you do not need it. But often, something is missing.'],
+      tell: { model: 'The weight of the table was missing. The table presses on the floor, too, so its mass has to be added to the mass of the cake. At the end, I would cross out every given number that I used, and see if one is left.',
+        keys: ['The floor carries the cake and the table, so both weights count', 'A way to notice it, for example looking for a number that was never used'] } },
 
     { id: 'whale', level: 3, title: 'The whale in the bathtub',
       ask: 'A toy whale is full of water. You squeeze it, and the water shoots out of a small hole at 6.00 m/s. Inside the whale, the water hardly moves. How big is the pressure inside? The air has a pressure of 101 kPa, and water has a density of 1,000 kg/m^{3}. Leave out friction and the height.',
@@ -142,6 +148,8 @@
         { say: '101 plus 18 is 119. So the pressure inside is 119 kilopascals.', box: 'P_1 = 101 kPa + 18.0 kPa = 119 kPa', face: 'open' },
         { say: 'I put that back into the first line. 119 on the left, 101 plus 18 on the right. It fits. My first answer did not.', note: '"left: 119 kPa,   right: 101 kPa + 18 kPa"' }
       ],
-      check: ['Put your answer back', 'Put your answer into the equation that you started with. If the two sides are not equal, something went wrong on the way.'] }
+      check: ['Put your answer back', 'Put your answer into the equation that you started with. If the two sides are not equal, something went wrong on the way.'],
+      tell: { model: 'The water shoots out because the pressure is higher inside, where the water is slow. So the 18.0 kPa has to be added, not subtracted. I would put my answer back into the first equation and compare both sides.',
+        keys: ['The pressure is higher inside, where the water is slow, so the 18.0 kPa is added', 'A way to notice it, for example putting the answer back into the equation'] } }
   ];
 })();

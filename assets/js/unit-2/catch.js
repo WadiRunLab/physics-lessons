@@ -46,7 +46,9 @@
         { say: '6 times 6 is 36. So the runway is 36 meters long.', box: 'x = (6.00 m/s)(6.00 s) = 36.0 m', face: 'open' },
         { say: 'It reaches 12 meters per second only at the very end. Before that, it is always slower. So 72 meters had to be too much.', note: '"12.0 m/s only at the end"' }
       ],
-      check: ['Start, end or average?', 'When a velocity changes, one number is not enough. Ask which one you have, and which one the formula needs.'] },
+      check: ['Start, end or average?', 'When a velocity changes, one number is not enough. Ask which one you have, and which one the formula needs.'],
+      tell: { model: 'The professor used the velocity at the end for the whole run. But the swan starts from rest and speeds up steadily, so its average velocity is halfway between 0 m/s and 12.0 m/s. In my homework, I would label every velocity: start, end or average.',
+        keys: ['The swan speeds up steadily, so the average velocity is halfway between start and end', 'A way to notice it, for example labeling every velocity as start, end or average'] } },
 
     { id: 'pancake', level: 2, title: 'The pancake at the top',
       ask: 'You flip a pancake straight up. It leaves the pan at 4.00 m/s. Leave out the air, and use *g* = 9.80 m/s^{2}. What is the acceleration of the pancake at its highest point?',
@@ -82,7 +84,9 @@
         { say: 'Divided by 0.408 seconds, that is minus 9.8. Gravity does not take a break, not even at the top.', box: 'a = [-4.00 m/s | 0.408 s] = -9.80 m/s^2', face: 'open' },
         { say: 'Right before the top, the pancake goes up. Right after it, it comes down. So even at the top, its velocity is changing.', draw: 'around', note: '"v = 0, but it is changing"' }
       ],
-      check: ['Zero can still change', 'A velocity can be zero and still be changing. For the acceleration, look at how the velocity changes, not at how big it is.'] },
+      check: ['Zero can still change', 'A velocity can be zero and still be changing. For the acceleration, look at how the velocity changes, not at how big it is.'],
+      tell: { model: 'At the top, the velocity is zero for a moment, but it is still changing. Gravity never stops pulling, so the acceleration there is 9.80 m/s^{2} down, and not zero. I would compare the velocity right before and right after that moment.',
+        keys: ['At the top, the velocity is zero, but it is still changing, because gravity keeps pulling', 'A way to notice it, for example looking right before and right after the top'] } },
 
     { id: 'curling', level: 2, title: 'A faster curling stone',
       ask: 'You let go of a curling stone at 2.00 m/s. It slides 20.0 m until it stops. The second time, you let go of it at 3.00 m/s. The ice slows it down as hard as before. How far does it slide now?',
@@ -114,7 +118,9 @@
         { say: '2.25 times 20 is 45. So the stone slides 45 meters.', box: 'x_2 = 2.25 * 20.0 m = 45.0 m', face: 'open', draw: 'second' },
         { say: 'Why squared? The fast stone has one and a half times the speed, and it also needs one and a half times the time to stop. Both count.', note: '1.5 * 1.5 = 2.25' }
       ],
-      check: ['Is it squared?', 'Look at the formula before you compare two cases. When the result goes with the speed squared, twice the speed means four times the result.'] },
+      check: ['Is it squared?', 'Look at the formula before you compare two cases. When the result goes with the speed squared, twice the speed means four times the result.'],
+      tell: { model: 'The professor let the distance grow by the same factor as the speed. But a faster stone also needs more time to stop, so the distance goes with the speed squared. When a problem compares two speeds, I would check first whether the formula squares them.',
+        keys: ['The stopping distance goes with the speed squared, not with the speed itself', 'A way to notice it, for example checking whether the formula squares the speed'] } },
 
     { id: 'apple', level: 3, title: 'An apple from the balloon',
       ask: 'A hot-air balloon rises at a steady 5.00 m/s over an empty field. Somebody in the basket holds out an apple and lets go of it, 30.0 m above the ground. How long does it take until the apple is on the ground? Leave out the air.',
@@ -147,6 +153,8 @@
         { say: 'From plus 5 to minus 24.8, the velocity changes by 29.8. That takes 3.04 seconds.', box: 't = [-24.8 m/s - 5.00 m/s | -9.80 m/s^2] = 3.04 s', face: 'open' },
         { say: 'So at first, the apple even rises a little. Let go does not mean at rest. It means that from now on, only gravity acts.', draw: 'speeds', note: '"first a little up, then down"' }
       ],
-      check: ['Let go is not at rest', 'When you let go of something that moves, it starts with the velocity that it had. So ask what it was doing right before.'] }
+      check: ['Let go is not at rest', 'When you let go of something that moves, it starts with the velocity that it had. So ask what it was doing right before.'],
+      tell: { model: 'The apple does not start from rest. It was rising with the balloon, so its velocity at the start is 5.00 m/s upward. In my own work, I would imagine the object right before somebody lets go, and write down its velocity.',
+        keys: ['The apple was rising with the balloon, so it starts with 5.00 m/s upward', 'A way to notice it, for example asking how the apple moved before somebody let go'] } }
   ];
 })();

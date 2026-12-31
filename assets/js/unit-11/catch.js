@@ -36,7 +36,9 @@
         { say: 'So the current is the same in every lantern. In the last one, it is still 0.2 amps.', box: 'I_{last} = I_{first} = 0.200 A', face: 'open', draw: 'flow' },
         { say: 'Think of a bicycle chain. It brings energy to the wheel, and still, no piece of the chain gets lost.', note: '"what goes in comes out"' }
       ],
-      check: ['Energy gets used, current does not', 'The current that goes into a lamp also comes out on the other side. What the lamp takes is energy, not charge.'] },
+      check: ['Energy gets used, current does not', 'The current that goes into a lamp also comes out on the other side. What the lamp takes is energy, not charge.'],
+      tell: { model: 'Lanterns do not use up current. They take energy from the charge, but all of the charge moves on, so the last lantern still has 0.200 A. I would follow the current around the circuit and check that all of it comes back to the battery.',
+        keys: ['In a row, the current is the same everywhere, because lanterns take energy, not charge', 'A way to notice it, for example following the current back to the battery'] } },
 
     { id: 'popcorn', level: 2, title: 'Popcorn and cotton candy',
       ask: 'At a school fair, a popcorn machine (40.0 \u03a9) and a cotton candy machine (20.0 \u03a9) are plugged in side by side, both at 120 V. How big is the current that the two of them take together?',
@@ -67,7 +69,9 @@
         { say: 'So together, they take 9 amps.', box: 'I = 3.00 A + 6.00 A = 9.00 A', face: 'open' },
         { say: 'My 2 amps could not be right. A second machine opens a second path, so the current has to get bigger, not smaller.', note: '"more paths, more current"' }
       ],
-      check: ['More paths, more current', 'Everything that you plug in side by side is one more path. So all of them together take more current than each one alone.'] },
+      check: ['More paths, more current', 'Everything that you plug in side by side is one more path. So all of them together take more current than each one alone.'],
+      tell: { model: 'The professor added the two resistances, as if the machines were in a row. But side by side, each one has its own path with the full 120 V, so the currents add up. I would compare the total with one machine alone, because a second path brings more current.',
+        keys: ['Side by side, each machine has the full voltage, so the currents add up', 'A way to notice it, for example comparing the total with one machine alone'] } },
 
     { id: 'lizard', level: 2, title: 'A warm stone for a lizard',
       ask: 'A lizard has a stone with a heating wire inside. At 120 V, the stone takes a power of 40.0 W. Today, it gets only 60.0 V. The resistance of the wire stays the same. How much power does the stone take now?',
@@ -99,7 +103,9 @@
         { say: 'And a quarter of 40 is 10. So now the stone takes only 10 watts.', box: 'P_2 = 0.250 * 40.0 W = 10.0 W', face: 'open' },
         { say: 'I turned down only one thing, the voltage. But it took the current down with it.', note: '"half the volts, half the amps"' }
       ],
-      check: ['What else changes?', 'When you change one thing in a rule, look at all the others. With a new voltage, there is also a new current.'] },
+      check: ['What else changes?', 'When you change one thing in a rule, look at all the others. With a new voltage, there is also a new current.'],
+      tell: { model: 'The professor forgot that the current changes along with the voltage. With half the voltage, only half as much current flows through the same wire, so the power is half times half, which is a quarter. When one quantity changes, I would check every other one in the formula.',
+        keys: ['With half the voltage, the current is also half, so the power is a quarter', 'A way to notice it, for example checking whether the current changes, too'] } },
 
     { id: 'doghouse', level: 3, title: 'The light in the doghouse',
       ask: 'A battery of 12.0 V feeds a lamp in a doghouse, far away in the yard. When the lamp glows, it has a resistance of 4.00 \u03a9. The long, thin cable has 2.00 \u03a9, there and back together. How much power does the lamp get?',
@@ -134,6 +140,8 @@
         { say: '64 divided by 4 is 16. So the lamp gets 16 watts.', box: 'P_{lamp} = [(8.00 V)^2 | 4.00 #O] = 16.0 W', face: 'open' },
         { say: 'The battery gives 24 watts. 16 of them reach the lamp, and the other 8 warm up the cable. Now it fits.', note: '16.0 W + 8.0 W = 24.0 W' }
       ],
-      check: ['Whose voltage is it?', 'For one part of a circuit, take the voltage, the current and the resistance of this one part. Do not mix it with the whole.'] }
+      check: ['Whose voltage is it?', 'For one part of a circuit, take the voltage, the current and the resistance of this one part. Do not mix it with the whole.'],
+      tell: { model: 'The professor gave the lamp all of the 12.0 V. But the cable is in series with it and takes 4.00 V, so the lamp gets only 8.00 V. In my own work, I would write next to every voltage which part it belongs to.',
+        keys: ['The cable takes some of the voltage, so the lamp gets less than 12.0 V', 'A way to notice it, for example writing down which part each voltage belongs to'] } }
   ];
 })();

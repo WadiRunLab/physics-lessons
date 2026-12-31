@@ -36,7 +36,9 @@
         { say: 'The balloon has minus 5. So the cat has plus 5 nanocoulombs, and together it is still zero.', box: 'q_{cat} = 0 nC - (-5.00 nC) = +5.00 nC', face: 'open', draw: 'plus' },
         { say: 'Now it fits. Plus and minus attract each other, so the balloon sticks. With my answer, it would jump off the cat.', note: '"plus and minus attract each other"' }
       ],
-      check: ['Add up all the charge', 'Charge moves from one thing to another, but the total never changes. So the sum before and the sum after have to be the same.'] },
+      check: ['Add up all the charge', 'Charge moves from one thing to another, but the total never changes. So the sum before and the sum after have to be the same.'],
+      tell: { model: 'The cat cannot have the same charge as the balloon. Rubbing only moves electrons from the fur to the balloon, so the cat is now missing them and has +5.00 nC. I would add up all the charges before and after and check that both sums are equal.',
+        keys: ['Rubbing moves electrons from the cat to the balloon, so the total charge stays zero', 'A way to notice it, for example comparing the total charge before and after'] } },
 
     { id: 'dinos', level: 2, title: 'Big dino, small dino',
       ask: 'Two plastic dinosaurs were rubbed with wool. The big one has a charge of \u22128.00 nC, and the small one has \u22122.00 nC. From center to center, they are 10.0 cm apart. Treat them as points. How big is the electric force of the small one on the big one?',
@@ -67,7 +69,9 @@
         { say: 'So it is the same calculation, and the same force. 1.44 times 10 to the minus 5 newtons.', box: 'F = k [q_2 q_1 | r^2] = 1.44 * 10^{-5} N', face: 'open', draw: 'forces' },
         { say: 'On smooth ice, the small one would slide away faster. But that is only because it has less mass. The push is the same.', note: '"the same push, but less mass"' }
       ],
-      check: ['Forces come in equal pairs', 'When one thing pushes another, it is pushed back equally hard. It does not matter which one is bigger.'] },
+      check: ['Forces come in equal pairs', 'When one thing pushes another, it is pushed back equally hard. It does not matter which one is bigger.'],
+      tell: { model: 'The professor let the small dinosaur push less, because it has less charge. But Coulomb\u2019s law has both charges in it, so the small one pushes exactly as hard as the big one. When two things push each other, I would check that both forces are equally big.',
+        keys: ['Both dinosaurs push equally hard, no matter which one has more charge', 'A way to notice it, for example comparing the two forces of the pair'] } },
 
     { id: 'bubbles', level: 2, title: 'Two shy soap bubbles',
       ask: 'Two soap bubbles carry the same kind of charge. They push each other away with 50.0 \u00b5N, and slowly they drift apart, until their centers are five times as far apart as before. No charge is lost. Treat them as points. How strong is the electric force between them now?',
@@ -95,7 +99,9 @@
         { say: '5 times 5 is 25. So only 2 micronewtons are left.', box: 'F_2 = [50.0 #mN | 25] = 2.00 #mN', face: 'open' },
         { say: 'So the push fades much faster than I said. Twice as far, and only a quarter is left. Three times as far, only a ninth.', note: '"2 times as far:" [1 | 4] "   3 times:" [1 | 9] "   5 times:" [1 | 25]' }
       ],
-      check: ['Is there a square?', 'When the distance is squared in the law, square the factor, too. Five times as far means divided by 5 times 5, not only by 5.'] },
+      check: ['Is there a square?', 'When the distance is squared in the law, square the factor, too. Five times as far means divided by 5 times 5, not only by 5.'],
+      tell: { model: 'The push was divided by 5, but it has to be divided by 5 times 5. In Coulomb\u2019s law, the distance is squared, so at five times the distance, the push is only 2.00 \u00b5N. Before I compare two distances, I would look for a square in the law.',
+        keys: ['The distance is squared, so the push is divided by 25, not by 5', 'A way to notice it, for example looking for a square in Coulomb\u2019s law'] } },
 
     { id: 'cloud', level: 3, title: 'Inside a thundercloud',
       ask: 'The top of a thundercloud has a charge of +40.0 C, and the bottom has \u221240.0 C. A weather balloon floats between them. It is 2.50 km below the plus charge and 2.50 km above the minus charge. Treat both charges as points. How strong is the electric field at the balloon?',
@@ -127,6 +133,8 @@
         { say: '5.75 plus 5.75 is 11.5. So the field is 1.15 times 10 to the 5 newtons per coulomb, and it points down.', box: 'E = 5.75 * 10^4 N/C + 5.75 * 10^4 N/C = 1.15 * 10^5 N/C', face: 'open', draw: 'arrows' },
         { say: 'Far away from the cloud, plus and minus almost cancel. But between them, they work together.', note: '"between + and -: the same direction"' }
       ],
-      check: ['Draw both arrows first', 'An electric field has a direction. It points away from plus and toward minus. Draw one arrow for each charge, and then add or subtract.'] }
+      check: ['Draw both arrows first', 'An electric field has a direction. It points away from plus and toward minus. Draw one arrow for each charge, and then add or subtract.'],
+      tell: { model: 'The professor subtracted the two fields, because one charge is plus and the other is minus. But at the balloon, the plus above and the minus below both make a field that points down, so they add up. Before I add or subtract, I would draw both fields as arrows.',
+        keys: ['Between plus and minus, both fields point the same way, so they add up', 'A way to notice it, for example drawing one field arrow for each charge'] } }
   ];
 })();

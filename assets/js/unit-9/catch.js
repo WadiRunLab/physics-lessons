@@ -55,7 +55,9 @@
         { say: 'The height is the distance, divided by the tangent of theta r. That is only 1.15 meters.', box: 'h = [x | tan #t_r] = [2.00 m | tan 60.0#o] = 1.15 m', face: 'open', draw: 'out' },
         { say: 'With my number, we would have walked right into the beam. So draw the normal first, and then the angle.', note: '"first the normal, then the angle"' }
       ],
-      check: ['From the normal', 'Angles of light count from the normal, not from the surface. If you know the other angle, subtract it from 90 degrees.'] },
+      check: ['From the normal', 'Angles of light count from the normal, not from the surface. If you know the other angle, subtract it from 90 degrees.'],
+      tell: { model: 'The professor used the angle between the beam and the mirror, 30.0\u00b0. But the angle of incidence is measured from the normal, so it has to be 60.0\u00b0. In my own work, I would draw the normal first and measure every angle from it.',
+        keys: ['The angle has to be measured from the normal, not from the mirror', 'A way to notice it, for example drawing the normal before marking any angle'] } },
 
     { id: 'honey', level: 2, title: 'Light in honey',
       ask: 'In the morning, the sun shines straight through a jar of honey. The honey is 6.00 cm wide and has an index of refraction of 1.50. How long does the light take to cross it? (*c* = 3.00 \u00d7 10^{8} m/s)',
@@ -87,7 +89,9 @@
         { say: '0.06 meters, divided by this speed, is 3 times 10 to the minus 10 seconds.', box: 't = [d | v] = [0.0600 m | 2.00 * 10^8 m/s] = 3.00 * 10^{-10} s', face: 'open', draw: 'slow' },
         { say: 'In honey, water, and glass, light is slower than in empty space. When I get more than c, I know that I have to go back.', note: '"in honey: v < c"' }
       ],
-      check: ['Faster than light?', 'Compare every speed with c, the speed of light in empty space. If your result is bigger, there is a mistake.'] },
+      check: ['Faster than light?', 'Compare every speed with c, the speed of light in empty space. If your result is bigger, there is a mistake.'],
+      tell: { model: 'Light is slower in honey than in empty space. So *c* has to be divided by the index of refraction, not multiplied by it. Whenever light goes through water or glass, I would check that the speed I get is less than *c*.',
+        keys: ['Light is slower in honey, so *c* has to be divided by the index', 'A way to notice it, for example checking that the speed is less than *c*'] } },
 
     { id: 'mermaid', level: 2, title: 'The mermaid\u2019s flashlight',
       ask: 'At night, a mermaid shines a flashlight up through the calm surface of the water. The beam reaches the surface at 30.0\u00b0 from the normal. At what angle from the normal does it go on in the air? (Water: *n* = 1.33, air: *n* = 1.00)',
@@ -121,7 +125,9 @@
         { say: 'The inverse sine of that is 41.7 degrees.', box: '#t_2 = sin^{-1} (0.665) = 41.7#o', face: 'open', draw: 'out' },
         { say: 'My sentence was true for light that goes into the water. This light comes out, and there it is the other way around.', note: '"slower side: closer to the normal"' }
       ],
-      check: ['Toward or away?', 'Decide first which side is slower for the light. On that side, the beam is closer to the normal.'] },
+      check: ['Toward or away?', 'Decide first which side is slower for the light. On that side, the beam is closer to the normal.'],
+      tell: { model: 'The professor divided by 1.33, as if the light were going into the water. But it comes out into the air, where it is faster, so it bends away from the normal. Before I calculate, I would decide which side has the bigger angle.',
+        keys: ['Light is faster in the air, so it bends away from the normal there', 'A way to notice it, for example deciding first which side has the bigger angle'] } },
 
     { id: 'gummy', level: 3, title: 'The gummy bear and the lens',
       ask: 'A gummy bear stands 15.0 cm in front of a lens with a focal length of 10.0 cm. On the other side of the lens, you catch a sharp image of the bear on a sheet of paper. How many times as big as the bear is this image?',
@@ -156,6 +162,8 @@
         { say: 'The magnification is minus 30, divided by 15. That is minus 2.', box: 'm = -[d_i | d_o] = -[30.0 cm | 15.0 cm] = -2.00', face: 'open', draw: 'image' },
         { say: 'Twice as big, and the minus sign means upside down. Now that is a giant gummy bear.', note: '"one over d: turn it over"' }
       ],
-      check: ['Turn it over at the end', 'When you solve for one over something, there is still one step to go. The unit shows it: 1/cm is not a length.'] }
+      check: ['Turn it over at the end', 'When you solve for one over something, there is still one step to go. The unit shows it: 1/cm is not a length.'],
+      tell: { model: 'The 0.0333 is not the distance of the image yet. It is one over the distance, so it has to be turned over, and that is 30.0 cm. I would look at the unit, because 1/cm means that one step is missing.',
+        keys: ['The 0.0333 is one over the distance, so it has to be turned over', 'A way to notice it, for example seeing that the unit is 1/cm, not cm'] } }
   ];
 })();

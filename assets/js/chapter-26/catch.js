@@ -52,7 +52,9 @@
         { say: '5 divided by 2.5 is 2. The new one is twice as strong. And look what Grandma has found.', box: '[P_{new} | P_{old}] = [5.00 D | 2.50 D] = 2.00', face: 'open', draw: 'lucky' },
         { say: '0.05 diopters is almost a window. When the power of a lens comes out that small, look for the centimeters.', note: '1 D = 1/m' }
       ],
-      check: ['Meters for diopters', 'A diopter is 1 over a meter. So turn every focal length into meters before you divide.'] },
+      check: ['Meters for diopters', 'A diopter is 1 over a meter. So turn every focal length into meters before you divide.'],
+      tell: { model: 'A diopter is one over a meter, but the professor divided by centimeters. So 20.0 cm has to become 0.200 m first. When a magnifying glass comes out almost as weak as a window, I would check my units.',
+        keys: ['The focal length has to be in meters, because a diopter is one over a meter', 'A way to notice it, for example asking whether a magnifying glass can be that weak'] } },
 
     { id: 'flea', level: 2, title: 'Zoom in on a flea',
       ask: 'A microscope with a camera shows a flea on a screen, 30.0 times as long as it really is. Then you zoom in, and everything on the screen gets 4.00 times as long. The real flea is 2.00 mm long. How long is it on the screen now?',
@@ -93,7 +95,9 @@
         { say: '120 times 2 is 240. Now the flea is 240 millimeters long, as long as a shoe.', box: '"size on the screen" = 120 * 2.00 mm = 240 mm', face: 'open' },
         { say: 'A microscope with an eyepiece works the same way. The eyepiece enlarges a picture that is already enlarged. So you multiply the two numbers.', note: '"one after the other: times"' }
       ],
-      check: ['One after the other means times', 'Does the second step enlarge the result of the first one? Then multiply the two numbers. Do not add them.'] },
+      check: ['One after the other means times', 'Does the second step enlarge the result of the first one? Then multiply the two numbers. Do not add them.'],
+      tell: { model: 'The professor added the two magnifications. But the zoom works on the big picture from the microscope, not on the real flea, so the numbers have to be multiplied. I would work out the size after each step, first 60.0 mm and then 240 mm.',
+        keys: ['The zoom enlarges a picture that is already enlarged, so the two numbers are multiplied', 'A way to notice it, for example working out the size after each step'] } },
 
     { id: 'mouse', level: 2, title: 'Is the Moon made of cheese?',
       ask: 'A mouse wants to know whether the Moon is made of cheese. So it builds a telescope. The objective has a focal length of 0.900 m, and the eyepiece has one of 15.0 mm. How many times does the telescope magnify? Leave out the sign.',
@@ -134,7 +138,9 @@
         { say: 'Now the mouse sees craters everywhere. They look like the holes in a cheese. So it still does not know.', draw: 'view' },
         { say: 'A telescope has to give more than 1. If you get less, your fraction is upside down.', note: '"telescope: more than 1"' }
       ],
-      check: ['Bigger or smaller?', 'Before you divide, decide whether the answer has to be more than 1 or less than 1. Then you notice a fraction that is upside down.'] },
+      check: ['Bigger or smaller?', 'Before you divide, decide whether the answer has to be more than 1 or less than 1. Then you notice a fraction that is upside down.'],
+      tell: { model: 'The fraction was upside down. The focal length of the objective belongs on top, because the longer it is, the bigger the Moon looks. A telescope has to magnify, so I would go back when my answer is less than 1.',
+        keys: ['The focal length of the objective goes on top, because a longer one magnifies more', 'A way to notice it, for example asking whether the telescope gives more than 1'] } },
 
     { id: 'owl', level: 3, title: 'Glasses for an owl',
       ask: 'An owl in a cartoon is nearsighted. It sees nothing clearly that is more than 40.0 cm away. What power do its glasses need, so that it sees a star clearly? The lenses sit right in front of its eyes.',
@@ -176,6 +182,8 @@
         { say: 'With my plus, the image would be behind the owl. An owl can turn its head very far. But that does not help here.' },
         { say: 'A nearsighted eye is too strong. So its glasses have to take power away, and that is a minus.', note: '"nearsighted: minus"' }
       ],
-      check: ['On which side is the image?', 'On the same side of the lens as the object, the distance of the image is negative. On the other side, it is positive.'] }
+      check: ['On which side is the image?', 'On the same side of the lens as the object, the distance of the image is negative. On the other side, it is positive.'],
+      tell: { model: 'The glasses make the image in front of the owl, on the same side as the star. So its distance is negative, and the professor left out the minus sign. I would sketch the lens and mark which side the image is on.',
+        keys: ['The image is on the same side as the star, so its distance is negative', 'A way to notice it, for example sketching the lens, the star and the image'] } }
   ];
 })();

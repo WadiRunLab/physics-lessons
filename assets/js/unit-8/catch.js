@@ -42,7 +42,9 @@
         { say: '0.25 times 6 is 1.5 meters per second. That is about as fast as people walk.', box: 'v = (0.250 Hz)(6.00 m) = 1.50 m/s', face: 'open' },
         { say: 'When something takes 4 seconds, it cannot happen 4 times in one second. A long period means a low frequency.', note: '"long period, low frequency"' }
       ],
-      check: ['Period or frequency?', 'The period is the time for one wave. The frequency is the number of waves in one second. Each is 1 divided by the other.'] },
+      check: ['Period or frequency?', 'The period is the time for one wave. The frequency is the number of waves in one second. Each is 1 divided by the other.'],
+      tell: { model: 'The 4.00 s is the period, not the frequency. One wave takes that long, so only a quarter of a wave passes in each second, and the frequency is 0.250 Hz. I would look at the unit, because seconds are a time and never a frequency.',
+        keys: ['The 4.00 s is the period, and the frequency is 1 divided by it', 'A way to notice it, for example looking at the unit, seconds or hertz'] } },
 
     { id: 'frogs', level: 2, title: 'Two frogs at the pond',
       ask: 'A frog croaks at a pond, and you measure 70.0 dB. Then a second frog joins in. It is equally loud and equally far away from you. What do you measure now?',
@@ -73,7 +75,9 @@
         { say: 'So with two frogs, I measure 73 decibels.', box: '#b_2 = 70.0 dB + 3.0 dB = 73.0 dB', face: 'open' },
         { say: 'Every 10 decibels more is ten times the energy. So for 140 decibels, I would need ten million frogs.', note: '"140 dB: ten million frogs"' }
       ],
-      check: ['Decibels do not add up', 'The energy of different sounds adds up. Their decibels do not. Twice the energy is 3 decibels more.'] },
+      check: ['Decibels do not add up', 'The energy of different sounds adds up. Their decibels do not. Twice the energy is 3 decibels more.'],
+      tell: { model: 'The decibels of two sounds cannot be added. The second frog doubles the sound energy, and that is only 3 decibels more, not 70. I would ask whether my answer can be true, because two frogs are not as loud as a jet.',
+        keys: ['The energy adds up, not the decibels, so it is only 3 decibels more', 'A way to notice it, for example asking whether two frogs can be that loud'] } },
 
     { id: 'gorilla', level: 2, title: 'The gorilla on the vine',
       ask: 'A chimp with a mass of 40.0 kg swings on a vine. One small swing, there and back, takes 3.00 s. Then a gorilla with a mass of 160 kg takes the same vine. Both hang equally far below the branch. How long does one small swing of the gorilla take?',
@@ -102,7 +106,9 @@
         { say: 'So one swing takes 3 seconds, for the chimp and for the gorilla.', box: 'T_2 = T_1 = 3.00 s', face: 'open' },
         { say: 'The Earth pulls four times as hard on the gorilla, but it also has to move four times the mass. That evens out. A spring cannot do that.', note: '"spring: the mass counts, pendulum: the length"' }
       ],
-      check: ['Which rule fits the picture?', 'Before you use a formula, ask what it was made for. A mass on a spring and a pendulum have different rules.'] },
+      check: ['Which rule fits the picture?', 'Before you use a formula, ask what it was made for. A mass on a spring and a pendulum have different rules.'],
+      tell: { model: 'The professor used the rule for a spring. But the gorilla on the vine is a pendulum, so the length counts, not the mass. In my own work, I would ask what each letter means, because without a spring, there is no *k*.',
+        keys: ['The gorilla on the vine is a pendulum, so the mass does not count', 'A way to notice it, for example asking whether there is a spring at all'] } },
 
     { id: 'truck', level: 3, title: 'The ice cream truck leaves',
       ask: 'An ice cream truck drives away from you at 20.0 m/s and plays its song. One note of the song has a frequency of 440 Hz. The speed of sound is 343 m/s. What frequency do you hear for this note?',
@@ -138,6 +144,8 @@
         { say: 'Now it is 416 hertz. So the note is lower than 440, as it should be.', box: 'f = (440 Hz) [343 m/s | 363 m/s] = 416 Hz', face: 'open' },
         { say: 'What comes closer sounds higher, and what drives away sounds lower. If you know that first, plus or minus is no longer a guess.', note: '"comes closer: higher, drives away: lower"' }
       ],
-      check: ['Higher or lower?', 'Before you calculate, decide whether the answer has to be bigger or smaller. Then see if it is.'] }
+      check: ['Higher or lower?', 'Before you calculate, decide whether the answer has to be bigger or smaller. Then see if it is.'],
+      tell: { model: 'The speed of the truck has to be added, not subtracted. When it drives away, the waves are longer, so the note has to be lower. I would think of an ambulance that drives away, and write down \u201chigher\u201d or \u201clower\u201d before I calculate.',
+        keys: ['The note is lower when the truck drives away, so the speeds are added', 'A way to notice it, for example deciding between higher and lower first'] } }
   ];
 })();

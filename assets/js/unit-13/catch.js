@@ -46,7 +46,9 @@
         { say: 'So a violet photon has 1.5 times the energy of a red one. That is 2.94 electron volts.', box: 'E_2 = (1.50)(1.96 eV) = 2.94 eV', face: 'open' },
         { say: 'X-rays have short waves, and their photons have a lot of energy. With radio waves, it is the other way around. So my rule had to be wrong.', note: '"short wave, more energy"' }
       ],
-      check: ['Shorter wave, more energy', 'When you compare two kinds of light, think of X-rays and radio waves first. They tell you which way it goes.'] },
+      check: ['Shorter wave, more energy', 'When you compare two kinds of light, think of X-rays and radio waves first. They tell you which way it goes.'],
+      tell: { model: 'Violet light has shorter waves than red light, and a shorter wave means more energy for each photon. The professor had it the other way around. I would test my rule with X-rays, because they have short waves and photons with a lot of energy.',
+        keys: ['A shorter wave means more energy for each photon, so violet has more than red', 'A way to notice it, for example testing the rule with X-rays or radio waves'] } },
 
     { id: 'escape', level: 2, title: 'The dust on the Moon',
       ask: 'On the Moon, ultraviolet light of 155 nm hits the dust and knocks electrons out. An electron needs 5.00 eV to get out. How much kinetic energy can it have outside, at most? (*hc* = 1,240 eV\u00b7nm)',
@@ -78,7 +80,9 @@
         { say: '8 minus 5 is 3. So an electron can have at most 3 electron volts outside.', box: 'KE = 8.00 eV - 5.00 eV = 3.00 eV', face: 'open' },
         { say: 'With my mistake, more energy came out than went in. Whenever you see that, something is wrong.', note: '"never more out than in"' }
       ],
-      check: ['Who pays for it?', 'Energy never comes from nothing. When something has more energy than before, ask where it came from.'] },
+      check: ['Who pays for it?', 'Energy never comes from nothing. When something has more energy than before, ask where it came from.'],
+      tell: { model: 'The professor added the binding energy. But getting out of the dust costs the electron this energy, so it has to be subtracted. I would compare what goes in with what comes out, because 8.00 eV cannot turn into 13.0 eV.',
+        keys: ['Getting out costs the electron energy, so the binding energy has to be subtracted', 'A way to notice it, for example seeing that more energy comes out than went in'] } },
 
     { id: 'faster', level: 2, title: 'A faster electron',
       ask: 'The electrons in a microscope have a wavelength of 0.100 nm. Then you make them twice as fast. They are still much slower than light. What is their wavelength now?',
@@ -111,7 +115,9 @@
         { say: 'Half of 0.1 is 0.05 nanometers.', box: '#l_2 = [0.100 nm | 2] = 0.0500 nm', face: 'open' },
         { say: 'So fast electrons show smaller things than slow ones. When one thing doubles, the others do not always double.', note: '"fast electrons, short waves"' }
       ],
-      check: ['What is at the bottom?', 'When only the bottom of a fraction doubles, the result is half as big. So look at the formula before you say that everything doubles.'] },
+      check: ['What is at the bottom?', 'When only the bottom of a fraction doubles, the result is half as big. So look at the formula before you say that everything doubles.'],
+      tell: { model: 'Not everything doubles with the speed. The wavelength is *h* divided by the momentum, so twice the momentum means half the wavelength. In my homework, I would write down the formula first and check what is at the bottom.',
+        keys: ['The wavelength is *h* over the momentum, so twice the momentum means half the wavelength', 'A way to notice it, for example checking what is at the bottom of the formula'] } },
 
     { id: 'nebula', level: 3, title: 'The Heart Nebula',
       ask: 'In photos, the Heart Nebula glows pink. It is a huge cloud of hydrogen. Most of its light is red, but a part of it is violet-blue. For this part, the electrons fall from level 5 to level 2. What is the wavelength of this light? (*hc* = 1,240 eV\u00b7nm)',
@@ -146,6 +152,8 @@
         { say: '1,240 divided by 2.86 is 434 nanometers. And that is violet-blue.', box: '#l = [1,240 eV#.nm | 2.86 eV] = 434 nm', face: 'open' },
         { say: 'Your eyes see light from about 380 to 750 nanometers. My 198 was far outside. The color alone was enough to catch me.', note: '"380 nm to 750 nm: light that you can see"' }
       ],
-      check: ['Does it fit what you can see?', 'Light that you can see lies between about 380 and 750 nanometers. When you know the color, test your answer with it.'] }
+      check: ['Does it fit what you can see?', 'Light that you can see lies between about 380 and 750 nanometers. When you know the color, test your answer with it.'],
+      tell: { model: 'For level 2, the professor divided by 2. But in Bohr\u2019s formula, the number of the level is squared, so 13.6 eV is divided by 4. I would compare the wavelength with the color, because 198 nm is ultraviolet, not violet-blue.',
+        keys: ['The number of the level is squared, so 13.6 eV is divided by 4', 'A way to notice it, for example checking whether the wavelength fits the color'] } }
   ];
 })();

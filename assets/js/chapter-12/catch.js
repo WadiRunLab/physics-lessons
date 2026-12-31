@@ -44,7 +44,9 @@
         { say: 'Two times 0.075 is 0.15. So the surface tension is 0.0392 newtons per meter.', box: '#g = [0.00588 N | 2 (0.0750 m)] = 0.0392 N/m', face: 'open', draw: 'side' },
         { say: 'That is about half as much as for pure water. Now it makes sense, because soap weakens the skin of the water.', note: '"front + back = two surfaces"' }
       ],
-      check: ['How many surfaces?', 'A drop has one surface. But a thin film has two, and so does a soap bubble. Count them before you calculate.'] },
+      check: ['How many surfaces?', 'A drop has one surface. But a thin film has two, and so does a soap bubble. Count them before you calculate.'],
+      tell: { model: 'The professor counted only one surface. But a soap film has a front and a back, and both of them pull on the bar, so the length counts twice. I would draw the film from the side and count its surfaces first.',
+        keys: ['The film has two surfaces, and both pull, so the length counts twice', 'A way to notice it, for example counting the surfaces first'] } },
 
     { id: 'honey', level: 2, title: 'Honey for a hungry bear',
       ask: 'A bear squeezes honey out of a bottle with a narrow spout, 0.500 mL in every second. That is too slow. So it takes a spout that is 3 times as wide and just as long, and it squeezes as hard as before. How much honey comes out in every second now? The honey flows smoothly.',
@@ -74,7 +76,9 @@
         { say: '81 times 0.5 is 40.5. So now 40.5 milliliters come out in every second.', box: 'Q_2 = 81.0 (0.500 mL/s) = 40.5 mL/s', face: 'open' },
         { say: 'The new spout has 9 times the area. And on average, the honey is 9 times as fast, because most of it is farther from the wall. 9 times 9 is 81.', note: '"9 times the area, 9 times the speed"', draw: 'cuts' }
       ],
-      check: ['Read the power', 'When a tube gets wider, look for the power of r in the law. With r to the fourth, twice the radius means 16 times the flow.'] },
+      check: ['Read the power', 'When a tube gets wider, look for the power of r in the law. With r to the fourth, twice the radius means 16 times the flow.'],
+      tell: { model: 'The 9 is only right for the area of the spout. In a wide spout, the honey also flows faster, so the law has the radius to the fourth power. Before I put in numbers, I would check which power the radius has in the law.',
+        keys: ['The flow goes with the fourth power of the radius, not with the square', 'A way to notice it, for example reading the power of *r* in the law'] } },
 
     { id: 'shower', level: 2, title: 'The shower on the top floor',
       ask: 'A pump in the basement of a tall building gives the water a gauge pressure of 500 kPa. The shower on the top floor is 40.0 m higher. It is still turned off, so the water in the pipe stands still. What is the gauge pressure of the water at the shower? Water has a density of 1,000 kg/m^{3}.',
@@ -104,7 +108,9 @@
         { say: '500 minus 392 is 108. So the pressure at the shower is 108 kilopascals.', box: 'P_2 = 500 kPa - 392 kPa = 108 kPa', face: 'open' },
         { say: 'Only about a fifth is left. That is why tall buildings need extra pumps. And a water tower helps only those who live below it.', note: '"up: less,   down: more"' }
       ],
-      check: ['Up means less', 'In a liquid that stands still, the pressure gets lower on the way up and higher on the way down, as in a pool.'] },
+      check: ['Up means less', 'In a liquid that stands still, the pressure gets lower on the way up and higher on the way down, as in a pool.'],
+      tell: { model: 'Higher up, there is less water above, so the pressure is lower. That is why the 392 kPa has to be subtracted, not added. I would think of a swimming pool before I choose plus or minus.',
+        keys: ['The pressure is lower at the top, so the difference has to be subtracted', 'A way to notice it, for example thinking of the pressure in a pool'] } },
 
     { id: 'ant', level: 3, title: 'The ant and the cookie',
       ask: 'An ant finds a cookie and calls the others with a scent. The air is perfectly still, so the scent spreads only by diffusion, with D = 1.00 \u00d7 10^{\u22125} m^{2}/s. Another ant sits 1.00 cm away, and the queen sits 1.00 m away. How long does the scent need to get to the queen?',
@@ -134,6 +140,8 @@
         { say: 'An hour has 3,600 seconds. So the queen has to wait for almost 14 hours.', box: 't_2 = [50,000 s | 3,600 s/h] = 13.9 h', face: 'open' },
         { say: 'By then, the cookie is gone. So ants do not wait for a scent from far away. They walk, and they leave a trail.', note: '"100 times as far, 10,000 times as long"' }
       ],
-      check: ['Twice as far, twice as long?', 'Not for diffusion. The time goes with the square of the distance, so twice as far takes four times as long.'] }
+      check: ['Twice as far, twice as long?', 'Not for diffusion. The time goes with the square of the distance, so twice as far takes four times as long.'],
+      tell: { model: 'With diffusion, 100 times as far does not mean 100 times as long. The molecules move at random, forward and back, so the time grows with the square of the distance. I would put twice the distance into the formula and see what happens to the time.',
+        keys: ['In diffusion, the time goes with the square of the distance', 'A way to notice it, for example trying the formula with twice the distance'] } }
   ];
 })();

@@ -38,7 +38,9 @@
         { say: 'So it is 18 degrees Fahrenheit warmer.', box: '#DT_F = [9 | 5] * 10.0 = 18.0 #oF', face: 'open' },
         { say: 'Let me check. Today it is 25 degrees Celsius. That is 77 in Fahrenheit, and 77 minus 59 is 18. The 32 is in both, so it drops out.', note: '77.0 #oF - 59.0 #oF = 18.0 #oF' }
       ],
-      check: ['A temperature or a difference?', 'The 32 is only for a temperature. For a difference, all that counts is the size of the steps.'] },
+      check: ['A temperature or a difference?', 'The 32 is only for a temperature. For a difference, all that counts is the size of the steps.'],
+      tell: { model: 'The professor added 32, but that is only right for a temperature, not for a difference. The 32 is in yesterday\u2019s and in today\u2019s temperature, so it drops out. In my own work, I would convert both temperatures and subtract them.',
+        keys: ['The 32 is only for a temperature, not for a difference', 'A way to notice it, for example converting both temperatures and subtracting them'] } },
 
     { id: 'cocoa', level: 2, title: 'Cold milk in hot cocoa',
       ask: 'You pour 0.100 kg of milk at 10.0 \u00b0C into 0.300 kg of cocoa at 90.0 \u00b0C. Treat both like water. No heat gets lost. What is the final temperature?',
@@ -69,7 +71,9 @@
         { say: '0.3 times 90 is 27, and 0.1 times 10 is 1. Together that is 28. Divided by the whole mass, it is 70 degrees Celsius.', box: 'T = [27.0 kg#.#oC + 1.00 kg#.#oC | 0.400 kg] = 70.0 #oC', face: 'open' },
         { say: 'The cocoa gets only 20 degrees colder, but the milk gets 60 degrees warmer. That is fair, because there is three times as much cocoa.', note: '"cocoa:" -20.0 #oC, "milk:" +60.0 #oC' }
       ],
-      check: ['Closer to the bigger one', 'When hot and cold water mix, the middle is only right for equal amounts. Otherwise the result is closer to the temperature of the bigger amount.'] },
+      check: ['Closer to the bigger one', 'When hot and cold water mix, the middle is only right for equal amounts. Otherwise the result is closer to the temperature of the bigger amount.'],
+      tell: { model: 'The result is not halfway between the two temperatures. The cocoa has three times the mass of the milk, so it cools down less than the milk warms up. I would ask which amount is bigger, because the result has to be closer to its temperature.',
+        keys: ['The masses count, because there is three times as much cocoa as milk', 'A way to notice it, for example asking which of the two amounts is bigger'] } },
 
     { id: 'golf', level: 2, title: 'Mini golf in the sun',
       ask: 'A mini golf course is one big aluminum plate. The round hole in it is 108 mm wide. In the sun, the whole plate gets 40.0 \u00b0C warmer. Does the hole get wider or narrower, and by how much? (Aluminum: \u03b1 = 25.0 \u00d7 10^{\u22126} per \u00b0C)',
@@ -101,7 +105,9 @@
         { say: 'So the hole gets 0.108 millimeters wider.', box: '"hole:" #DL = +0.108 mm', face: 'open' },
         { say: 'Think of the piece that was cut out. In the sun, it grows, too, and it still fits into its hole. So I need another excuse for my score.', note: '"the hole grows like the piece that was cut out"' }
       ],
-      check: ['Does a hole grow or shrink?', 'When a whole piece gets warm, the holes in it get wider, too. The gap in a bridge is different. There, two pieces grow toward each other.'] },
+      check: ['Does a hole grow or shrink?', 'When a whole piece gets warm, the holes in it get wider, too. The gap in a bridge is different. There, two pieces grow toward each other.'],
+      tell: { model: 'The hole gets wider, not narrower. The metal around it expands in every direction, so its edge gets longer, too. I would imagine the round piece that is missing, because it grows in the sun, too, and still fits.',
+        keys: ['The edge of the hole is metal and gets longer, so the hole gets wider', 'A way to notice it, for example thinking of the piece that was cut out'] } },
 
     { id: 'snowball', level: 3, title: 'The snowball in the sock',
       ask: 'You hide a snowball with a mass of 0.200 kg in a thick wool sock. The snow is at 0 \u00b0C, the room at 20.0 \u00b0C. The wool has an area of 0.0500 m^{2}, is 8.00 mm thick, and has a conductivity of 0.0400 W/(m\u00b7\u00b0C). How long does it take until all of the snow is melted?',
@@ -135,6 +141,8 @@
         { say: 'Divided by 5, that is 13,400 seconds. So it lasts almost 4 hours. Not bad for a sock.', box: 't = [66,800 J | 5.00 W] = 13,400 s', face: 'open' },
         { say: 'Melting the snow takes four times as much heat as warming the water to 20 degrees afterward. So ask first: does it get warmer, or does it melt?', note: '"first it melts, then it gets warmer"' }
       ],
-      check: ['Warmer or melting?', 'First ask what the heat does. While ice melts or water boils, the temperature stays the same, and the heat is mass times latent heat.'] }
+      check: ['Warmer or melting?', 'First ask what the heat does. While ice melts or water boils, the temperature stays the same, and the heat is mass times latent heat.'],
+      tell: { model: 'The professor used the formula for warming, but the snow melts. While it melts, it stays at 0 \u00b0C, so the heat is its mass times the latent heat. Before I choose a formula, I would ask whether something gets warmer or melts.',
+        keys: ['Melting snow stays at 0 \u00b0C, so the heat is mass times latent heat', 'A way to notice it, for example asking whether it gets warmer or melts'] } }
   ];
 })();

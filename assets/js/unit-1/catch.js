@@ -48,7 +48,9 @@
         { say: '400 divided by 100 is 4. So it takes four small pizzas.', box: 'n = 4.00', face: 'open' },
         { say: 'You can see it on the boxes. The big one is twice as wide, and also twice as long. So four small boxes cover it.', draw: 'four', note: '"twice as wide, twice as long: 4 times"' }
       ],
-      check: ['Length or area?', 'Ask what the question is about: a length, an area or a volume. Twice as wide and twice as long means four times the area.'] },
+      check: ['Length or area?', 'Ask what the question is about: a length, an area or a volume. Twice as wide and twice as long means four times the area.'],
+      tell: { model: 'The professor divided the two diameters, but how much pizza you get depends on the area. The area goes with the radius squared, so twice as wide means four times as much. Before I divide, I would ask whether the question is about a length or an area.',
+        keys: ['Twice as wide means four times the area, because the area goes with the radius squared', 'A way to notice it, for example asking if the question is about length or area'] } },
 
     { id: 'gold', level: 2, title: 'A stack of gold leaf',
       ask: 'Gold leaf is gold that was hammered until it is extremely thin. One leaf is 0.125 \u00b5m thick. A plastic card is 0.750 mm thick. How many leaves of gold make a stack that is as thick as the card?',
@@ -80,7 +82,9 @@
         { say: '750 divided by 0.125 is 6,000. So the stack has 6,000 leaves of gold.', box: 'n = [750 #mm | 0.125 #mm] = 6,000', face: 'open' },
         { say: 'It is like money. One dollar is a hundred cents. The less a coin is worth, the more of them you need.', note: '"smaller unit: bigger number"' }
       ],
-      check: ['Smaller unit, bigger number', 'When you change to a smaller unit, the number has to get bigger. If it got smaller, you went the wrong way.'] },
+      check: ['Smaller unit, bigger number', 'When you change to a smaller unit, the number has to get bigger. If it got smaller, you went the wrong way.'],
+      tell: { model: 'It takes 1,000 micrometers to fill one millimeter, so the professor should have multiplied by a thousand, not divided. In my own work, I would look at the number after every change of units. A smaller unit needs a bigger number.',
+        keys: ['One millimeter is 1,000 micrometers, so you have to multiply by a thousand, not divide', 'A way to notice it, for example checking that the smaller unit has the bigger number'] } },
 
     { id: 'stickers', level: 2, title: 'A door full of stickers',
       ask: 'A door is 0.900 m wide and 2.00 m high. You want to cover one side of it with square stickers, side by side and without gaps. Each sticker is 5.00 cm wide and 5.00 cm high. How many stickers do you need?',
@@ -114,7 +118,9 @@
         { say: '18,000 divided by 25 is 720. So you need 720 stickers.', box: 'n = [18,000 cm^2 | 25.0 cm^2] = 720', face: 'open' },
         { say: 'Count them on the door. There is room for 18 stickers in a row, and there are 40 rows. 18 times 40 is 720. It fits.', draw: 'grid', note: '"18 in a row, 40 rows"' }
       ],
-      check: ['Square the factor, too', 'When you change the unit of an area, the factor counts twice. When you change the unit of a volume, it counts three times.'] },
+      check: ['Square the factor, too', 'When you change the unit of an area, the factor counts twice. When you change the unit of a volume, it counts three times.'],
+      tell: { model: 'The professor used the factor of a hundred only once. But a square meter is 100 cm wide and also 100 cm high, so it has 10,000 square centimeters. When a unit is squared, I would square the factor, too.',
+        keys: ['One square meter is 100 cm times 100 cm, so the hundred counts twice', 'A way to notice it, for example checking whether the unit is squared'] } },
 
     { id: 'train', level: 3, title: 'How fast is it, really?',
       ask: 'A toy train runs at a steady speed. It covers 3.00 m, give or take 0.03 m, in 4.00 s, give or take 0.20 s. How fast is it, and by how much can this speed be off in the worst case? Use percent uncertainties.',
@@ -148,6 +154,8 @@
         { say: '6 percent of 0.75 is 0.045. So the speed can be off by 0.045 meters per second.', box: '"off by" = 6% * 0.750 m/s = 0.045 m/s', face: 'open' },
         { say: 'So my honest answer is 0.75 meters per second, give or take 0.045. It is less certain than the distance, and less certain than the time.', note: 'v = 0.750 m/s +- 0.045 m/s' }
       ],
-      check: ['Doubts add up', 'When you multiply or divide measured numbers, their percent uncertainties add up in the worst case. The result is less certain than each of them.'] }
+      check: ['Doubts add up', 'When you multiply or divide measured numbers, their percent uncertainties add up in the worst case. The result is less certain than each of them.'],
+      tell: { model: 'The professor subtracted the two percentages. But a longer distance and a shorter time both make the speed higher, so in the worst case, the percentages add up. I would check that my result has the biggest percent uncertainty of all.',
+        keys: ['The percent uncertainties add up in the worst case, even when you divide', 'A way to notice it, for example checking that the result has the biggest percent uncertainty'] } }
   ];
 })();

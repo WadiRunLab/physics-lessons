@@ -19,7 +19,7 @@
 
   L.catches['chapter-28'] = [
     { id: 'cookie', level: 1, title: 'A cookie from a spaceship',
-      ask: 'A spaceship flies past a space station at 0.700 c. The pilot throws a cookie forward, at 0.500 c measured on board. How fast is the cookie, measured from the station?',
+      ask: 'A spaceship flies past a space station at 0.700\u00a0*c*. The pilot throws a cookie forward, at 0.500\u00a0*c* measured on board. How fast is the cookie, measured from the station?',
       sketch: { w: 400, h: 208, still: 2.6,
         station: (p, t) => {
           stars(p, t, [[24, 28], [92, 62], [150, 24], [206, 74], [30, 98], [384, 124], [338, 194], [232, 22]]);
@@ -52,10 +52,12 @@
         { say: '1.2 divided by 1.35 is 0.889. So the cookie flies at 0.889 times the speed of light.', box: 'u = [0.700 c + 0.500 c | 1.35] = 0.889 c', face: 'open' },
         { say: 'That is faster than the ship, and still slower than light. Now they see it coming, and there is time to get some milk.', draw: 'milk', note: '0.700 c < 0.889 c < 1.00 c' }
       ],
-      check: ['Nothing overtakes light', 'When a speed comes out larger than c, something is wrong. Often it is a rule that is only good for slow things.'] },
+      check: ['Nothing overtakes light', 'When a speed comes out larger than c, something is wrong. Often it is a rule that is only good for slow things.'],
+      tell: { model: 'Adding the speeds only works for slow things like trains. Close to the speed of light, the sum is too big, so here it has to be divided by 1.35. In my homework, I would ask whether my answer is faster than light.',
+        keys: ['Adding speeds is only good for slow things, not close to the speed of light', 'A way to notice it, for example seeing that the cookie is faster than light'] } },
 
     { id: 'cat', level: 2, title: 'A cat goes to space',
-      ask: 'A cat flies out into space and back again, always at 0.800 c. On the clocks of the Earth, the trip takes 10.0 years. How much older is the cat when it comes home? Leave out the time for turning around.',
+      ask: 'A cat flies out into space and back again, always at 0.800\u00a0*c*. On the clocks of the Earth, the trip takes 10.0 years. How much older is the cat when it comes home? Leave out the time for turning around.',
       sketch: { w: 400, h: 208, still: 2.4,
         earth: (p, t) => {
           stars(p, t, [[24, 30], [84, 20], [150, 32], [214, 18], [286, 26], [382, 118], [20, 92], [236, 118]]);
@@ -90,10 +92,12 @@
         { say: 'At home, 10 years have passed. Now its little sister is the older one.', draw: 'away' },
         { say: 'Stretched time means that a moving clock needs longer for every tick. So it counts fewer years.', note: '"slow clock, fewer years"' }
       ],
-      check: ['Whose clock shows less?', 'The clock that travels and comes back shows less time. So write down whose time you know, and whose time you look for.'] },
+      check: ['Whose clock shows less?', 'The clock that travels and comes back shows less time. So write down whose time you know, and whose time you look for.'],
+      tell: { model: 'The cat travels, so its clock ticks slowly and shows less time than the clocks on Earth. That is why the 10.0 years have to be divided by gamma, not multiplied. I would first write down whose clock travels, and expect fewer years on that clock.',
+        keys: ['The traveling clock shows less time, so the 10.0 years are divided by gamma', 'A way to notice it, for example asking whose clock travels and shows less time'] } },
 
     { id: 'carpet', level: 2, title: 'A flying carpet',
-      ask: 'At rest, a carpet is 2.50 m long and 1.60 m wide. It can fly. It races past you at 0.600 c, in the direction of its length. How large is its area, measured by you?',
+      ask: 'At rest, a carpet is 2.50 m long and 1.60 m wide. It can fly. It races past you at 0.600\u00a0*c*, in the direction of its length. How large is its area, measured by you?',
       sketch: { w: 400, h: 212, still: .2,
         sky: (p, t) => { p.c('s'); [[78, 24, 54], [196, 18, 42], [322, 30, 58], [6, 22, 46]].forEach(([x, y, w]) => { const u = ((x - t * 38) % 470 + 470) % 470 - 36; only(p, a => a > 4 && a < 396, q => q.c('s').cloud(u, y + 6, w)); }); p.c('k').l(6, 204, 66, 204, 1.2).man(26, 204, 74, { arms: [-24, 128 + 8 * Math.sin(t * 5)] }).t('"you"', 43, 184, { s: 16 }); },
         carpet: (p, t) => {
@@ -129,10 +133,12 @@
         { say: 'So the width is still 1.6 meters. 2 times 1.6 is 3.2 square meters.', box: '"area" = (2.00 m)(1.60 m) = 3.20 m^2', face: 'open' },
         { say: 'Only the length along the motion shrinks. So a fast ball is flat like a pancake. It is not a small ball.', draw: 'past', note: '"only along the motion"' }
       ],
-      check: ['In which direction does it move?', 'Only the length along the motion gets shorter. Everything across the motion stays as it is.'] },
+      check: ['In which direction does it move?', 'Only the length along the motion gets shorter. Everything across the motion stays as it is.'],
+      tell: { model: 'The professor made the width shorter, too. But the width goes across the motion, so it stays 1.60 m, and only the length along the motion shrinks. I would draw an arrow for the motion and shorten only what points along it.',
+        keys: ['The width goes across the motion, so it does not get shorter', 'A way to notice it, for example drawing an arrow for the motion first'] } },
 
     { id: 'rice', level: 3, title: 'The fastest grain of rice',
-      ask: 'A grain of rice has a mass of 2.00\u00a0\u00d7\u00a010^{\u22125}\u00a0kg. Suppose that you could bring it to 0.950 c. How much kinetic energy would it have then? (*c* = 3.00\u00a0\u00d7\u00a010^{8}\u00a0m/s)',
+      ask: 'A grain of rice has a mass of 2.00\u00a0\u00d7\u00a010^{\u22125}\u00a0kg. Suppose that you could bring it to 0.950\u00a0*c*. How much kinetic energy would it have then? (*c* = 3.00\u00a0\u00d7\u00a010^{8}\u00a0m/s)',
       sketch: { w: 400, h: 208, still: 2.5,
         /* a race: when the light is at the end, the grain has made 0.95 of the way */
         race: (p, t) => {
@@ -171,6 +177,8 @@
         { say: 'That is almost 5 times as much as before. Close to the speed of light, every bit of speed costs more and more energy.', draw: 'bars' },
         { say: 'One half m v squared is good for cars, trains and rockets. They are all slow. This grain of rice is not.', note: '"slow things:" KE = #h m v^2' }
       ],
-      check: ['How close to the speed of light?', 'Below a tenth of c, the old rules are off by one percent at most. Above that, momentum and kinetic energy need gamma.'] }
+      check: ['How close to the speed of light?', 'Below a tenth of c, the old rules are off by one percent at most. Above that, momentum and kinetic energy need gamma.'],
+      tell: { model: 'The old formula \u00bd*mv*^{2} is only good for slow things. At 0.950 *c*, we need (*\u03b3*\u00a0\u2212\u00a01)*mc*^{2}, and that is almost 5 times as much. Before I choose a formula, I would compare the speed with *c*.',
+        keys: ['The old formula \u00bd*mv*^{2} is only good for slow things, so we need gamma here', 'A way to notice it, for example comparing the speed with *c* before choosing a formula'] } }
   ];
 })();

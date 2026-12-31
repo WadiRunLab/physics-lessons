@@ -6,7 +6,7 @@ Students make a guess, run the experiment in the browser, solve problems with th
 
 In every lesson there is also a whiteboard: Prof. Hammouri solves six problems, from easy to hard. Everything is written and drawn by hand and explained out loud, with a question now and then. After that, students solve the same problem with their own numbers.
 
-There is also a game, Catch the professor: four more problems on the whiteboard, and in each one the cartoon makes one mistake on purpose. Students tap the line where it happens and help to fix it. Each round ends with a check that finds the same kind of mistake in their own work.
+There is also a game, Catch the professor: four more problems on the whiteboard, and in each one the cartoon makes one mistake on purpose. Students tap the line where it happens and help to fix it. Each round ends with a check that finds the same kind of mistake in their own work. For extra credit, students explain each mistake in their own words, compare with a good answer, and save a report.
 
 Every chapter ends with twelve questions, from easy to challenging: concepts, numbers and answers in words, most of them with a drawing. Each student has different numbers. A number counts as right when it is within 5% of the exact answer. Every set is worth 30 points, and the points go into a report of its own.
 

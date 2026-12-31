@@ -51,7 +51,9 @@
         { say: 'That is not much. It warms the mango by about a tenth of a degree Celsius.' },
         { say: 'More mango has to mean more energy. With my mistake, it was the other way around.', note: '"more mango, more energy"' }
       ],
-      check: ['Read the unit out loud', 'Joules per kilogram means joules for each kilogram. When you say it like that, you hear what to do with the mass.'] },
+      check: ['Read the unit out loud', 'Joules per kilogram means joules for each kilogram. When you say it like that, you hear what to do with the mass.'],
+      tell: { model: 'The professor divided by the mass. But the dose is the energy for each kilogram, so it has to be multiplied by the mass, and that is 200 J. In my homework, I would check that a bigger mass takes in more energy.',
+        keys: ['The dose is the energy for each kilogram, so we multiply by the mass', 'A way to notice it, for example asking whether more mango means more energy'] } },
 
     { id: 'dominoes', level: 2, title: 'A chain of dominoes',
       ask: 'In a chain reaction, one thing sets off two, and these two set off four. You build that with dominoes: every domino knocks over two new ones. One domino falls at the start. How many fall in step 10?',
@@ -84,7 +86,9 @@
         { say: 'In step 10, it is 2 to the power of 10. So 1,024 dominoes fall, all in one step. That takes more than a coffee break.', box: 'N = 2^{10} = 1,024', face: 'open' },
         { say: 'With 2 and 4, both rules fit. Only step 3 shows the difference. So do not trust a rule after two steps.', note: '"2, 4, 8, 16, 32, ..."' }
       ],
-      check: ['Two more, or two times?', 'When something grows, write down the first four steps. Then you see whether you add the same number each time, or multiply by it.'] },
+      check: ['Two more, or two times?', 'When something grows, write down the first four steps. Then you see whether you add the same number each time, or multiply by it.'],
+      tell: { model: 'Every domino knocks over two new ones, so the number doubles in every step. The professor only added 2 each time, but it is 2 to the power of *n*. I would write down a few more steps, because 2 and 4 alone fit both rules.',
+        keys: ['The number doubles in every step, so it is 2 to the power of *n*', 'A way to notice it, for example writing down a few more steps'] } },
 
     { id: 'pellet', level: 2, title: 'One small pellet of fuel',
       ask: 'A pellet of fuel for a reactor is about as small as the eraser on a pencil. It holds 0.350 g of uranium-235. How much energy comes out when all of these nuclei split? Each one gives 200 MeV. (1 MeV = 1.60 \u00d7 10^{\u221213} J. Avogadro\u2019s number is 6.02 \u00d7 10^{23} for each mole.)',
@@ -118,7 +122,9 @@
         { say: 'Times the energy of one nucleus, that is 2.87 times 10 to the 10 joules. That is still about as much heat as from a ton of coal.', box: 'E = N E_1 = (8.97 * 10^{20})(3.20 * 10^{-11} J) = 2.87 * 10^{10} J', face: 'open', draw: 'coal' },
         { say: 'In my wrong line, the grams were gone. When a unit disappears without a reason, look again.', note: '"where did the grams go?"' }
       ],
-      check: ['A mole or a gram?', 'Avogadro\u2019s number counts the atoms in one mole, not in one gram. So turn the grams into moles first.'] },
+      check: ['A mole or a gram?', 'Avogadro\u2019s number counts the atoms in one mole, not in one gram. So turn the grams into moles first.'],
+      tell: { model: 'The professor treated 0.350 g like 0.350 moles. But one mole of uranium-235 has a mass of 235 g, so the grams have to be divided by 235 g first. I would keep the units in every line and see whether the grams cancel.',
+        keys: ['Avogadro\u2019s number is for one mole, so the grams have to become moles first', 'A way to notice it, for example checking whether the grams really cancel'] } },
 
     { id: 'moonfuel', level: 3, title: 'Fuel from the Moon',
       ask: 'In the dust of the Moon, there is helium-3. One day, it could be fuel for fusion: an atom of deuterium (2.014102 u) and one of helium-3 (3.016029 u) become one of helium-4 (4.002602 u) and one of ordinary hydrogen (1.007825 u). How much energy comes out? (1 u is worth 931.5 MeV.)',
@@ -152,6 +158,8 @@
         { say: 'Times 931.5, that is 18.4 million electron volts.', box: 'E = (0.019704 u)(931.5 MeV/u) = 18.4 MeV', face: 'open' },
         { say: 'Three protons go in, and three have to come out. In my line, there were only two. Protons do not disappear like that.', note: '"3 protons in, 3 protons out"' }
       ],
-      check: ['Count before and after', 'In a nuclear reaction, count the nucleons and the charges, before and after. Both sums have to be the same.'] }
+      check: ['Count before and after', 'In a nuclear reaction, count the nucleons and the charges, before and after. Both sums have to be the same.'],
+      tell: { model: 'The hydrogen was missing. It comes out of the reaction together with the helium-4, so both masses have to be added. I would count the nucleons: 5 go in, so 5 have to come out, and helium-4 has only 4.',
+        keys: ['The hydrogen comes out, too, so its mass has to be added', 'A way to notice it, for example counting the protons or nucleons before and after'] } }
   ];
 })();

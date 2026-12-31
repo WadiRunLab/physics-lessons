@@ -45,7 +45,9 @@
         { say: '1.5 minus 0.2 is 1.3. So the penguin gets 1.3 volts.', box: 'V = 1.50 V - 0.200 V = 1.30 V', face: 'open' },
         { say: 'The more current the penguin takes, the more volts stay inside the battery.', note: '"more current, fewer volts outside"' }
       ],
-      check: ['A battery that works shows less', 'While a battery feeds something, the voltage between its ends is smaller than its emf. If yours is bigger, look at the sign.'] },
+      check: ['A battery that works shows less', 'While a battery feeds something, the voltage between its ends is smaller than its emf. If yours is bigger, look at the sign.'],
+      tell: { model: 'The professor added the voltage of the inner resistance to the emf. But while a current flows, the battery keeps 0.200 V for itself, so the penguin gets only 1.30 V. I would compare my result with the emf, because a battery in use always gives less.',
+        keys: ['The inner resistance takes volts away, so the voltage is less than the emf', 'A way to notice it, for example comparing the voltage with the emf'] } },
 
     { id: 'tug', level: 2, title: 'Electric tug of war',
       ask: 'Two friends each turn the crank of a small generator. One generator has an emf of 9.00 V, and the other one has an emf of 6.00 V. Both are in one loop with a lamp, and they push against each other. The lamp has a resistance of 5.00 \u03a9, and nothing else in the loop has any resistance. How big is the current?',
@@ -73,9 +75,11 @@
       right: [
         { say: '9 minus 6 is 3 volts.', w: 'V = 9.00 V - 6.00 V = 3.00 V' },
         { say: 'And 3 divided by 5 is 0.6. So the current is only 0.6 amps.', box: 'I = [3.00 V | 5.00 #O] = 0.600 A', face: 'open' },
-        { say: 'And if both friends turn equally fast? 9 minus 9 is zero, and the lamp goes dark. My first line could not explain that.', note: '9.00 V - 9.00 V = 0 V' }
+        { say: 'And if both sides push with 9 volts? 9 minus 9 is zero, and the lamp goes dark. My first line could not explain that.', note: '9.00 V - 9.00 V = 0 V' }
       ],
-      check: ['Once around the loop', 'Go once around the circuit. Whatever pushes with you counts plus. Whatever pushes against you counts minus.'] },
+      check: ['Once around the loop', 'Go once around the circuit. Whatever pushes with you counts plus. Whatever pushes against you counts minus.'],
+      tell: { model: 'Only the stronger generator was counted. But the weaker one pushes against it and takes 6.00 V away, so only 3.00 V is left to drive the current. I would go around the loop once and write a plus or a minus next to every emf.',
+        keys: ['The weaker generator pushes back, so the two emfs have to be subtracted', 'A way to notice it, for example going once around the loop with plus and minus'] } },
 
     { id: 'snow', level: 2, title: 'A tree and a snowman',
       ask: 'A wire brings 6.00 A to a junction. One path goes through the lights on a tree (1.00 \u03a9), and the other one goes through the lights on a snowman (2.00 \u03a9). Then the two paths meet again. How big is the current through the lights on the tree?',
@@ -109,7 +113,9 @@
         { say: 'The tree gets two of them. That is 4 amps.', box: 'I_1 = 2.00 * 2.00 A = 4.00 A', face: 'open', draw: 'parts' },
         { say: 'I check the voltage. 4 times 1 is 4 volts, and 2 times 2 is 4 volts, too. It fits.', note: '(4.00 A)(1.00 #O) = (2.00 A)(2.00 #O)' }
       ],
-      check: ['Look at both paths', 'A current splits into equal halves only when both paths have the same resistance. More of it goes where the resistance is smaller.'] },
+      check: ['Look at both paths', 'A current splits into equal halves only when both paths have the same resistance. More of it goes where the resistance is smaller.'],
+      tell: { model: 'The current does not split into halves, because the paths have different resistances. Both paths have the same voltage, so the tree, with half the resistance, gets twice as much current as the snowman. I would multiply current and resistance for each path and check that the voltages are equal.',
+        keys: ['More current goes through the smaller resistance, so the current does not split in half', 'A way to notice it, for example calculating the voltage of each path'] } },
 
     { id: 'fish', level: 3, title: 'The fish with a lamp',
       ask: 'A toy fish has a lamp on its head. A capacitor of 100 \u00b5F keeps it glowing. At the start, the capacitor has 6.00 V. Then it drains through a resistance of 100 k\u03a9. How big is its voltage after 20.0 s?',
@@ -142,6 +148,8 @@
         { say: '36.8 percent of 2.21 is 0.813. So the capacitor still has 0.813 volts.', box: 'V = 0.368 * 2.21 V = 0.813 V', face: 'open', draw: 'curve' },
         { say: 'First it lost 3.79 volts, and then only 1.4. The less there is, the less it loses.', note: '2.21 V - 0.81 V = 1.40 V' }
       ],
-      check: ['Same part, not same amount', 'While a capacitor drains through a resistor, it loses the same part of its voltage in every time constant. So it gets closer and closer to zero, but never below.'] }
+      check: ['Same part, not same amount', 'While a capacitor drains through a resistor, it loses the same part of its voltage in every time constant. So it gets closer and closer to zero, but never below.'],
+      tell: { model: 'The professor took away the same 3.79 V again. But in every time constant, the capacitor loses the same part of what is left, so 0.813 V is still there. I would check the sign of my result, because the voltage cannot go below zero here.',
+        keys: ['In every time constant, the capacitor loses the same part of what is left', 'A way to notice it, for example checking that the voltage stays above zero'] } }
   ];
 })();

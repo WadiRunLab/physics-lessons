@@ -53,7 +53,9 @@
         { say: '0.2 times 0.2 is 0.04. I divide by 0.01, and that is 4 volts.', box: 'V = (0.200 H) [0.200 A | 0.0100 s] = 4.00 V', face: 'open' },
         { say: 'Half an amp that stays the same makes no voltage at all in this coil. It only works against a change.', note: '#D "asks: how much does it change?"' }
       ],
-      check: ['How much, or how much more?', 'A delta asks for a change. So take the new value minus the old one, not the new value alone.'] },
+      check: ['How much, or how much more?', 'A delta asks for a change. So take the new value minus the old one, not the new value alone.'],
+      tell: { model: 'The professor used the new current, not how much it grew. A coil only works against a change, so delta *I* is the new current minus the old one, 0.200 A. Whenever I see a delta, I would look for two values and subtract them.',
+        keys: ['Only the change in the current counts, the new value minus the old one', 'A way to notice it, for example looking for two values at every delta'] } },
 
     { id: 'podcast', level: 2, title: 'The podcast by the street',
       ask: 'You record a podcast next to a street. In front of your window, a truck waits at a red light, and its engine rumbles at 20.0 Hz. A capacitor in the wire of the microphone should keep the rumble out. For the rumble, its reactance is 10,000 \u03a9. How big is it for a tone of 2,000 Hz in your voice?',
@@ -85,7 +87,9 @@
         { say: 'A hundredth of 10,000 ohms is 100 ohms. Your voice gets through, and the truck stays outside.', box: 'X_2 = (0.0100)(10,000 #O) = 100 #O', face: 'open' },
         { say: 'My line was not nonsense. It is the rule for a coil. I only had the wrong part in mind.', note: '"coil: X grows with f.  capacitor: X shrinks"' }
       ],
-      check: ['Coil or capacitor?', 'Say first which part it is. A coil holds fast changes back, a capacitor holds slow ones back.'] },
+      check: ['Coil or capacitor?', 'Say first which part it is. A coil holds fast changes back, a capacitor holds slow ones back.'],
+      tell: { model: 'That was the rule for a coil, but the part in the wire is a capacitor. A capacitor lets fast changes through more easily, so for the higher tone, its reactance gets smaller, down to 100 \u03a9. I would write the name of the part next to every reactance.',
+        keys: ['A capacitor lets fast changes through, so its reactance gets smaller at a higher frequency', 'A way to notice it, for example asking whether it is a coil or a capacitor'] } },
 
     { id: 'creek', level: 2, title: 'Power from the creek',
       ask: 'A water wheel in a creek drives a small generator. From this generator, the first coil of a transformer gets an alternating voltage of 12.0 V and a current of 5.00 A. The second coil has 120 V for the lamps in a tree house. Nothing gets lost in the transformer. How big is the current in the second coil?',
@@ -119,7 +123,9 @@
         { say: '60 watts divided by 120 volts is half an amp.', box: 'I_s = [60.0 W | 120 V] = 0.500 A', face: 'open' },
         { say: 'A transformer only trades. 10 times the voltage, a tenth of the current. 10 times both would be energy out of nothing.', note: '"power in = power out"' }
       ],
-      check: ['Power in, power out', 'No machine gives more energy than it gets. If your result says so, go back and look for the mistake.'] },
+      check: ['Power in, power out', 'No machine gives more energy than it gets. If your result says so, go back and look for the mistake.'],
+      tell: { model: 'The current cannot also get 10 times as big, or power would come out of nothing. With no losses, as much power comes out as goes in, so at 10 times the voltage, the current is only a tenth. I would multiply voltage and current on both sides and compare.',
+        keys: ['The same power goes in and comes out, so more voltage means less current', 'A way to notice it, for example comparing the power of both coils'] } },
 
     { id: 'theater', level: 3, title: 'The light in the old theater',
       ask: 'An old theater dims its stage light with a big coil. The lamp has a resistance of 30.0 \u03a9. The coil is in series with it and has an inductance of 0.106 H. The voltage is 120 V, at 60.0 Hz. How big is the current? Leave out the resistance of the coil.',
@@ -153,6 +159,8 @@
         { say: '120 divided by 50 is 2.4 amps. Now I can see who is singing.', box: 'I = [120 V | 50.0 #O] = 2.40 A', face: 'open' },
         { say: 'When the voltage at the lamp is at its highest, the voltage at the coil is zero. They take turns. So 30 and 40 is less than 70.', note: '"30 and 40 is 50, as in a triangle"' }
       ],
-      check: ['Can I add them?', 'Before you add two numbers, ask whether they have the same direction and the same moment. If not, think of a triangle.'] }
+      check: ['Can I add them?', 'Before you add two numbers, ask whether they have the same direction and the same moment. If not, think of a triangle.'],
+      tell: { model: 'The professor added the lamp and the coil like two resistors. But their voltages peak a quarter of a cycle apart, so they add like the sides of a right triangle, and *Z* is only 50.0 \u03a9. Before adding, I would ask whether both voltages peak at the same moment.',
+        keys: ['The lamp and coil add like the sides of a right triangle, not like two resistors', 'A way to notice it, for example asking whether both voltages peak at the same moment'] } }
   ];
 })();

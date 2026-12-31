@@ -48,7 +48,9 @@
         { say: 'The melon has 5 times the mass. So the lever arm of the small weight is 5 times as long. That is 20 centimeters.', box: 'r_2 = (4.00 cm) [1.50 kg | 0.300 kg] = 20.0 cm', face: 'open', draw: 'hang' },
         { say: 'And now I compare both sides. 1.5 times 4 is 6. And 0.3 times 20 is 6, too. With my mistake, that would not fit.', note: '(1.50 kg)(4.00 cm) = (0.300 kg)(20.0 cm)' }
       ],
-      check: ['The lighter one sits farther out', 'When two weights balance, the lighter one has the longer lever arm. Put your result into both sides and compare.'] },
+      check: ['The lighter one sits farther out', 'When two weights balance, the lighter one has the longer lever arm. Put your result into both sides and compare.'],
+      tell: { model: 'The professor hung the lighter weight closer to the hook. But the two torques have to cancel, so the lighter weight needs the longer lever arm. To check, I would compare mass times distance on both sides.',
+        keys: ['The lighter weight needs the longer lever arm, so that the two torques cancel', 'A way to notice it, for example comparing mass times distance on both sides'] } },
 
     { id: 'bridge', level: 2, title: 'The drawbridge of the castle',
       ask: 'The drawbridge of a castle is 4.00 m long and lies level. A chain pulls at its far end with 2,000 N. The angle between the chain and the bridge is 30.0\u00b0. How big is the torque of the chain around the hinges?',
@@ -80,7 +82,9 @@
         { say: '2 times 2,000 is 4,000 newton meters.', box: '#T = (2.00 m)(2,000 N) = 4,000 N#.m', face: 'open' },
         { say: 'With the cosine, a chain that lies flat on the bridge would lift best. But that one would only pull at the hinges.', note: '"angle 0: no torque"' }
       ],
-      check: ['What if the angle were zero?', 'Try 0 degrees and 90 degrees. When the answer is strange there, you may have mixed up sine and cosine.'] },
+      check: ['What if the angle were zero?', 'Try 0 degrees and 90 degrees. When the answer is strange there, you may have mixed up sine and cosine.'],
+      tell: { model: 'The lever arm needs the sine, not the cosine. It is the shortest distance from the hinges to the chain, and when the chain lies flat, this distance is zero. So I would try an angle of zero and see if my torque is zero, too.',
+        keys: ['The lever arm needs the sine, because it is the shortest distance to the chain', 'A way to notice it, for example trying it with a chain that lies flat'] } },
 
     { id: 'well', level: 2, title: 'The frog in the well',
       ask: 'A frog sits in the bucket of an old well. You turn the crank and bring the bucket up by 6.00 m, at a steady speed. The bucket, the water and the frog have a mass of 10.0 kg together. The handle of the crank is 0.400 m from the axle, and the rope is 0.100 m from it. How much work do you do? Leave out friction and the mass of the rope.',
@@ -111,7 +115,9 @@
         { say: '24.5 times 24 is 588 joules.', box: 'W = (24.5 N)(24.0 m) = 588 J', face: 'open' },
         { say: 'That is exactly what the bucket gets. A machine can save force, but it never saves work.', note: 'w h = (98.0 N)(6.00 m) = 588 J' }
       ],
-      check: ['No machine gives work for free', 'A machine never puts out more work than you put in. So compare the two at the end.'] },
+      check: ['No machine gives work for free', 'A machine never puts out more work than you put in. So compare the two at the end.'],
+      tell: { model: 'The force acts at the handle, but the professor used the distance that the bucket moves. The hand moves on a bigger circle, so it goes 4 times as far. At the end, I would check that the bucket does not get more energy than I put in.',
+        keys: ['The hand moves farther than the bucket, so its own distance counts for the work', 'A way to notice it, for example comparing the work in with the work out'] } },
 
     { id: 'gate', level: 3, title: 'The gate at the parking lot',
       ask: 'The gate at a parking lot is an even beam, 5.00 m long, with a mass of 20.0 kg. It turns around a post that is 1.00 m from its left end. On the left end hangs a counterweight. How heavy does it have to be, in newtons, so that the beam is in balance?',
@@ -144,6 +150,8 @@
         { say: '196 times 1.5, divided by 1. The counterweight has to be 294 newtons.', box: 'w_2 = (196 N) [1.50 m | 1.00 m] = 294 N', face: 'open' },
         { say: 'Imagine the post in the middle of the beam. There it needs no counterweight at all. But my line would still ask for one.', note: '"post in the middle: "r_1 = 0 m' }
       ],
-      check: ['Measure from the pivot', 'Every lever arm starts at the pivot, the point around which the thing turns. Find this point first.'] }
+      check: ['Measure from the pivot', 'Every lever arm starts at the pivot, the point around which the thing turns. Find this point first.'],
+      tell: { model: 'The 2.50 m was measured from the left end. But the gate turns around the post, so the lever arm starts there and is only 1.50 m. In my own drawing, I would mark the pivot first and measure every distance from it.',
+        keys: ['The lever arm of the beam starts at the post, not at the left end', 'A way to notice it, for example marking the pivot in the drawing first'] } }
   ];
 })();
