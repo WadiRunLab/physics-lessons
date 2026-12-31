@@ -61,10 +61,7 @@
       const at = stop && stop.id, get = id => this.stops.find(s => s.id === id), open = id => at !== id && !L.tally(get(id)).finished, weak = V.weakest(W); if (at === 'exam') return null;
       return !at && open('scan') ? get('scan') : weak && at !== 'chain' ? get('u' + of(weak).n) : get(open('chain') ? 'chain' : 'exam');
     },
-    hero: wall, cover(g, w, h) {
-      g.fillStyle = '#06070e'; g.fillRect(0, 0, w, h); const n = 13, cx = w / 2, cy = h * .53, r = Math.min(w * .4, h * .4); D.glow(g, cx, cy, r * 1.2, [111, 227, 255], .22);
-      for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * D.TAU / n, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r, c = L.rgb(430 + i * 18); D.line(g, cx, cy, x, y, 'rgba(' + c.join(',') + ',.4)', Math.max(1, w / 220)); D.glow(g, x, y, r * .34, c, .8); D.dot(g, x, y, r * .075, 'rgb(' + c.map(v => Math.round(v + (255 - v) * .45)).join(',') + ')'); } D.glow(g, cx, cy, r * .5, [255, 255, 255], .7); D.dot(g, cx, cy, r * .12, '#fff');
-    },
+    hero: wall,
     report(host, W) {
       const runs = V.runs(W).filter(r => r.end), last = runs[runs.length - 1], pct = r => Math.round(100 * r.right / r.of) + '%';
       host.append(el('h3', { text: 'Unit by unit' }), L.table('Results for each unit', ['Unit', 'Quick check', 'Training', 'Right on first try', 'Last test'], IDS.map(id => { const n = V.level(W, id), m = memo(W, 'u' + of(id).n, 'drill1'), log = (m.log || []).filter(q => q.q && (q.q.ok || q.q.shown)), e = last && last.by[id]; return [V.name(id), n == null ? '\u2013' : n + ' of 2', m.pts >= 10 ? '100%' : n === 2 ? 'not needed' : m.pts ? m.pts * 10 + '%' : '\u2013', log.length ? log.filter(q => q.q.ok && q.q.n === 1).length + ' of ' + log.length : '\u2013', e ? e[0] + ' of ' + e[1] : '\u2013']; })));
