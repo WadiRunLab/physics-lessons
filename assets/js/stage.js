@@ -17,6 +17,8 @@
     return n;
   };
   const el = L.el;
+  /* the way to the folder assets, also when a page is opened as a file */
+  L.base = ((document.currentScript || {}).src || '').replace(/js\/stage[^/]*$/, '');
   L.calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   L.icon = {
     tick: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -27,6 +29,9 @@
     play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>',
     out: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+
+  /* ---------- the two activities with pages of their own ---------- two cards for the start pages. id: the lesson, from: the way to its folder, where: its name, when the page shows more than one lesson */
+  L.playTeaser = (id, from, where) => id === 'review' ? null : el('section', { class: 'teaser duo' }, el('div', { class: 'map-in' }, el('div', { class: 'duo-in' }, [['race', 'Race the professor', 'You are the oryx. Every right answer brings you forward. Six quick questions, and no clock.', where ? 'Race: ' + where : 'Start a race'], ['ask', 'Raise your hand', 'Three questions that students really have. Prof. Hammouri answers them out loud, and if you like, a second time in another way.', where ? 'Ask: ' + where : 'Ask a question']].map(([f, name, text, go]) => el('a', { class: 'duo-card', href: from + f + '.html' }, el('img', { src: L.base + 'img/' + f + '.webp', alt: '', width: 540, height: 230, loading: 'lazy' }), el('span', { class: 'duo-text' }, el('b', { text: name }), el('span', { text }), el('span', { class: 'btn solid', text: go })))))));
 
   /* ---------- drawing ---------- */
   const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif', HEAD = '"DIN Alternate",Bahnschrift,"Segoe UI",Roboto,system-ui,sans-serif';

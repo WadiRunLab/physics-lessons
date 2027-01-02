@@ -8,6 +8,10 @@ In every lesson there is also a whiteboard: Prof. Hammouri solves six problems, 
 
 There is also a game, Catch the professor: four more problems on the whiteboard, and in each one the cartoon makes one mistake on purpose. Students tap the line where it happens and help to fix it. Each round ends with a check that finds the same kind of mistake in their own work. For extra credit, students explain each mistake in their own words, compare with a good answer, and save a report.
 
+In Race the professor, students are an Arabian oryx and run against the professor through Wadi Rum. Six quick questions, three answers each, no clock. A right answer brings them a meter forward, a wrong one a meter back, and every wrong answer says which mistake is behind it. Each race has new questions.
+
+In Raise your hand, students ask one of three questions that students really have in this chapter. Prof. Hammouri answers out loud while the drawing appears on the whiteboard. If that did not help, there is a second explanation that takes another way. Then a small question shows whether it clicked.
+
 Every chapter ends with twelve questions, from easy to challenging: concepts, numbers and answers in words, most of them with a drawing. Each student has different numbers. A number counts as right when it is within 5% of the exact answer. Every set is worth 30 points, and the points go into a report of its own.
 
 The lessons go with [OpenStax College Physics 2e](https://openstax.org/details/books/college-physics-2e), which is free online. They link to its sections. The text, the experiments and the problems are original.

@@ -1,0 +1,72 @@
+/* Raise your hand, Chapter 31: Radioactivity and the Nucleus. Three questions that students often have. Each one has two answers, so that the professor can explain it another way, and a small question at the end.
+   { id, q: the question, ways: [[step, ...], [step, ...]], check: { q, note, a: [[answer, what the professor says], ...] } }, the first answer is right.
+   A step: { say: the sentence, at: [from, to] the part of the sentence in which the drawing appears, draw: p => what is written on the board, live: (p, t) => what keeps moving from then on, first: 1 when it moves from the beginning }. The board is 600 wide and 360 high. */
+(function () {
+  'use strict';
+  const L = window.L, I = L.ink, TAU = Math.PI * 2, lim = (v, a, b) => Math.min(b, Math.max(a, v)), ease = u => u * u * (3 - 2 * u), part = (t, a, b) => ease(lim((t - a) / (b - a), 0, 1)); L.raises = L.raises || {};
+  const order = (n, name) => { const r = I.seed(name), a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* a nucleus: balls that touch, a plus for each proton, the neutrons are empty. list: 1 proton, 0 neutron, from the middle outward */
+  const SPOT = [[0, 0], [2, 0], [1, 1.732], [-1, 1.732], [-2, 0], [-1, -1.732], [1, -1.732], [4, 0], [3, 1.732], [2, 3.464], [0, 3.464], [-2, 3.464], [-3, 1.732], [-4, 0], [-3, -1.732], [-2, -3.464], [0, -3.464], [2, -3.464], [3, -1.732]], ball = (p, x, y, r, plus) => (plus ? p.charge(x, y, r, 1) : p.c('s').o(x, y, r)).c('k'), core = (p, x, y, r, list) => { list.forEach((k, i) => ball(p, x + SPOT[i][0] * r, y + SPOT[i][1] * r, r, k)); return p; };
+
+  /* ---------- 1: two half-lives ---------- each dot is a nucleus, 64 at the start. What decays in this half-life (3.9 s) goes out one by one, and more and more slowly, because fewer are left */
+  const CX = [84, 228, 372, 516], spot = (k, i) => [CX[k] - 40.25 + 11.5 * (i % 8), 272 - 25 * Math.floor(i / 8)], left = k => 64 / Math.pow(2, k), out = [0, 1, 2, 3].map(k => order(left(k), 'decay ' + k));
+  const column = (p, k, s) => { const h = 25 * left(k) / 8, x = CX[k] - 48; if (k) { p.c('k').t('"half-life"', (CX[k - 1] + CX[k]) / 2, 24, { s: 29, a: 'center' }).a(CX[k - 1] + 14, 50, CX[k] - 14, 50, { h: 13 }).c('s').dash(x, 284 - 2 * h, x + 96, 284 - 2 * h, 11).dash(x, 284 - 2 * h, x, 284 - h, 11).dash(x + 96, 284 - 2 * h, x + 96, 284 - h, 11); } p.c('b'); for (let i = 0; i < left(k); i++) p.dot(...spot(k, i), 3.3); return p.c('k').r4(x, 284 - h, 96, h).t(s, CX[k], 318, { s: 38, a: 'center' }); };
+  const fade = k => (p, t) => { const n = left(k); p.c('b').dot(...spot(k, 0), 3.3).c('o'); for (let i = 0; i < n; i++) if (t < .7 - 3.9 * Math.log2(1 - (out[k][i] + .5) / (2 * n))) p.dot(...spot(k, n + i), 3.3 * Math.min(1, t / .4 + .05)); };
+  const halves = [
+    { say: 'No, one quarter is still there. Each half-life takes only half of what you have.', at: [.02, .96], draw: p => column(p, 0, '100%') },
+    { say: 'In the first half-life, half of the nuclei decay. So 50 percent is left.', at: [0, .6], first: 1, draw: p => column(p, 1, '50%'), live: fade(1) },
+    { say: 'In the second one, half of the rest decays. Not half of what you had at the start. So 25 percent is left.', at: [0, .8], first: 1, draw: p => column(p, 2, '25%').c('r').w(1.2).el(CX[2], 318, 52, 27).w(1), live: fade(2) },
+    { say: 'Then 12.5 percent, and so on. Each time, the rest is cut in half.', at: [0, .6], first: 1, draw: p => column(p, 3, '12.5%'), live: fade(3) }
+  ];
+  const box = (p, x, n, s) => { p.c('b'); for (let i = 0; i < n; i++) p.dot(x + 14 + 12.4 * (i % 10), 168 - 24 * Math.floor(i / 10), 3.4); return p.c('k').r4(x, 80, 140, 104, 1.2).t(s, x + 70, 212, { s: 38, a: 'center' }); }, watch = (p, x, y, r) => p.c('k').o(x, y, r).l(x, y - r, x, y - r - 6, 1.6), hand = x => (p, t) => { const a = t * 1.1; p.c('r').l(x, 92, x + 15 * Math.sin(a), 92 - 15 * Math.cos(a), 1.2); };
+  const fresh = [
+    { say: 'Imagine a box with 1,000 nuclei. After one half-life, about 500 are left. I put them into a new box and give it to you.', at: [.06, .9], draw: p => { box(p, 22, 40, '1,000'); watch(p, 196, 92, 20).a(168, 140, 224, 140, { h: 14 }); box(p, 230, 20, '500'); }, live: hand(196) },
+    { say: 'You do not know how old they are. For you, it is a fresh sample.', at: [.1, .96], draw: p => p.c('o').cv([[300, 79], [276, 56], [262, 66], [272, 78], [300, 79], [326, 56], [340, 66], [328, 78], [300, 79]], false, 1.2).c('g').t('"for you: brand new"', 300, 30, { s: 34, a: 'center' }) },
+    { say: 'So after one more half-life, you find half of them, about 250. And that is one quarter of my 1,000.', at: [.04, .96], draw: p => { watch(p, 404, 92, 20).a(376, 140, 432, 140, { h: 14 }); box(p, 438, 10, '250').c('g').t('[250 | 1,000] = [1 | 4]', 300, 274, { s: 40, a: 'center' }); }, live: hand(404) },
+    { say: 'The nuclei do not know how old they are, either. That is why each half-life takes half of the rest.', at: [.02, .8], draw: p => p.c('r').t('"no nucleus knows its age"', 300, 336, { s: 36, a: 'center' }) }
+  ];
+
+  /* ---------- 2: when will this atom decay ---------- */
+  const wheel = (p, x) => p.c('k').o(x, 243, 43, 1.2).l(x, 200, x, 286).c('r').shade(x + 2, 213, 31, 60, 9).c('k'), turn = (p, t) => [136, 464].forEach((x, i) => { const a = t * 1.3 + i * 2; p.c('b').a(x - 12 * Math.sin(a), 243 + 12 * Math.cos(a), x + 34 * Math.sin(a), 243 - 34 * Math.cos(a), { h: 13, w: 1.4 }); });
+  const odds = [
+    { say: 'Nobody can tell you. An atom has no clock inside that says when.', at: [.3, .96], draw: p => { p.o(300, 74, 42, 1.2); for (let i = 0; i < 12; i++) { const a = i * TAU / 12; p.l(300 + 35 * Math.sin(a), 74 - 35 * Math.cos(a), 300 + 39 * Math.sin(a), 74 - 39 * Math.cos(a)); } p.l(300, 74, 300, 48, 1.3).l(300, 74, 318, 84, 1.3).c('r').l(254, 28, 346, 120, 1.9).l(346, 28, 254, 120, 1.9); } },
+    { say: 'Here are two atoms of radioactive iodine. One was made today. The other one is 100 days old.', at: [.04, .96], draw: p => { [136, 464].forEach((x, i) => { core(p, x, 66, 10.5, [1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]); p.t(i ? '"100 days old"' : '"made today"', x, 142, { s: 34, a: 'center' }); }); } },
+    { say: 'Their half-life is 8 days. So in the next 8 days, each of them has a 50 percent chance to decay. Atoms do not age.', at: [.02, .8], draw: p => { p.c('b').t('"half-life: 8 days"', 302, 180, { s: 30, a: 'center' }); [136, 464].forEach(x => wheel(p, x).c('r').t('"decays"', x + 49, 222, { s: 28 }).c('k').t('"stays"', x - 49, 272, { s: 28, a: 'right' })); p.c('k').t('=', 318, 246, { s: 64, a: 'center' }); }, live: turn },
+    { say: 'So for one atom, I only know the odds. For a million atoms, I know that about half will be gone by then.', at: [.06, .96], draw: p => p.c('b').t('"1 atom: the odds"', 20, 322, { s: 32 }).c('g').t('"1,000,000: about half"', 262, 322, { s: 32 }) }
+  ];
+  /* rain on 32 tiles: each drop falls on a tile by chance, wet or dry. One drop every 0.68 s, so about half of the tiles are wet when the professor speaks of it */
+  const DROP = .68, hit = (() => { const r = I.seed('rain on the terrace'); return Array.from({ length: 46 }, () => Math.floor(r() * 32)); })(), dry = Array.from({ length: 32 }, (_, i) => i).find(i => !hit.includes(i) && i % 8 > 1 && i % 8 < 6 && i > 7), tile = i => [22 + 44 * (i % 8), 118 + 44 * Math.floor(i / 8)];
+  const rain = (p, t) => { const q = Math.max(0, t - 2.8) % 36.49, n = Math.min(hit.length, Math.floor(q / DROP)), wet = new Set(hit.slice(0, n)); p.c('b'); wet.forEach(i => { const [x, y] = tile(i); p.w(1.5).shade(x + 4, y + 4, 36, 36, 8).w(1); }); if (n < hit.length) { const [x, y] = tile(hit[n]), u = (q / DROP) % 1; p.drop(x + 22, 84 + (y + 24 - 84) * u, 8); } p.c('k').t('"wet:"', 22, 328, { s: 34 }).t(wet.size + ' "of 32"', 104, 328, { s: 34 }); };
+  const tiles = [
+    { say: 'It begins to rain on a terrace. Which tile gets the next drop? Nobody can tell.', at: [0, .7], first: 1, draw: p => { [80, 198, 316].forEach((x, i) => p.cloud(x, 52 - 4 * (i % 2), 108)); for (let i = 0; i < 5; i++) p.l(22, 118 + 44 * i, 374, 118 + 44 * i, .8); for (let i = 0; i < 9; i++) p.l(22 + 44 * i, 118, 22 + 44 * i, 294, .8); p.c('b').t('"Which tile?"', 400, 60, { s: 32 }).c('r').t('"nobody knows"', 400, 100, { s: 31 }); }, live: rain },
+    { say: 'A tile that has been dry for a long time is not next in line. It has the same chance as every other tile.', at: [.04, .6], draw: p => { const [x, y] = tile(dry); p.c('r').w(1.6).el(x + 22, y + 22, 26, 25).w(1); } },
+    { say: 'Still, I can tell you when about half of the tiles are wet. With many of them, chance evens out.', at: [.04, .9], draw: p => p.c('b').t('"How many?"', 400, 164, { s: 32 }).c('g').t('"I can tell"', 400, 204, { s: 32 }) },
+    { say: 'It is the same with atoms, only that nothing has to hit them. One atom is chance. Many are a clock.', at: [.5, .98], draw: p => p.c('k').t('"1 atom: chance"', 398, 274, { s: 29 }).t('"many: a clock"', 398, 314, { s: 29 }).c('g').w(1.2).r4(386, 250, 208, 88).w(1) }
+  ];
+
+  /* ---------- 3: lighter than its parts ---------- helium-4: 2 x 1.007825 u + 2 x 1.008665 u - 4.002602 u = 0.0304 u. Iron-56: 26 x 1.007825 u + 30 x 1.008665 u = 56.46 u, the atom 55.93 u */
+  const FOUR = [[1, -1, -1], [0, 1, -1], [0, -1, 1], [1, 1, 1]], flash = (p, x, a, y) => { const u = Math.max(a, x - 84), v = Math.min(588, x); if (v - u > 4) p.c('v').wave(u, v, y, 11, 24, (u - x) / 24 * TAU, 1.2).c('k'); };
+  /* they come together and the energy leaves. At 16.5 s, when the professor speaks of it, the energy comes back and they separate */
+  const meet = (p, t) => { const q = t % 22.13, u = part(q, 1.4, 3.6) - part(q, 18.8, 21), d = 15 + 33 * (1 - u); FOUR.forEach(([k, a, b]) => ball(p, 120 + a * (d + 22 * (1 - u)), 74 + b * d * (1 - .2 * (1 - u)), 15, k)); flash(p, q < 10 ? 166 + 190 * (q - 3.5) : 672 - 190 * (q - 16.5), 166, 74); };
+  const scale = [
+    { say: 'Two protons and two neutrons come together. The strong force pulls them in, and energy flies away.', at: [.6, .96], first: 1, draw: p => p.c('v').t('"energy"', 300, 36, { s: 36, a: 'center' }), live: meet },
+    { say: 'Energy has mass. That is what Einstein found out.', at: [.02, .8], draw: p => p.t('E = mc^2', 494, 34, { s: 44, a: 'center' }) },
+    { say: 'So a little mass leaves with the energy, and the nucleus is lighter than its parts were.', at: [.02, .96], draw: p => { p.pl([[276, 300], [324, 300], [300, 168], [276, 300]]).l(118, 196, 482, 140, 1.5); [[118, 196, 0], [482, 140, 1]].forEach(([x, y, k]) => { p.l(x, y, x - 50, y + 66, .8).l(x, y, x + 50, y + 66, .8).cv([[x - 58, y + 66], [x, y + 78], [x + 58, y + 66]]).l(x - 58, y + 66, x + 58, y + 66); if (k) FOUR.forEach(([z, a, b]) => ball(p, x + 11 * a, y + 42 + 11 * b, 11, z)); else FOUR.forEach(([z], i) => ball(p, x - 33 + 22 * i, y + 54, 10, z)); p.c(k ? 'g' : 'r').t(k ? '0.0304 u "less"' : '"the parts"', x, y + 104, { s: 34, a: 'center' }).c('k'); }); } },
+    { say: 'If you want the parts back, you have to put that energy in again. Then the mass is back, too.', at: [.02, .9], draw: p => p.c('v').a(560, 334, 70, 334, { h: 16, w: 1.3 }).t('"put energy in"', 462, 306, { s: 32, a: 'center' }) }
+  ];
+  /* two magnets: they snap together at 2.2 s, and from 6.8 s on they are pulled apart again */
+  const gap = t => { const q = t % 11.14; return q < 2.2 ? 110 * (1 - Math.pow(lim((q - .4) / 1.8, 0, 1), 3)) : 110 * part(q, 6.8, 9.8); };
+  const snap = (p, t) => { const q = t % 11.14, g = gap(t); p.c('k').magnet(159.5 - g / 2, 48, 140, 46).magnet(300.5 + g / 2, 48, 140, 46); if (q > 2.2 && q < 3.5) { p.c('o'); [-.5, 0, .5].forEach(a => p.l(300 + 26 * Math.sin(a), 42 - 12 * Math.cos(a), 300 + 46 * Math.sin(a), 42 - 30 * Math.cos(a), 1.3)); p.t('"click"', 356, 22, { s: 32 }); } if (q > 6.6 && q < 9.8) p.c('g').a(150 - g / 2, 71, 104 - g / 2, 71, { h: 14, w: 1.4 }).a(450 + g / 2, 71, 496 + g / 2, 71, { h: 14, w: 1.4 }); p.c('k'); };
+  const magnets = [
+    { say: 'Let two magnets snap together. You hear a click. That is energy, and it leaves the magnets.', at: [.5, .96], first: 1, draw: p => p.c('o').t('"together: energy out"', 20, 134, { s: 32 }), live: snap },
+    { say: 'To pull them apart, you have to put energy in. So the pair has less energy than two single magnets.', at: [.1, .5], draw: p => p.c('g').t('"apart: energy in"', 344, 134, { s: 32 }) },
+    { say: 'Less energy means less mass. For magnets, the difference is far too small to measure.', at: [.02, .6], draw: p => p.c('k').t('"less energy"  ->  "less mass"', 300, 196, { s: 40, a: 'center' }).c('r').w(1.2).r4(82, 168, 436, 56).w(1) },
+    { say: 'But the strong force is much stronger, so in a nucleus you can measure it. In iron, almost 1 percent of the mass is missing.', at: [.3, .96], draw: p => { p.c('k').t('"iron:"', 24, 290, { s: 36 }).t('56.46 u', 196, 272, { s: 36, a: 'center' }).a(266, 274, 336, 274, { h: 15 }).t('55.93 u', 404, 272, { s: 36, a: 'center' }).c('b').t('"the parts"', 196, 314, { s: 30, a: 'center' }).t('"the atom"', 404, 314, { s: 30, a: 'center' }).c('r').t('-0.94%', 532, 290, { s: 36, a: 'center' }); } }
+  ];
+
+  L.raises['chapter-31'] = [
+    { id: 'gone', q: 'After two half-lives, is everything gone?', ways: [halves, fresh], check: { q: 'You have 800 nuclei. About how many are left after 3 half-lives?', a: [['100', 'Exactly. First 400, then 200, then 100.'], ['267', 'Do not divide by 3. Cut it in half, three times.'], ['None', 'Each half-life takes only half of what is still there.']] } },
+    { id: 'when', q: 'When will this atom decay?', ways: [odds, tiles], check: { q: 'You have rolled a die 20 times, and there was no six. What is the chance of a six now?', a: [['1 in 6, as always', 'Exactly. The die does not remember anything, and neither does an atom.'], ['Higher than before', 'It feels like that. But the die does not know that it is late.'], ['Lower than before', 'Then the die would need a memory. It has none, just like an atom.']] } },
+    { id: 'lighter', q: 'Why is a nucleus lighter than its parts?', ways: [scale, magnets], check: { q: 'You pull a nucleus apart into its protons and neutrons. What happens to the mass?', a: [['It gets larger', 'Exactly. You put energy in, and energy has mass.'], ['It gets smaller', 'That happened when they came together. Now you go the other way.'], ['It stays the same', 'You have to put energy in to get them apart. And energy has mass.']] } }
+  ];
+})();

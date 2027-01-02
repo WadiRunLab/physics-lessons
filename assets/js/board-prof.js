@@ -17,20 +17,19 @@
   const soft = (g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(' + c + ',' + a + ')'); q.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
 
   /* ---------- the face ----------
-     s: { who, open 0..1 (mouth), smile -1..1, brow -1..1, sly 0..1 (one eyebrow up), look [x, y] -1..1, blink 0..1, tilt, nod, hand: '' | 'open' | 'ask' | 'yes', up 0..1 (how far the hand is raised), t } */
+     s: { who, open 0..1 (mouth), smile -1..1, brow -1..1, sly 0..1 (one eyebrow up), look [x, y] -1..1, blink 0..1, tilt, nod, hand: '' | 'open' | 'ask' | 'yes', up 0..1 (how far the hand is raised), t, bare: only the head, without the room behind it and without the body } */
   P.draw = (g, w, h, s) => {
     const c = P.cast[s.who] || P.cast.a, k = Math.min(h / 188, w / 168), t = s.t || 0;
     g.save(); g.lineCap = g.lineJoin = 'round';
     /* the room behind */
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1d2b45'); bg.addColorStop(1, '#101828'); g.fillStyle = bg; g.fillRect(0, 0, w, h); soft(g, w * .5, h * .42, h * .85, '120,170,220', .34);
-    if (w > 200) P.room(g, w, h);
+    if (!s.bare) { const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1d2b45'); bg.addColorStop(1, '#101828'); g.fillStyle = bg; g.fillRect(0, 0, w, h); soft(g, w * .5, h * .42, h * .85, '120,170,220', .34); if (w > 200) P.room(g, w, h); }
     g.translate(w / 2, h - 178 * k); g.scale(k, k);
     /* 0,0 is now above the head, 176 the lower edge */
     const breath = Math.sin(t * 1.5) * .7;
     g.save(); g.translate(0, breath);
     /* shoulders and coat */
-    path(g, 'M-20 118 C-34 128 -66 130 -78 152 C-84 164 -86 178 -86 190 L86 190 C86 178 84 164 78 152 C66 130 34 128 20 118 Z', c.coat); path(g, 'M-86 190 C-84 164 -80 154 -70 144 C-58 158 -54 176 -54 190 Z M86 190 C84 164 80 154 70 144 C58 158 54 176 54 190 Z', c.dark);
-    if (c.kind === 'cap') { path(g, 'M-26 119 C-18 143 18 143 26 119 L20 115 L-20 115 Z', c.dark); path(g, 'M-21 116 C-14 136 14 136 21 116 Z', c.skin); g.strokeStyle = 'rgba(255,235,255,.75)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(42, 131); g.quadraticCurveTo(56, 136, 66, 147); g.stroke(); } else { path(g, 'M-19 116 L0 158 L19 116 Z', c.shirt); path(g, 'M-20 116 C-30 124 -30 134 -24 144 L-2 176 L0 160 Z', c.dark); path(g, 'M20 116 C30 124 30 134 24 144 L2 176 L0 160 Z', c.dark); }
+    if (!s.bare) { path(g, 'M-20 118 C-34 128 -66 130 -78 152 C-84 164 -86 178 -86 190 L86 190 C86 178 84 164 78 152 C66 130 34 128 20 118 Z', c.coat); path(g, 'M-86 190 C-84 164 -80 154 -70 144 C-58 158 -54 176 -54 190 Z M86 190 C84 164 80 154 70 144 C58 158 54 176 54 190 Z', c.dark); }
+    if (c.kind === 'cap') { path(g, 'M-26 119 C-18 143 18 143 26 119 L20 115 L-20 115 Z', c.dark); path(g, 'M-21 116 C-14 136 14 136 21 116 Z', c.skin); if (!s.bare) { g.strokeStyle = 'rgba(255,235,255,.75)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(42, 131); g.quadraticCurveTo(56, 136, 66, 147); g.stroke(); } } else { path(g, 'M-19 116 L0 158 L19 116 Z', c.shirt); path(g, 'M-20 116 C-30 124 -30 134 -24 144 L-2 176 L0 160 Z', c.dark); path(g, 'M20 116 C30 124 30 134 24 144 L2 176 L0 160 Z', c.dark); }
     /* neck */
     path(g, 'M-14 94 L-14 118 C-8 130 8 130 14 118 L14 94 Z', c.skin); path(g, 'M-14 100 C-6 112 8 112 14 102 L14 94 L-14 94 Z', c.deep);
     if (c.kind === 'curls') { g.beginPath(); g.arc(0, 108, 19, .5, Math.PI - .5); g.strokeStyle = '#f0c35a'; g.lineWidth = 2; g.stroke(); ell(g, 0, 128, 3.4, 3.4, '#f0c35a'); }
@@ -163,7 +162,9 @@
     const words = [...text.matchAll(/\S+/g)].map(m => m.index), heavy = [...text].map(c => /\d/.test(c) ? 4.2 : /[\s.,?!:]/.test(c) ? .4 : 1), all = heavy.reduce((a, b) => a + b, 0), due = []; { let q = 0, k = 0; heavy.forEach((h, i) => { if (i === words[k]) { due.push(q / all); k++; } q += h; }); }
     const voiced = [0]; for (const d of loud) voiced.push(voiced[voiced.length - 1] + (d > 1 ? 1 : 0)); const sum = voiced[voiced.length - 1], share = t => { if (!sum) return t / (T * V.rate); const x = Math.min(voiced.length - 1, t * 12), i = Math.floor(x); return (voiced[i] + ((voiced[i + 1] || sum) - voiced[i]) * (x - i)) / sum; };
     await new Promise(done => { let end = 0; const over = () => { if (end) return; end = 1; clearInterval(look); tape.onended = tape.onerror = tape.onplaying = null; if (quit === over) quit = null; done(); }; quit = over; let k = 0;
-      const look = setInterval(() => { if (my !== turn) { over(); return; } const at = share(tape.currentTime) + .012; while (k < words.length && due[k] <= at) { if (o.word) o.word(words[k]); k++; } if (performance.now() - t0 > T * 1000 + 9000) over(); }, 50);
+      /* If the sound stands still although it should run, it gets a push. If that does not help, the lesson goes on with the next sentence instead of waiting in silence. */
+      let last = -1, since = performance.now(), pushed = 0;
+      const look = setInterval(() => { if (my !== turn) { over(); return; } const pos = tape.currentTime, now = performance.now(); if (pos !== last) { last = pos; since = now; if (pos > .3 && now - t0 > 400) pushed = Math.max(0, pushed - .01); } else if (pos > 0 && !tape.ended && now - since > 1100) { if (pushed >= 2) { over(); return; } pushed = Math.ceil(pushed) + 1; since = now; if (pushed > 1) tape.pause(); const again = tape.play(); if (again && again.catch) again.catch(() => {}); } const at = share(tape.currentTime) + .012; while (k < words.length && due[k] <= at) { if (o.word) o.word(words[k]); k++; } if (performance.now() - t0 > T * 1000 + 9000) over(); }, 50);
       tape.onended = over; tape.onerror = () => { ok = false; over(); }; const k0 = store[V.key(text)]; tape.src = typeof k0 === 'string' ? k0 : file(text); tape.playbackRate = V.rate; tape.volume = V.vol; const p = tape.play(); if (p && p.catch) p.catch(() => { ok = my !== turn; over(); }); });
     if (my !== turn) return ok; V.talking = false; loud = ''; lost = ok ? 0 : lost + 1; if (ok) { if (o.word) o.word(text.length); await nap(100 / V.rate); } return ok;
   };
